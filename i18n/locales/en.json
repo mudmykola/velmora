@@ -8,7 +8,7 @@
   },
   "navigation": {
     "home": "Home",
-    "collections": "Collections",
+    "collection": "Collections",
     "story": "Brand story",
     "journal": "Journal"
   },
@@ -85,17 +85,17 @@
       "description": "Velmora is built for modern homes where textiles do more than complement the interior, they shape a harmonious place to rest.",
       "items": [
         {
-          "icon": "lucide:leaf",
+          "symbol": "✦",
           "title": "Natural materials",
           "description": "Priority goes to soft, practical fabrics that age well and feel good in daily use."
         },
         {
-          "icon": "lucide:sofa",
+          "symbol": "▣",
           "title": "Compatible collections",
           "description": "Pieces are designed to mix across rooms and seasons without stylistic conflict."
         },
         {
-          "icon": "lucide:sparkles",
+          "symbol": "✳",
           "title": "Quiet elegance",
           "description": "Minimal design without excess, bringing a softer kind of expression into the home."
         }
@@ -103,10 +103,15 @@
     }
   },
   "pages": {
-    "collections": {
+    "collection": {
       "eyebrow": "Catalog foundation",
       "title": "Collections will be connected to Shopify next.",
       "description": "This route is already in place as a structural and SEO entry point. The next step wires in collections and filters from the Storefront API."
+    },
+    "collectionDetail": {
+      "eyebrow": "Collection detail",
+      "title": "Collection",
+      "description": "This route will later host the Shopify-backed collection detail view with hero, products, SEO, description, and related content blocks."
     },
     "about": {
       "eyebrow": "Brand point of view",

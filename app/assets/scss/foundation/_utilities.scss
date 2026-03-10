@@ -1,0 +1,104 @@
+@use "./mixins" as *;
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.brand-shell {
+  position: relative;
+  overflow: clip;
+}
+
+.brand-shell::before,
+.brand-shell::after {
+  content: '';
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.brand-shell::before {
+  top: 4rem;
+  right: -6rem;
+  width: 18rem;
+  height: 18rem;
+  background: rgba(188, 122, 86, 0.12);
+}
+
+.brand-shell::after {
+  left: -4rem;
+  bottom: 20rem;
+  width: 14rem;
+  height: 14rem;
+  background: rgba(218, 197, 176, 0.3);
+}
+
+.container-shell {
+  @include shell-container;
+}
+
+.section-shell {
+  @include section-spacing;
+}
+
+.surface-card {
+  @include surface-card;
+}
+
+.eyebrow {
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.headline-serif {
+  font-family: var(--font-serif);
+}
+
+.text-muted {
+  color: var(--color-ink-soft);
+}
+
+.button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  padding: 1rem 1.5rem;
+  color: var(--color-white);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    transform var(--transition-base),
+    background-color var(--transition-base);
+}
+
+.button-primary:hover {
+  transform: translateY(-1px);
+  background: var(--color-accent-deep);
+}
+
+.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-pill);
+  padding: 1rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    border-color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.button-secondary:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-outline-strong);
+}

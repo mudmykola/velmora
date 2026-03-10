@@ -31,6 +31,8 @@ The frontend should feel warm, tactile, minimal, and editorial rather than gener
 
 - Tailwind CSS
 - SCSS
+- KyivType Sans for headings and logo
+- e-Ukraine for UI and body text
 
 ### Modules
 
@@ -86,7 +88,13 @@ public/
 - Use Tailwind for layout and UI composition.
 - Use SCSS for tokens, brand styling, and shared visual primitives.
 - Use BEM class naming for all sections and structural blocks.
+- Add or update automated tests whenever a change is testable.
 - Keep folders layered and predictable for team scaling.
+
+Styling reference:
+
+- [docs/styling-standards.md](/Users/kaffein/MY%20PROJECT/Development/Codex/Nuxt/Velmora/docs/styling-standards.md)
+- [docs/brand-concept.md](/Users/kaffein/MY%20PROJECT/Development/Codex/Nuxt/Velmora/docs/brand-concept.md)
 
 ## Naming Conventions
 
@@ -136,6 +144,12 @@ Create production build:
 pnpm build
 ```
 
+Run automated tests:
+
+```bash
+pnpm test
+```
+
 Preview production build:
 
 ```bash
@@ -148,12 +162,21 @@ This project follows a strict delivery flow:
 
 `Backlog -> Issue -> In Progress -> Implementation -> Done -> Dev Log -> Commit`
 
+Rule:
+
+- If a GitHub issue is started, it must be closed when implementation is completed.
+- If a new feature, fix, or refactor is testable, automated tests must be included in the same delivery.
+
 Current local workflow source of truth:
 
 - [docs/backlog.md](/Users/kaffein/MY%20PROJECT/Development/Codex/Nuxt/Velmora/docs/backlog.md)
 - [docs/dev-log.md](/Users/kaffein/MY%20PROJECT/Development/Codex/Nuxt/Velmora/docs/dev-log.md)
 - [docs/team-rules.md](/Users/kaffein/MY%20PROJECT/Development/Codex/Nuxt/Velmora/docs/team-rules.md)
 - [docs/project-discovery.md](/Users/kaffein/MY%20PROJECT/Development/Codex/Nuxt/Velmora/docs/project-discovery.md)
+
+Primary backlog:
+
+- GitHub Issues in [mudmykola/velmora](https://github.com/mudmykola/velmora/issues)
 
 ## Git Rules
 
@@ -164,7 +187,8 @@ Current local workflow source of truth:
 ## Important Notes
 
 - `@nuxtjs/sitemap` is currently installed with `fast-xml-parser@5.4.2` pinned because `5.5.0` resolved incorrectly in this environment during setup.
-- `@nuxt/fonts` may show network warnings in restricted environments, but the production build completes successfully.
+- KyivType Sans and e-Ukraine are the active brand typography direction and should be provided locally through `public/fonts/kyivtype-sans/` and `public/fonts/e-ukraine/`.
+- `@nuxt/fonts` remains installed in the stack, but the active project font integration is local `@font-face` based.
 - Git repository initialization and remote backlog sync are not configured yet.
 
 ## Next Recommended Tasks

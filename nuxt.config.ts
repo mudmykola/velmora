@@ -35,7 +35,7 @@ export default defineNuxtConfig({
         },
         {
           name: 'theme-color',
-          content: '#f5efe6'
+          content: '#E7DCCF'
         },
         {
           name: 'description',

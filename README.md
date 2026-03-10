@@ -80,10 +80,12 @@ public/
 
 - Use component-driven architecture.
 - Keep route files thin.
+- Use folder-first routing for domains and nested views.
 - Move reusable logic into composables and server utilities.
 - Keep Shopify access logic inside server-side boundaries.
 - Use Tailwind for layout and UI composition.
 - Use SCSS for tokens, brand styling, and shared visual primitives.
+- Use BEM class naming for all sections and structural blocks.
 - Keep folders layered and predictable for team scaling.
 
 ## Naming Conventions
@@ -91,8 +93,17 @@ public/
 - Components: `PascalCase`
 - Composables: `camelCase` with `use` prefix
 - Stores: `camelCase`
-- Route files: lowercase file-based routes
+- Route files: lowercase file-based routes inside folder-first domains
 - Internal docs and workflow files: lowercase with hyphen separation where practical
+- BEM classes: block, block-element, and nested block forms such as `.header`, `.header-inner`, `.header-inner__item`
+
+Examples:
+
+- `pages/about/index.vue`
+- `pages/collection/index.vue`
+- `pages/collection/[slug].vue`
+- `components/about/AboutTable.vue`
+- `components/about/AboutHeroImage.vue`
 
 ## Environment Contract
 

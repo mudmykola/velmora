@@ -15,6 +15,8 @@ Commits are created manually by the user.
 - Avoid unrelated refactors during feature work.
 - Treat backlog metadata as required before implementation.
 - Keep all local AI, agent, assistant, and personal workflow files out of git via `.gitignore`.
+- Use folder-first structure for route domains and domain components.
+- Use BEM class naming for all sections and blocks in templates.
 - Add new team rules here as they are agreed during the project.
 
 ## Current Standards
@@ -25,6 +27,9 @@ Commits are created manually by the user.
 - Styling: Tailwind CSS plus SCSS
 - Modules: i18n, sitemap, icon, fonts
 - Commerce: Shopify Storefront API with GraphQL
+- Route pattern example: `pages/about/index.vue`, `pages/collection/index.vue`, `pages/collection/[slug].vue`
+- Component pattern example: `components/about/AboutTable.vue`, `components/about/AboutHeroImage.vue`
+- BEM example: `.header`, `.header-inner`, `.header-inner__item`
 
 ## Backlog Notes
 

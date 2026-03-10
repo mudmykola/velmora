@@ -40,10 +40,14 @@ Status: New repository discovery completed
 - Use `PascalCase` for Vue components.
 - Use `camelCase` for composables, utilities, and store identifiers.
 - Prefer layered folders over flat dumping of files.
+- Prefer folder-first route organization for page domains, even for single-page domains.
+- Prefer domain component folders such as `components/about/` or `components/collection/`.
 - Keep domain components near shared primitives but separate brand sections from commerce sections.
 - Prefer composables for Shopify data access orchestration, and keep direct GraphQL fetch concerns inside server utilities or server routes.
 - Use Tailwind for layout, spacing, and rapid UI composition.
 - Use SCSS for tokens, mixins, and brand-specific styling where utility classes become noisy.
+- Use BEM naming for section and block classes in templates and SCSS.
+- Keep BEM blocks stable and readable, for example: `.header`, `.header-inner`, `.header-inner__item`.
 - Keep route files thin; move non-trivial logic into composables and server helpers.
 
 ## Rendering and Data Flow

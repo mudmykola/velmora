@@ -6,7 +6,7 @@ export default defineEventHandler(() => {
       priority: 1
     },
     {
-      loc: '/collections',
+      loc: '/collection',
       changefreq: 'weekly',
       priority: 0.9
     },

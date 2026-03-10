@@ -1,0 +1,58 @@
+@use "./mixins" as *;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--color-ink);
+  background:
+    radial-gradient(circle at top left, rgba(201, 122, 99, 0.14), transparent 28%),
+    radial-gradient(circle at 80% 20%, rgba(95, 107, 87, 0.08), transparent 24%),
+    linear-gradient(180deg, var(--color-surface-contrast) 0%, var(--color-surface) 100%);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+[role='button'],
+a,
+input,
+textarea,
+select {
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+#__nuxt {
+  min-height: 100vh;
+}

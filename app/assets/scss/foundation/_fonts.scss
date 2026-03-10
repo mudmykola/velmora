@@ -1,0 +1,83 @@
+@font-face {
+  font-family: "KyivType Sans";
+  src:
+    local("KyivType Sans Regular"),
+    local("KyivTypeSans-Regular"),
+    url("/fonts/kyivtype-sans/KyivTypeSans-Regular.woff2") format("woff2"),
+    url("/fonts/kyivtype-sans/KyivTypeSans-Regular.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KyivType Sans";
+  src:
+    local("KyivType Sans Medium"),
+    local("KyivTypeSans-Medium"),
+    url("/fonts/kyivtype-sans/KyivTypeSans-Medium.woff2") format("woff2"),
+    url("/fonts/kyivtype-sans/KyivTypeSans-Medium.woff") format("woff");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KyivType Sans";
+  src:
+    local("KyivType Sans Semibold"),
+    local("KyivTypeSans-Semibold"),
+    url("/fonts/kyivtype-sans/KyivTypeSans-Semibold.woff2") format("woff2"),
+    url("/fonts/kyivtype-sans/KyivTypeSans-Semibold.woff") format("woff");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KyivType Sans";
+  src:
+    local("KyivType Sans Bold"),
+    local("KyivTypeSans-Bold"),
+    url("/fonts/kyivtype-sans/KyivTypeSans-Bold.woff2") format("woff2"),
+    url("/fonts/kyivtype-sans/KyivTypeSans-Bold.woff") format("woff");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "e-Ukraine";
+  src:
+    local("e-Ukraine Regular"),
+    local("e-Ukraine"),
+    url("/fonts/e-ukraine/e-Ukraine-Regular.woff2") format("woff2"),
+    url("/fonts/e-ukraine/e-Ukraine-Regular.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "e-Ukraine";
+  src:
+    local("e-Ukraine Medium"),
+    local("e-Ukraine-Medium"),
+    url("/fonts/e-ukraine/e-Ukraine-Medium.woff2") format("woff2"),
+    url("/fonts/e-ukraine/e-Ukraine-Medium.woff") format("woff");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "e-Ukraine";
+  src:
+    local("e-Ukraine Bold"),
+    local("e-Ukraine-Bold"),
+    url("/fonts/e-ukraine/e-Ukraine-Bold.woff2") format("woff2"),
+    url("/fonts/e-ukraine/e-Ukraine-Bold.woff") format("woff");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}

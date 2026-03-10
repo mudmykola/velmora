@@ -30,6 +30,14 @@ Workflow: backlog items are selected, implemented, moved to done, and closed aft
 
 ## Frontend
 
+### [Internal] Frontend: Normalize folder-first page routing structure
+
+- Description: Rebuild route files into domain folders and align collection pages with the agreed project page convention.
+- Priority: High
+- Labels: frontend, Refactor, Improvement
+- Status: Done
+- Assignee: Codex
+
 ### [Internal] Frontend: Build global app shell and navigation
 
 - Description: Add default layout, header, footer, and homepage structure aligned with Velmora brand positioning.
@@ -46,12 +54,21 @@ Workflow: backlog items are selected, implemented, moved to done, and closed aft
 
 ## UI/UX
 
+### [Internal] UI/UX: Adopt Buduj Sans as brand typeface
+
+- Description: Standardize Buduj Sans as the project typeface and document the font asset integration pattern for local project usage.
+- Priority: High
+- Labels: ui/ux, Improvement, UI
+- Status: Done
+- Assignee: Codex
+
 ### [Internal] UI/UX: Define design tokens and typography system
 
 - Description: Establish brand palette, spacing, typography, and utility conventions across Tailwind and SCSS tokens.
 - Priority: High
 - Labels: ui/ux, Improvement, UI
-- Status: Backlog
+- Status: Done
+- Assignee: Codex
 
 ### [Internal] UI/UX: Add responsive interaction baseline
 

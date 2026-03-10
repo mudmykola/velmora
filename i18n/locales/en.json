@@ -1,0 +1,130 @@
+{
+  "brand": {
+    "tagline": "home textiles"
+  },
+  "common": {
+    "cart": "Cart",
+    "menu": "Menu"
+  },
+  "navigation": {
+    "home": "Home",
+    "collections": "Collections",
+    "story": "Brand story",
+    "journal": "Journal"
+  },
+  "seo": {
+    "home": {
+      "title": "Home textiles for calm, tactile interiors",
+      "description": "Velmora blends natural textures, modern design, and everyday comfort across bedding, throws, towels, and decorative accents."
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Velmora essentials",
+      "title": "Textiles that make a home feel warm and visually quiet.",
+      "description": "Soft natural materials, restrained tones, and coordinated collections designed to layer easily across contemporary interiors.",
+      "primaryCta": "Explore collections",
+      "secondaryCta": "Brand philosophy",
+      "stats": [
+        { "label": "Natural textures", "value": "100%" },
+        { "label": "Room-led ranges", "value": "4" },
+        { "label": "Interior mood", "value": "Soft" }
+      ],
+      "featureCard": {
+        "eyebrow": "Spring layer",
+        "title": "A bedroom you want to come back to earlier.",
+        "description": "Bedding sets, throws, and decorative accents curated into textile stories that feel composed instead of busy."
+      },
+      "materialCards": [
+        {
+          "eyebrow": "Cotton touch",
+          "title": "Cotton",
+          "description": "A breathable base for daily comfort and effortless care."
+        },
+        {
+          "eyebrow": "Quiet weight",
+          "title": "Throws",
+          "description": "A tactile layer for reading corners, evenings, and warmth across the home."
+        }
+      ]
+    },
+    "collections": {
+      "eyebrow": "Curated by room",
+      "title": "Collections that shape the whole home into one atmosphere.",
+      "description": "Each category is built to work on its own and together, from bedding to towels and decorative cushions.",
+      "items": [
+        {
+          "badge": "01",
+          "title": "Bedding",
+          "description": "Calm colors, balanced weight, and tactile softness for the daily ritual of rest.",
+          "tone": "bg-gradient-to-br from-stone-500 to-stone-700"
+        },
+        {
+          "badge": "02",
+          "title": "Throws",
+          "description": "An extra layer that adds warmth and depth to the room without visual clutter.",
+          "tone": "bg-gradient-to-br from-amber-700 to-orange-800"
+        },
+        {
+          "badge": "03",
+          "title": "Towels",
+          "description": "Dense, soft, and durable textures for a bathroom with a quiet spa sensibility.",
+          "tone": "bg-gradient-to-br from-teal-700 to-cyan-800"
+        },
+        {
+          "badge": "04",
+          "title": "Decorative pillows",
+          "description": "A finishing textile accent that ties together the sofa, lounge chair, and bedroom.",
+          "tone": "bg-gradient-to-br from-rose-700 to-red-800"
+        }
+      ]
+    },
+    "values": {
+      "eyebrow": "Brand philosophy",
+      "title": "Comfort, aesthetics, quality.",
+      "description": "Velmora is built for modern homes where textiles do more than complement the interior, they shape a harmonious place to rest.",
+      "items": [
+        {
+          "icon": "lucide:leaf",
+          "title": "Natural materials",
+          "description": "Priority goes to soft, practical fabrics that age well and feel good in daily use."
+        },
+        {
+          "icon": "lucide:sofa",
+          "title": "Compatible collections",
+          "description": "Pieces are designed to mix across rooms and seasons without stylistic conflict."
+        },
+        {
+          "icon": "lucide:sparkles",
+          "title": "Quiet elegance",
+          "description": "Minimal design without excess, bringing a softer kind of expression into the home."
+        }
+      ]
+    }
+  },
+  "pages": {
+    "collections": {
+      "eyebrow": "Catalog foundation",
+      "title": "Collections will be connected to Shopify next.",
+      "description": "This route is already in place as a structural and SEO entry point. The next step wires in collections and filters from the Storefront API."
+    },
+    "about": {
+      "eyebrow": "Brand point of view",
+      "title": "Velmora builds the language of comfort through textiles.",
+      "description": "The brand centers on soft natural materials, modern aesthetics, and pieces that combine into a calm, coherent home."
+    },
+    "journal": {
+      "eyebrow": "Editorial space",
+      "title": "The journal will hold brand stories and practical guidance.",
+      "description": "This area will later cover textures, care routines, seasonal layering, and ideas for a more tactile home."
+    }
+  },
+  "footer": {
+    "eyebrow": "Velmora studio",
+    "title": "Home begins with the feeling of fabric.",
+    "description": "A home textile brand for spaces you want to slow down, warm up, and keep visually composed.",
+    "navigation": "Navigation",
+    "contact": "Contact",
+    "backHome": "Back home"
+  }
+}

@@ -20,7 +20,7 @@ describe('sitemap urls handler', () => {
         priority: 1
       },
       {
-        loc: '/collection',
+        loc: '/collections',
         changefreq: 'weekly',
         priority: 0.9
       },

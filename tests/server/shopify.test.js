@@ -30,7 +30,7 @@ describe('shopifyFetch', () => {
   it('sends a GraphQL request and returns response data', async () => {
     vi.stubGlobal('useRuntimeConfig', () => ({
       public: {
-        shopifyStoreDomain: 'velmora.myshopify.com'
+        shopifyStoreDomain: 'solmio.myshopify.com'
       },
       shopifyStorefrontToken: 'storefront-token',
       shopifyApiVersion: '2025-01'
@@ -39,7 +39,7 @@ describe('shopifyFetch', () => {
     const fetchSpy = vi.fn().mockResolvedValue({
       data: {
         shop: {
-          name: 'Velmora'
+          name: 'Solmio'
         }
       }
     })
@@ -55,17 +55,17 @@ describe('shopifyFetch', () => {
       })
     ).resolves.toEqual({
       shop: {
-        name: 'Velmora'
+        name: 'Solmio'
       }
     })
 
     expect(fetchSpy).toHaveBeenCalledWith(
-      'https://velmora.myshopify.com/api/2025-01/graphql.json',
+      'https://solmio.myshopify.com/api/2025-01/graphql.json',
       {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-Shopify-Storefront-Access-Token': 'storefront-token'
+          'Shopify-Storefront-Private-Token': 'storefront-token'
         },
         body: {
           query: 'query ShopName { shop { name } }',
@@ -78,7 +78,7 @@ describe('shopifyFetch', () => {
   it('throws a normalized error when Shopify responds with GraphQL errors', async () => {
     vi.stubGlobal('useRuntimeConfig', () => ({
       public: {
-        shopifyStoreDomain: 'velmora.myshopify.com'
+        shopifyStoreDomain: 'solmio.myshopify.com'
       },
       shopifyStorefrontToken: 'storefront-token',
       shopifyApiVersion: '2025-01'

@@ -1,0 +1,226 @@
+import { HOME_PRODUCTS_BY_COLLECTION_QUERY } from '../../graphql/shopify/queries/home-products-by-collection'
+import { PRODUCT_BY_HANDLE_QUERY } from '../../graphql/shopify/queries/product-by-handle'
+import { shopifyFetch } from '../../utils/shopify'
+
+const COLOR_PATTERNS = ['color', 'colour', 'shade', 'колір', 'цвет']
+const SIZE_PATTERNS = ['size', 'розмір', 'размер']
+
+const normalizeProductOption = (option) => {
+  if (!option?.name || !Array.isArray(option.values)) {
+    return null
+  }
+
+  const values = option.values
+    .filter(Boolean)
+    .map((value) => String(value).trim())
+    .filter(Boolean)
+
+  if (!values.length) {
+    return null
+  }
+
+  return {
+    name: option.name,
+    values
+  }
+}
+
+const normalizeProductVariant = (variant, productTitle) => {
+  if (!variant?.id) {
+    return null
+  }
+
+  const selectedOptions = Array.isArray(variant.selectedOptions)
+    ? variant.selectedOptions
+        .filter((item) => item?.name && item?.value)
+        .map((item) => ({
+          name: item.name,
+          value: String(item.value).trim()
+        }))
+    : []
+
+  const compareAtPrice = {
+    amount: variant.compareAtPrice?.amount || null,
+    currencyCode: variant.compareAtPrice?.currencyCode || null
+  }
+
+  const price = {
+    amount: variant.price?.amount || null,
+    currencyCode: variant.price?.currencyCode || null
+  }
+
+  return {
+    id: variant.id,
+    title: variant.title || productTitle,
+    sku: variant.sku || '',
+    availableForSale: Boolean(variant.availableForSale),
+    image: variant.image?.url
+      ? {
+          url: variant.image.url,
+          altText: variant.image.altText || productTitle,
+          width: variant.image.width || null,
+          height: variant.image.height || null
+        }
+      : null,
+    selectedOptions,
+    price,
+    compareAtPrice: Number(compareAtPrice.amount) > Number(price.amount) ? compareAtPrice : null
+  }
+}
+
+const findProductOption = (options, patterns = []) => {
+  return options.find((option) => {
+    const normalizedName = option.name.toLowerCase()
+    return patterns.some((pattern) => normalizedName.includes(pattern))
+  }) || null
+}
+
+const findSecondaryOption = (options = []) => {
+  return options.find((option) => {
+    const normalizedName = option.name.toLowerCase()
+    return !COLOR_PATTERNS.some((pattern) => normalizedName.includes(pattern))
+  }) || null
+}
+
+const findProductOptionValues = (option) => {
+  return option?.values || []
+}
+
+const inferOptionValuesFromVariants = (variants = [], optionName = '') => {
+  if (!optionName) {
+    return []
+  }
+
+  const values = variants
+    .map((variant) => {
+      const selectedOption = (variant.selectedOptions || []).find((item) => item.name === optionName)
+      return selectedOption?.value ? String(selectedOption.value).trim() : ''
+    })
+    .filter(Boolean)
+
+  return [...new Set(values)]
+}
+
+export const normalizeShopifyProduct = (product) => {
+  if (!product?.id || !product?.handle || !product?.title) {
+    return null
+  }
+
+  const images = (product.images?.nodes || [])
+    .map((image) => {
+      if (!image?.url) {
+        return null
+      }
+
+      return {
+        url: image.url,
+        altText: image.altText || product.title,
+        width: image.width || null,
+        height: image.height || null
+      }
+    })
+    .filter(Boolean)
+
+  const primaryImage = images[0] || (product.featuredImage
+    ? {
+        url: product.featuredImage.url,
+        altText: product.featuredImage.altText || product.title,
+        width: product.featuredImage.width || null,
+        height: product.featuredImage.height || null
+      }
+    : null)
+
+  const options = (product.options || [])
+    .map(normalizeProductOption)
+    .filter(Boolean)
+
+  const variants = (product.variants?.nodes || [])
+    .map((variant) => normalizeProductVariant(variant, product.title))
+    .filter(Boolean)
+
+  const colorOption = findProductOption(options, COLOR_PATTERNS)
+  const secondaryOption = findProductOption(options, SIZE_PATTERNS) || findSecondaryOption(options)
+
+  const price = {
+    amount: product.priceRange?.minVariantPrice?.amount || null,
+    currencyCode: product.priceRange?.minVariantPrice?.currencyCode || null
+  }
+
+  const compareAtPrice = {
+    amount: product.compareAtPriceRange?.minVariantPrice?.amount || null,
+    currencyCode: product.compareAtPriceRange?.minVariantPrice?.currencyCode || null
+  }
+
+  const hasValidCompareAtPrice = Number(compareAtPrice.amount) > Number(price.amount)
+
+  return {
+    id: product.id,
+    handle: product.handle,
+    title: product.title,
+    description: product.description || '',
+    descriptionHtml: product.descriptionHtml || '',
+    vendor: product.vendor || '',
+    productType: product.productType || '',
+    availableForSale: Boolean(product.availableForSale),
+    image: primaryImage,
+    images,
+    tags: Array.isArray(product.tags) ? product.tags.filter(Boolean) : [],
+    seo: {
+      title: product.seo?.title || '',
+      description: product.seo?.description || ''
+    },
+    options,
+    variants,
+    colorOptions: findProductOptionValues(colorOption),
+    sizeOptions: findProductOptionValues(secondaryOption).length
+      ? findProductOptionValues(secondaryOption)
+      : inferOptionValuesFromVariants(variants, secondaryOption?.name),
+    sizeOptionName: secondaryOption?.name || '',
+    price,
+    compareAtPrice: hasValidCompareAtPrice ? compareAtPrice : null,
+    collections: Array.isArray(product.collections?.nodes)
+      ? product.collections.nodes
+          .filter((collection) => collection?.id && collection?.handle)
+          .map((collection) => ({
+            id: collection.id,
+            handle: collection.handle,
+            title: collection.title || collection.handle
+          }))
+      : []
+  }
+}
+
+export const mapShopifyProductsConnection = (products = []) => {
+  return products.map(normalizeShopifyProduct).filter(Boolean)
+}
+
+export const getHomeProductsByCollection = async ({ handle, first = 8 } = {}) => {
+  if (!handle) {
+    return []
+  }
+
+  const data = await shopifyFetch({
+    query: HOME_PRODUCTS_BY_COLLECTION_QUERY,
+    variables: {
+      handle,
+      first
+    }
+  })
+
+  return mapShopifyProductsConnection(data?.collection?.products?.nodes || [])
+}
+
+export const getProductByHandle = async (handle) => {
+  if (!handle) {
+    return null
+  }
+
+  const data = await shopifyFetch({
+    query: PRODUCT_BY_HANDLE_QUERY,
+    variables: {
+      handle
+    }
+  })
+
+  return normalizeShopifyProduct(data?.product)
+}

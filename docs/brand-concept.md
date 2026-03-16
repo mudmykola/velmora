@@ -1,7 +1,8 @@
 # Velmora Brand And Frontend Concept
 
-Date: 2026-03-10
 Status: Active
+Scope: Brand direction and visual language
+Updated: 2026-03-10
 
 ## Brand Position
 
@@ -74,8 +75,8 @@ No neon or synthetic color accents.
 
 ### Display Typeface
 
-- KyivType Sans
-- Use for headings, logo, hero titles, and strong editorial moments
+- Kyiv Type Serif
+- Current local implementation uses the shipped bold display file for headings, logo, hero titles, and strong editorial moments
 
 ### Body Typeface
 

@@ -1,7 +1,8 @@
 # Velmora Styling Standards
 
-Date: 2026-03-10
 Status: Active
+Scope: Styling system, tokens, and UI implementation rules
+Updated: 2026-03-10
 
 ## Styling Stack
 
@@ -86,19 +87,15 @@ Rules:
 - Use CSS variables as the base design token format.
 - Tailwind theme extensions must reference the same tokens where possible.
 - Add new colors, radius values, shadows, and spacing tokens once at the token layer before using them in templates.
-- Brand display typeface is `KyivType Sans`.
-- Brand body typeface is `e-Ukraine`.
-- Display font assets should be served locally from `public/fonts/kyivtype-sans/`.
-- Body font assets should be served locally from `public/fonts/e-ukraine/`.
+- The active local display typeface is `Kyiv Type Serif`.
+- The active local body typeface is `e-Ukraine`.
+- Active font assets are served locally from `public/fonts/kyiv-type/` and `public/fonts/e-ukraine/`.
 - Required baseline filenames:
-  - `KyivTypeSans-Regular.woff2`
-  - `KyivTypeSans-Medium.woff2`
-  - `KyivTypeSans-Semibold.woff2`
-  - `KyivTypeSans-Bold.woff2`
+  - `KyivTypeSerif-Bold.woff2`
   - `e-Ukraine-Regular.woff2`
-  - `e-Ukraine-Medium.woff2`
   - `e-Ukraine-Bold.woff2`
 - Use local font files instead of remote font providers for brand typography.
+- If additional Kyiv Type weights are added later, switch only to the exact files that are actually present in the repository.
 
 ## Brand Palette
 

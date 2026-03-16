@@ -1,10 +1,10 @@
-# Velmora
+# Solmio
 
-Velmora is a home textiles brand focused on comfort, aesthetics, and quality. The storefront is being built as a Nuxt 4 commerce frontend for collections such as bedding, throws, towels, and decorative pillows, with Shopify Storefront API as the commerce backend.
+Solmio is a home textiles brand focused on calm comfort, natural fabrics, and modern everyday warmth. The storefront is being built as a Nuxt 4 commerce frontend for collections such as bedding, throws, towels, and decorative pillows, with Shopify Storefront API as the commerce backend.
 
 ## Product Direction
 
-Velmora is positioned around:
+Solmio is positioned around:
 
 - soft natural materials
 - calm contemporary interiors
@@ -31,8 +31,8 @@ The frontend should feel warm, tactile, minimal, and editorial rather than gener
 
 - Tailwind CSS
 - SCSS
-- KyivType Sans for headings and logo
-- e-Ukraine for UI and body text
+- Local Kyiv Type Serif for display typography
+- Local e-Ukraine for UI and body text
 
 ### Modules
 
@@ -50,10 +50,11 @@ The repository already includes:
 - Nuxt 4 application scaffold
 - localized app shell with `uk` and `en`
 - branded homepage foundation
+- localized JSON-first storefront copy foundation
 - placeholder routes for `collections`, `about`, and `journal`
 - Shopify GraphQL server utility boundary
 - sitemap source endpoint
-- local backlog, dev log, discovery, and team rules docs
+- active repository standards and dev log docs
 
 ## Project Structure
 
@@ -63,8 +64,10 @@ app/
     css/
     scss/
   components/
-    home/
+    announcement/
+    hero/
     layout/
+    product/
   layouts/
   pages/
 composables/
@@ -78,18 +81,14 @@ stores/
 public/
 ```
 
-## Architecture Rules
+## Source Of Truth
 
-- Use component-driven architecture.
-- Keep route files thin.
-- Use folder-first routing for domains and nested views.
-- Move reusable logic into composables and server utilities.
-- Keep Shopify access logic inside server-side boundaries.
-- Use Tailwind for layout and UI composition.
-- Use SCSS for tokens, brand styling, and shared visual primitives.
-- Use BEM class naming for all sections and structural blocks.
-- Add or update automated tests whenever a change is testable.
-- Keep folders layered and predictable for team scaling.
+- [AI_CONTEXT.md](/Users/kaffein/MY%20PROJECT/Development/Codex/Nuxt/Velmora/docs/AI_CONTEXT.md) is the primary architecture and AI generation contract.
+- [FRONTEND_ARCHITECTURE.md](/Users/kaffein/MY%20PROJECT/Development/Codex/Nuxt/Velmora/docs/FRONTEND_ARCHITECTURE.md) defines the target frontend layering and the current repository alignment snapshot.
+- [CODING_STANDARDS.md](/Users/kaffein/MY%20PROJECT/Development/Codex/Nuxt/Velmora/docs/CODING_STANDARDS.md) defines day-to-day frontend coding conventions.
+- [docs/team-rules.md](/Users/kaffein/MY%20PROJECT/Development/Codex/Nuxt/Velmora/docs/team-rules.md) is the source of truth for workflow and team agreements.
+- [docs/styling-standards.md](/Users/kaffein/MY%20PROJECT/Development/Codex/Nuxt/Velmora/docs/styling-standards.md) is the source of truth for styling rules.
+- [docs/dev-log.md](/Users/kaffein/MY%20PROJECT/Development/Codex/Nuxt/Velmora/docs/dev-log.md) records completed tasks.
 
 Styling reference:
 
@@ -108,21 +107,30 @@ Styling reference:
 Examples:
 
 - `pages/about/index.vue`
-- `pages/collection/index.vue`
-- `pages/collection/[slug].vue`
+- `pages/collections/index.vue`
+- `pages/collections/[slug].vue`
 - `components/about/AboutTable.vue`
 - `components/about/AboutHeroImage.vue`
+- `components/hero/HeroBanner.vue`
+- `components/product/product-rail/ProductRail.vue`
 
 ## Environment Contract
 
 Copy `.env.example` to `.env` and configure:
 
 ```bash
-NUXT_PUBLIC_SITE_URL=https://velmora.local
+NUXT_PUBLIC_SITE_URL=https://solmio.local
 NUXT_PUBLIC_SHOPIFY_STORE_DOMAIN=your-store.myshopify.com
 SHOPIFY_STOREFRONT_TOKEN=replace-with-storefront-token
 SHOPIFY_API_VERSION=2025-01
 ```
+
+Environment file rules:
+
+- `.env` is your local machine config and is not committed
+- `.env.example` is the shared template committed to the repository
+- when a new variable is introduced, update `.env.example` in the same task
+- never put personal secrets or machine-specific tokens into `.env.example`
 
 ## Local Development
 
@@ -164,15 +172,15 @@ This project follows a strict delivery flow:
 
 Rule:
 
+- Repository documentation and agreed standards are the default source of truth for implementation decisions.
 - If a GitHub issue is started, it must be closed when implementation is completed.
 - If a new feature, fix, or refactor is testable, automated tests must be included in the same delivery.
-
-Current local workflow source of truth:
-
-- [docs/backlog.md](/Users/kaffein/MY%20PROJECT/Development/Codex/Nuxt/Velmora/docs/backlog.md)
-- [docs/dev-log.md](/Users/kaffein/MY%20PROJECT/Development/Codex/Nuxt/Velmora/docs/dev-log.md)
-- [docs/team-rules.md](/Users/kaffein/MY%20PROJECT/Development/Codex/Nuxt/Velmora/docs/team-rules.md)
-- [docs/project-discovery.md](/Users/kaffein/MY%20PROJECT/Development/Codex/Nuxt/Velmora/docs/project-discovery.md)
+- If shared storefront copy changes, update the locale JSON sources in the same delivery instead of leaving temporary inline text.
+- Any new section or page copy must be written immediately in the real subject and SEO intent of that section:
+  use store-ready topical language, not placeholder text or internal implementation explanations.
+- `Context7` and `Exa` are approved research tools for this repository:
+  use `Context7` for official documentation lookup and `Exa` for broader research or code-context discovery.
+  They are not runtime app dependencies.
 
 Primary backlog:
 
@@ -187,9 +195,10 @@ Primary backlog:
 ## Important Notes
 
 - `@nuxtjs/sitemap` is currently installed with `fast-xml-parser@5.4.2` pinned because `5.5.0` resolved incorrectly in this environment during setup.
-- KyivType Sans and e-Ukraine are the active brand typography direction and should be provided locally through `public/fonts/kyivtype-sans/` and `public/fonts/e-ukraine/`.
+- The active local project fonts are currently `Kyiv Type Serif` for display typography and `e-Ukraine` for body/UI text.
+- Current shipped local font files are loaded from `public/fonts/kyiv-type/` and `public/fonts/e-ukraine/`.
+- Only the font files that actually exist in the repository should be referenced in `@font-face`.
 - `@nuxt/fonts` remains installed in the stack, but the active project font integration is local `@font-face` based.
-- Git repository initialization and remote backlog sync are not configured yet.
 
 ## Next Recommended Tasks
 

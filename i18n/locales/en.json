@@ -6,99 +6,511 @@
     "cart": "Cart",
     "menu": "Menu"
   },
+  "cartDrawer": {
+    "header": {
+      "title": "Cart",
+      "count": "{count} items",
+      "emptyCount": "Empty",
+      "closeLabel": "Close cart"
+    },
+    "shipping": {
+      "label": "Shipping status",
+      "threshold": "800",
+      "summaryTemplate": "{subtotal} of {threshold} to unlock free shipping",
+      "remainingTemplate": "{amount} left",
+      "unlockedLabel": "Free shipping unlocked"
+    },
+    "itemsTitle": "Items in your cart",
+    "emptyState": {
+      "title": "Your cart is still empty",
+      "description": "Add products from the homepage or collection pages and they will appear here right away."
+    },
+    "labels": {
+      "remove": "Remove item",
+      "decrease": "Decrease quantity",
+      "increase": "Increase quantity",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "shippingCalculated": "Calculated at checkout",
+      "total": "Total",
+      "checkout": "Checkout",
+      "continueShopping": "Continue shopping"
+    },
+    "upsell": {
+      "title": "Often added with this",
+      "items": [
+        {
+          "title": "Bath mat",
+          "meta": "50×80 · Beige",
+          "price": "340 UAH",
+          "rating": "★★★★★",
+          "button": "Add",
+          "mediaColor": "rgba(238,237,254,0.88)"
+        },
+        {
+          "title": "Natural soap",
+          "meta": "Lavender · 100 g",
+          "price": "95 UAH",
+          "rating": "★★★★★",
+          "button": "Add",
+          "mediaColor": "rgba(225,245,238,0.88)"
+        }
+      ]
+    },
+    "giftWrap": {
+      "title": "Gift wrap",
+      "description": "Ribbon + signed card",
+      "price": "+65 UAH",
+      "enabled": true
+    },
+    "orderNote": {
+      "title": "Order note",
+      "placeholder": "For example: add a small card with a note..."
+    },
+    "promoCode": {
+      "title": "Promo code",
+      "placeholder": "Enter promo code",
+      "action": "Apply",
+      "appliedLabel": "Promo code active",
+      "removeAction": "Remove",
+      "invalidLabel": "This promo code could not be applied to the current cart"
+    },
+    "footer": {
+      "payments": ["VISA", "MC", "Apple Pay", "GPay"],
+      "trust": [
+        { "icon": "ph:lock", "label": "Secure checkout" },
+        { "icon": "ph:arrow-counter-clockwise", "label": "30-day returns" }
+      ]
+    }
+  },
+  "header": {
+    "searchPlaceholder": "Search collections, textiles, and sets",
+    "searchAction": "Search",
+    "utilityStory": "About the brand",
+    "utilityAccount": "Account",
+    "utilityWishlist": "Wishlist",
+    "quickLinks": [
+      { "label": "Bedroom", "href": "/collections/women" },
+      { "label": "Bath", "href": "/collections/women" },
+      { "label": "Throws", "href": "/collections/women" },
+      { "label": "Decor", "href": "/collections/women" }
+    ],
+    "tabs": [
+      {
+        "key": "towels",
+        "label": "Towels",
+        "to": "/collections/women",
+        "panel": {
+          "columns": [
+            {
+              "title": "By type",
+              "links": [
+                { "label": "Bath towels", "href": "/collections/women", "meta": "48" },
+                { "label": "Face towels", "href": "/collections/women", "meta": "24" },
+                { "label": "Kitchen towels", "href": "/collections/women", "meta": "32" },
+                { "label": "Beach towels", "href": "/collections/women", "meta": "18" }
+              ]
+            },
+            {
+              "title": "By material",
+              "links": [
+                { "label": "100% cotton", "href": "/collections/women", "icon": "ph:leaf" },
+                { "label": "Bamboo blend", "href": "/collections/women", "icon": "ph:drop" },
+                { "label": "Waffle texture", "href": "/collections/women", "icon": "ph:grid-four" },
+                { "label": "Light summer edits", "href": "/collections/women", "icon": "ph:sun" }
+              ]
+            },
+            {
+              "title": "Popular",
+              "links": [
+                { "label": "Best sellers", "href": "/collections/women", "meta": "Top" },
+                { "label": "New arrivals", "href": "/collections/women", "meta": "New" },
+                { "label": "Gift sets", "href": "/collections/women", "meta": "Gift" },
+                { "label": "Bath edit", "href": "/collections/women", "meta": "Edit" }
+              ]
+            }
+          ],
+          "featured": {
+            "eyebrow": "Solmio pick",
+            "title": "Soft towels for the daily bath ritual",
+            "description": "A calm edit of bath and face towels in restrained tones for modern bathrooms.",
+            "href": "/collections/women",
+            "cta": "View collection"
+          }
+        }
+      },
+      {
+        "key": "bedding",
+        "label": "Bedding",
+        "to": "/collections/women",
+        "panel": {
+          "columns": [
+            {
+              "title": "Sets",
+              "links": [
+                { "label": "Sateen bedding", "href": "/collections/women", "meta": "18" },
+                { "label": "Linen sets", "href": "/collections/women", "meta": "12" },
+                { "label": "Solid colour sets", "href": "/collections/women", "meta": "22" },
+                { "label": "Gift sets", "href": "/collections/women", "meta": "9" }
+              ]
+            },
+            {
+              "title": "For the bedroom",
+              "links": [
+                { "label": "Pillowcases", "href": "/collections/women", "icon": "ph:pillow" },
+                { "label": "Throws and coverlets", "href": "/collections/women", "icon": "ph:armchair" },
+                { "label": "Textile pairings", "href": "/collections/women", "icon": "ph:squares-four" },
+                { "label": "Quiet palettes", "href": "/collections/women", "icon": "ph:palette" }
+              ]
+            },
+            {
+              "title": "Shortcuts",
+              "links": [
+                { "label": "Bedroom edits", "href": "/collections/women", "meta": "Guide" },
+                { "label": "Hotel-inspired sets", "href": "/collections/women", "meta": "Pro" },
+                { "label": "Summer fabrics", "href": "/collections/women", "meta": "Light" },
+                { "label": "Pastel tones", "href": "/collections/women", "meta": "Soft" }
+              ]
+            }
+          ],
+          "featured": {
+            "eyebrow": "Bedroom focus",
+            "title": "Bedding for a calm, softer bedroom atmosphere",
+            "description": "Choose sets that layer cleanly in texture, colour, and everyday comfort.",
+            "href": "/collections/women",
+            "cta": "Enter bedroom"
+          }
+        }
+      },
+      {
+        "key": "sets",
+        "label": "Sets",
+        "to": "/collections/women",
+        "panel": {
+          "columns": [
+            {
+              "title": "Ready-made edits",
+              "links": [
+                { "label": "Bedroom sets", "href": "/collections/women", "meta": "12" },
+                { "label": "Bath sets", "href": "/collections/women", "meta": "8" },
+                { "label": "Gift bundles", "href": "/collections/women", "meta": "15" },
+                { "label": "Seasonal bundles", "href": "/collections/women", "meta": "6" }
+              ]
+            },
+            {
+              "title": "Formats",
+              "links": [
+                { "label": "Minimal sets", "href": "/collections/women", "icon": "ph:sparkle" },
+                { "label": "Family bundles", "href": "/collections/women", "icon": "ph:users-three" },
+                { "label": "Travel textiles", "href": "/collections/women", "icon": "ph:bag" },
+                { "label": "Soft decor", "href": "/collections/women", "icon": "ph:flower-lotus" }
+              ]
+            },
+            {
+              "title": "Fast entry",
+              "links": [
+                { "label": "New sets", "href": "/collections/women", "meta": "New" },
+                { "label": "Top picks", "href": "/collections/women", "meta": "Top" },
+                { "label": "Gift-ready", "href": "/collections/women", "meta": "Gift" },
+                { "label": "Ready to shop", "href": "/collections/women", "meta": "Ready" }
+              ]
+            }
+          ],
+          "featured": {
+            "eyebrow": "Curated sets",
+            "title": "Ready textile sets without the extra catalogue friction",
+            "description": "Bedroom, bath, and gifting edits prepared for simpler decisions and calmer interiors.",
+            "href": "/collections/women",
+            "cta": "Shop sets"
+          }
+        }
+      },
+      {
+        "key": "offers",
+        "label": "Offers",
+        "badge": "New",
+        "to": "/collections/promotions"
+      },
+      {
+        "key": "journal",
+        "label": "Journal",
+        "to": "/journal"
+      }
+    ],
+    "searchPanel": {
+      "eyebrow": "Quick search",
+      "title": "Search home textiles, collections, and curated room edits",
+      "description": "Find bedding, towels, sets, and soft decor through cleaner category-led shortcuts and product intent.",
+      "suggestionsTitle": "Popular searches",
+      "suggestions": [
+        "sateen bedding",
+        "bath towels",
+        "bedroom set",
+        "living room throws"
+      ],
+      "linksTitle": "Quick links",
+      "links": [
+        { "label": "All collections", "href": "/collections" },
+        { "label": "Journal", "href": "/journal" },
+        { "label": "Brand story", "href": "/about" }
+      ],
+      "closeLabel": "Close search"
+    }
+  },
   "navigation": {
     "home": "Home",
     "collection": "Collections",
+    "collections": "Collections",
     "story": "Brand story",
     "journal": "Journal"
   },
   "seo": {
     "home": {
-      "title": "Home textiles for calm, tactile interiors",
-      "description": "Velmora blends natural textures, modern design, and everyday comfort across bedding, throws, towels, and decorative accents."
+      "title": "Solmio home textiles for calm, warm interiors",
+      "description": "Solmio creates bedding, towels, and home textiles with natural fabrics, soft textures, and everyday comfort for calmer modern homes."
     }
   },
   "home": {
+    "announcement": {
+      "eyebrow": "Spring edit",
+      "title": "The new bedroom edit is now live.",
+      "description": "Limited offer running through the end of the week.",
+      "primaryCta": "Open",
+      "primaryHref": "/collections/women",
+      "items": [
+        { "icon": "ph:truck", "label": "Free shipping from 3000 UAH equivalent" },
+        { "icon": "ph:leaf", "label": "Natural textures for calm interiors" },
+        { "icon": "ph:sparkle", "label": "New bedroom drop now live" },
+        { "icon": "ph:armchair", "label": "Quiet palettes for every room" }
+      ]
+    },
     "hero": {
-      "eyebrow": "Velmora essentials",
-      "title": "Textiles that make a home feel warm and visually quiet.",
-      "description": "Soft natural materials, restrained tones, and coordinated collections designed to layer easily across contemporary interiors.",
-      "primaryCta": "Explore collections",
-      "secondaryCta": "Brand philosophy",
+      "eyebrow": "New collection · 2026",
+      "title": "Morning begins with softness",
+      "description": "Bedding, towels, and Solmio home textiles for people who value restful sleep, natural softness, and a true feeling of comfort at home.",
+      "primaryCta": "Explore collection",
+      "secondaryCta": "Gift-ready sets",
       "stats": [
-        { "label": "Natural textures", "value": "100%" },
-        { "label": "Room-led ranges", "value": "4" },
-        { "label": "Interior mood", "value": "Soft" }
-      ],
-      "featureCard": {
-        "eyebrow": "Spring layer",
-        "title": "A bedroom you want to come back to earlier.",
-        "description": "Bedding sets, throws, and decorative accents curated into textile stories that feel composed instead of busy."
+        { "label": "100% cotton", "value": "true" },
+        { "label": "OEKO-TEX", "value": "true" },
+        { "label": "Gift wrap", "value": "true" }
+      ]
+    },
+    "socialProof": {
+      "eyebrow": "Social proof",
+      "title": "Customer trust",
+      "items": [
+        { "icon": "ph:package", "value": "8,200+", "label": "orders" },
+        { "icon": "ph:star", "value": "4.9", "label": "average rating" },
+        { "icon": "ph:thumbs-up", "value": "97%", "label": "recommend us" },
+        { "icon": "ph:clock-countdown", "value": "4 years", "label": "in the market" }
+      ]
+    },
+    "usp": {
+      "eyebrow": "Solmio benefits",
+      "title": "Home textiles chosen for calmer bedrooms, bathrooms, and gift-ready everyday comfort",
+      "description": "Solmio bedding, towels, and home textiles are made for practical daily comfort: natural-feel fabrics, calm colors, trusted quality, and thoughtful textile solutions for modern homes.",
+      "items": [
+        { "icon": "ph:flower-lotus", "title": "Natural-feel bedding and home textiles", "description": "Soft bedding, towels, and textile essentials designed to bring everyday comfort and a calmer feel to modern home spaces." },
+        { "icon": "ph:seal-check", "title": "Trusted certified material quality", "description": "Solmio home textiles are made from materials chosen for comfort, durability, and reliable everyday use in the bedroom and bathroom." },
+        { "icon": "ph:van", "title": "Fast delivery across Ukraine", "description": "We ship bedding, towels, and curated textile sets quickly across Ukraine so customers can update their home without long delays." },
+        { "icon": "ph:gift-card", "title": "Gift-ready textile sets and wrapping", "description": "Choose practical textile gifts for the home with ready gift wrapping when you need a cleaner and easier gifting option." }
+      ]
+    },
+    "categoryRailMeta": {
+      "summary": "You can reuse this section multiple times on the homepage with different collection handles, and each card will automatically pull the collection image, title, short description, and product count from Shopify.",
+      "productCount": "{count} products",
+      "openCollection": "Open collection",
+      "collectionLabel": "Collection",
+      "cardKicker": "Solmio Edit"
+    },
+    "categoryRails": [
+      {
+        "id": "category-rail-main",
+        "eyebrow": "Categories",
+        "title": "What are you looking for?",
+        "description": "Choose the main Solmio categories: towels, bedding, and curated sets for the home or gifting.",
+        "summary": "Explore five collection-led entry points with live Shopify imagery, short collection descriptions, and dynamic product counts that can be reused in multiple homepage sections.",
+        "note": "Collection",
+        "primaryCta": "All collections",
+        "primaryHref": "/collections",
+        "items": [
+          {
+            "title": "Towels",
+            "description": "Bath, face, and kitchen towels for everyday home rituals.",
+            "collectionHandle": "women",
+            "tone": "bg-[rgba(231,220,207,0.72)]",
+            "icon": "ph:drop",
+            "cta": "Open",
+            "handleLabel": "Towels"
+          },
+          {
+            "title": "Bedding",
+            "description": "Bedding sets, pillowcases, and soft layers for the modern bedroom.",
+            "collectionHandle": "women",
+            "tone": "bg-[rgba(211,209,199,0.74)]",
+            "icon": "ph:bed",
+            "cta": "Open",
+            "handleLabel": "Bedding"
+          },
+          {
+            "title": "Sets",
+            "description": "Ready textile bundles for gifting, bedrooms, and bathrooms.",
+            "collectionHandle": "women",
+            "tone": "bg-[rgba(241,239,232,0.92)]",
+            "icon": "ph:gift",
+            "cta": "Open",
+            "handleLabel": "Sets"
+          }
+        ]
+      }
+    ],
+    "featuredProducts": {
+      "loading": "Loading Shopify products...",
+      "emptyNoCollection": "To render this block, set a Shopify collection handle in the featured products section configuration.",
+      "emptyNoProducts": "No products were returned for collection \"{handle}\". Check the handle and the Shopify collection contents.",
+      "editorialNote": "This section brings together bedroom essentials shoppers actually look for: bedding sets, soft fabrics, everyday color options, and sizes that are easy to match to a calmer home routine.",
+      "curatedLabel": "Curated selection",
+      "productCount": "{count} products",
+      "previous": "Previous products",
+      "next": "Next products",
+      "priceLabel": "Price",
+      "openProduct": "View product",
+      "addToCart": "Add to cart",
+      "colorsLabel": "Colors",
+      "sizesLabel": "Sizes",
+      "badges": {
+        "new": "New",
+        "bestseller": "Bestseller",
+        "top-seller": "Top seller",
+        "sale": "Sale",
+        "discount": "Discount",
+        "limited": "Limited",
+        "premium": "Premium",
+        "exclusive": "Exclusive",
+        "recommended": "Recommended",
+        "popular": "Popular"
       },
-      "materialCards": [
+      "sliderHint": "Swipe or scroll to browse",
+      "inStock": "In stock",
+      "soldOut": "Sold out"
+    },
+    "featuredProductSections": [
+      {
+        "id": "featured-bestsellers",
+        "eyebrow": "Popular products",
+        "title": "Most chosen this week",
+        "description": "Popular Solmio bedding, towels, and gift-ready sets most often added to the cart for everyday home comfort.",
+        "primaryCta": "View all",
+        "collectionHandle": "women"
+      }
+    ],
+    "giftCta": {
+      "eyebrow": "Gift idea",
+      "title": "Towel set in gift-ready wrapping",
+      "description": "A ready textile gift with ribbon and card for warmer home rituals.",
+      "cta": "Choose the set",
+      "href": "/collections/women",
+      "icon": "ph:gift",
+      "imageSrc": "",
+      "imageAlt": "Solmio gift-ready home textile set"
+    },
+    "brandStory": {
+      "eyebrow": "About Solmio",
+      "title": "Textiles that make home feel warmer",
+      "description": "Solmio is a home textile brand for people who value restful sleep, soft natural fabrics, and a real feeling of warmth and comfort in everyday life.",
+      "cta": "Our story",
+      "href": "/about",
+      "imageSrc": "",
+      "imageAlt": "Editorial Solmio home textile scene"
+    },
+    "shippingProgress": {
+      "label": "Shipping",
+      "emptyLabel": "Track your progress to free shipping",
+      "actionLabel": "Open cart",
+      "note": "Free shipping from 800 UAH"
+    },
+    "reviews": {
+      "eyebrow": "Reviews",
+      "title": "Customer reviews",
+      "description": "Real customer reviews for Solmio bedding, towels, and home textiles make it easier to judge fabric quality, everyday comfort, and the full shopping experience before you order.",
+      "ratingValue": "4.9",
+      "ratingStars": "★★★★★",
+      "ratingLabel": "Verified reviews for premium home textiles",
+      "ratingNote": "Bedding, towels, and home textile feedback from Solmio customers",
+      "viewAllLabel": "View all reviews",
+      "modalTitle": "All customer reviews",
+      "items": [
         {
-          "eyebrow": "Cotton touch",
-          "title": "Cotton",
-          "description": "A breathable base for daily comfort and effortless care."
+          "initials": "NS",
+          "name": "Natalia S.",
+          "location": "Kyiv",
+          "rating": "★★★★★",
+          "text": "I ordered a bedding set and the fabric feels soft, well-finished, and still looks great after washing. I bought one for myself and one as a gift.",
+          "note": "Verified purchase"
         },
         {
-          "eyebrow": "Quiet weight",
-          "title": "Throws",
-          "description": "A tactile layer for reading corners, evenings, and warmth across the home."
+          "initials": "OM",
+          "name": "Oleh M.",
+          "location": "Lviv",
+          "rating": "★★★★★",
+          "text": "Solmio towels absorb water really well, feel soft, and look more premium than most mass-market options. This is already my third order.",
+          "note": "Verified purchase"
         }
       ]
     },
-    "collections": {
-      "eyebrow": "Curated by room",
-      "title": "Collections that shape the whole home into one atmosphere.",
-      "description": "Each category is built to work on its own and together, from bedding to towels and decorative cushions.",
+    "ugc": {
+      "eyebrow": "UGC / Instagram",
+      "title": "Solmio in your home",
+      "description": "Customer photos show how Solmio bedding, towels, and home textiles look in real interiors. This makes it easier to judge true colors, fabric texture, and styling ideas before choosing textiles for the bedroom or bathroom.",
+      "handle": "solmio.ua",
+      "href": "/about",
+      "ctaLabel": "View customer photo edit",
+      "note": "Share your own photo with #solmio to be featured in the Solmio home textile gallery.",
       "items": [
-        {
-          "badge": "01",
-          "title": "Bedding",
-          "description": "Calm colors, balanced weight, and tactile softness for the daily ritual of rest.",
-          "tone": "bg-gradient-to-br from-stone-500 to-stone-700"
-        },
-        {
-          "badge": "02",
-          "title": "Throws",
-          "description": "An extra layer that adds warmth and depth to the room without visual clutter.",
-          "tone": "bg-gradient-to-br from-amber-700 to-orange-800"
-        },
-        {
-          "badge": "03",
-          "title": "Towels",
-          "description": "Dense, soft, and durable textures for a bathroom with a quiet spa sensibility.",
-          "tone": "bg-gradient-to-br from-teal-700 to-cyan-800"
-        },
-        {
-          "badge": "04",
-          "title": "Decorative pillows",
-          "description": "A finishing textile accent that ties together the sofa, lounge chair, and bedroom.",
-          "tone": "bg-gradient-to-br from-rose-700 to-red-800"
-        }
+        { "tone": "rgba(241,239,232,0.92)", "label": "Solmio bedroom", "href": "", "imageSrc": "/images/hero.webp", "imageAlt": "Solmio bedding styled in a bright bedroom" },
+        { "tone": "rgba(211,209,199,0.78)", "label": "Gift edit", "href": "", "imageSrc": "/images/gift.webp", "imageAlt": "Solmio home textile gift set" },
+        { "tone": "rgba(234,243,222,0.86)", "label": "Soft home textures", "href": "", "imageSrc": "/images/brand-story.webp", "imageAlt": "Solmio home textile scene in a real interior" },
+        { "tone": "rgba(250,238,218,0.86)", "label": "Textile detail", "href": "", "imageSrc": "/images/gif.webp", "imageAlt": "Detailed Solmio fabric styling" },
+        { "tone": "rgba(180,178,169,0.72)", "label": "+48", "href": "", "imageSrc": "/images/hero.webp", "imageAlt": "Expanded customer gallery for Solmio home textiles" }
       ]
     },
     "values": {
-      "eyebrow": "Brand philosophy",
-      "title": "Comfort, aesthetics, quality.",
-      "description": "Velmora is built for modern homes where textiles do more than complement the interior, they shape a harmonious place to rest.",
+      "eyebrow": "Why shop Solmio",
+      "title": "Why customers choose Solmio home textiles",
+      "description": "Solmio pairs certified fabrics, secure checkout, and easy return terms so shopping for bedding, towels, and home textiles feels calm, clear, and reliable.",
       "items": [
         {
-          "symbol": "✦",
-          "title": "Natural materials",
-          "description": "Priority goes to soft, practical fabrics that age well and feel good in daily use."
+          "icon": "ph:certificate",
+          "title": "Certified materials",
+          "description": "We select bedding and home textile fabrics that feel dependable, soft, and comfortable for everyday use.",
+          "meta": "OEKO-TEX"
         },
         {
-          "symbol": "▣",
-          "title": "Compatible collections",
-          "description": "Pieces are designed to mix across rooms and seasons without stylistic conflict."
+          "icon": "ph:credit-card",
+          "title": "Secure checkout flow",
+          "description": "Customers can place bedding and towel orders through a protected checkout flow without extra friction.",
+          "meta": "Secure"
         },
         {
-          "symbol": "✳",
-          "title": "Quiet elegance",
-          "description": "Minimal design without excess, bringing a softer kind of expression into the home."
+          "icon": "ph:arrow-counter-clockwise",
+          "title": "Easy returns and support",
+          "description": "You get clear return terms and responsive help when you need support with size, gifting, or product selection.",
+          "meta": "30 days"
         }
+      ]
+    },
+    "newsletter": {
+      "eyebrow": "Subscribe",
+      "title": "−10% on your first order",
+      "description": "Subscribe to Solmio updates for early access to new bedding, towels, and home textile collections, along with private offers and practical textile care inspiration.",
+      "placeholder": "Your email",
+      "buttonLabel": "Get −10%",
+      "note": "No spam. Just new collections, private offers, and helpful home textile inspiration.",
+      "items": [
+        { "icon": "ph:tag", "title": "Private offers" },
+        { "icon": "ph:sparkle", "title": "Early access to new collections" },
+        { "icon": "ph:armchair", "title": "Bedroom and bathroom ideas" }
       ]
     }
   },
@@ -113,10 +525,181 @@
       "title": "Collection",
       "description": "This route will later host the Shopify-backed collection detail view with hero, products, SEO, description, and related content blocks."
     },
+    "productDetail": {
+      "eyebrow": "Product detail",
+      "title": "Shop Solmio home textiles",
+      "description": "Choose the right color and size, review pricing and delivery details, and order Solmio home textiles made for calm bedrooms, bathrooms, and everyday comfort.",
+      "notFoundTitle": "This product is not available right now.",
+      "notFoundDescription": "The product page could not be loaded or the item is currently hidden in Shopify. Browse the Solmio collections to continue shopping.",
+      "backToCollections": "Browse collections",
+      "breadcrumbs": {
+        "home": "Home",
+        "collections": "Collections"
+      },
+      "saleBadge": "Sale",
+      "bestsellerBadge": "Best seller",
+      "inStock": "In stock",
+      "soldOut": "Sold out",
+      "saveLabel": "Save {amount}",
+      "showMore": "Show more",
+      "showLess": "Show less",
+      "previousImage": "Previous image",
+      "nextImage": "Next image",
+      "zoomImage": "Zoom image",
+      "closeZoom": "Close zoom view",
+      "skuLabel": "SKU",
+      "colorLabel": "Color",
+      "sizeLabel": "Size",
+      "shippingProgress": {
+        "label": "Cart plus this item: {amount}",
+        "remaining": "{amount} left for free shipping",
+        "reached": "Free shipping is already unlocked"
+      },
+      "addToCart": "Add to cart · {amount}",
+      "buyNow": "Buy now",
+      "stickyAddToCart": "Add to cart",
+      "giftWrapTitle": "Gift wrap",
+      "giftWrapDescription": "Kraft box, ribbon, and a note card for a ready-to-gift order.",
+      "certificationTitle": "Comfort-led textiles for everyday use",
+      "certificationDescription": "Solmio focuses on home textiles that feel soft, look calm in modern interiors, and stay practical for daily routines.",
+      "highlights": [
+        {
+          "icon": "ph:drop",
+          "title": "Everyday comfort",
+          "description": "Soft home textiles for restful bedrooms, calm bathrooms, and a warmer daily routine."
+        },
+        {
+          "icon": "ph:flower-lotus",
+          "title": "Calm color palette",
+          "description": "Natural shades and quiet tones fit easily into modern interiors."
+        },
+        {
+          "icon": "ph:truck",
+          "title": "Easy ordering",
+          "description": "Choose the right variant, add it to the cart, and get fast shipping across Ukraine."
+        }
+      ],
+      "accordion": {
+        "description": "Product description",
+        "materials": "Materials and care",
+        "delivery": "Shipping and payment",
+        "returns": "Returns and exchanges"
+      },
+      "reviews": {
+        "eyebrow": "Customer reviews",
+        "title": "What customers say about Solmio",
+        "description": "Real Solmio customer feedback about bedding, towels, and home textiles helps clarify fabric quality, comfort, and the overall shopping experience before you order.",
+        "ratingValue": "4.9",
+        "ratingStars": "★★★★★",
+        "ratingLabel": "Verified reviews about the Solmio brand",
+        "ratingNote": "Real feedback on fabric feel, colors, comfort, and service",
+        "viewAllLabel": "View all reviews",
+        "modalTitle": "All Solmio customer reviews",
+        "items": [
+          {
+            "initials": "NS",
+            "name": "Natalia S.",
+            "location": "Kyiv",
+            "rating": "★★★★★",
+            "text": "I ordered a bedding set and the fabric feels soft, comfortable, and still keeps its shape after washing. It feels like a solid everyday choice for the bedroom.",
+            "note": "Verified purchase"
+          },
+          {
+            "initials": "OM",
+            "name": "Oleh M.",
+            "location": "Lviv",
+            "rating": "★★★★★",
+            "text": "I really liked the finish and the calm color tone. The textile looks neat in real life and the delivery was quick and smooth.",
+            "note": "Verified purchase"
+          },
+          {
+            "initials": "IK",
+            "name": "Iryna K.",
+            "location": "Odesa",
+            "rating": "★★★★★",
+            "text": "I first bought towels and later ordered bedding as well. Solmio looks refined in the interior and the fabrics genuinely feel soft and well made.",
+            "note": "Verified purchase"
+          },
+          {
+            "initials": "MB",
+            "name": "Mariia B.",
+            "location": "Dnipro",
+            "rating": "★★★★★",
+            "text": "The textile does not feel cheap and the texture is pleasant to the touch. It works well both for your own home and as a thoughtful gift.",
+            "note": "Verified purchase"
+          }
+        ]
+      },
+      "relatedProducts": {
+        "eyebrow": "Related products",
+        "title": "More Solmio products",
+        "titleWithCollection": "More from the {title} collection",
+        "description": "Browse more Solmio home textiles that pair naturally with your current pick for the bedroom, bathroom, or gift-ready home edit.",
+        "descriptionWithCollection": "Explore more pieces from the {title} collection to complete your order with matching textures, calm colors, and practical home textile essentials.",
+        "primaryCta": "View collection",
+        "emptyState": "There are no other products in this collection yet."
+      },
+      "completeSet": {
+        "eyebrow": "Complete the set",
+        "title": "Complete the set for a calmer home",
+        "titleWithCollection": "Complete your set with pieces from {title}",
+        "description": "Add pillowcases, sheets, throws, or other Solmio home textiles to build a more complete order for the bedroom, gifting, or a calmer everyday home routine.",
+        "descriptionWithCollection": "Explore more pieces from the {title} collection to complete your order with matching tones, compatible textures, and practical home textile essentials.",
+        "primaryCta": "Browse the edit",
+        "emptyState": "There is no matching complete-the-set edit for this product yet."
+      },
+      "quickAnswers": {
+        "eyebrow": "FAQ / care",
+        "title": "Quick answers before you order",
+        "description": "Short answers about care, delivery, payment, and exchanges help shoppers choose Solmio home textiles with more confidence before checkout.",
+        "items": [
+          {
+            "id": "care",
+            "icon": "ph:drop-half-bottom",
+            "title": "How should I care for Solmio textiles?",
+            "text": "Follow the care instructions on the product label, use gentle wash cycles, and choose soft detergents to help the fabric stay comfortable, clean-looking, and pleasant to the touch."
+          },
+          {
+            "id": "delivery",
+            "icon": "ph:truck",
+            "title": "How long does shipping across Ukraine take?",
+            "text": "Most Solmio orders ship quickly, while final delivery timing depends on the destination city and shipping provider. The latest estimate appears during checkout."
+          },
+          {
+            "id": "payment",
+            "icon": "ph:credit-card",
+            "title": "Which payment methods are available?",
+            "text": "Popular checkout payment methods are available so you can choose the most convenient option when ordering bedding, towels, or other Solmio home textiles."
+          },
+          {
+            "id": "returns",
+            "icon": "ph:arrows-left-right",
+            "title": "Can I return or exchange the product?",
+            "text": "Yes. If the size or color is not the right fit, you can request a return or exchange within the allowed period as long as the product remains in its original condition."
+          }
+        ]
+      },
+      "recentlyViewed": {
+        "eyebrow": "You also viewed",
+        "title": "Recently viewed Solmio products",
+        "description": "Return to the Solmio products you opened earlier to compare colors, sizes, and textures before building a more complete home textile order.",
+        "primaryCta": "Browse collections",
+        "emptyState": "The products you view next will appear here."
+      },
+      "details": {
+        "materialsDefault": "Materials: soft-touch textiles chosen for everyday comfort and a calm home feel.\nCare: follow the instructions on the product label, wash on a gentle cycle, and avoid harsh bleaching products to help the textile stay neat for longer.",
+        "materialsBedding": "Materials: bedding fabric with a pleasant hand feel designed for everyday comfort and a calmer bedroom look.\nCare: wash at a gentle temperature, dry in a low-impact cycle or naturally, and iron at a medium setting when needed.",
+        "materialsTowels": "Materials: soft terry fabric with good absorbency for everyday bathroom use.\nCare: wash separately from more delicate fabrics, avoid overloading the machine, and do not rely on heavy softener use if you want the pile to stay more absorbent.",
+        "materialsKitchen": "Materials: practical cotton-based kitchen textile suited to everyday use and frequent washing.\nCare: wash on a regular cotton setting, dry fully before reuse, and avoid products that can leave a strong residual scent in the fabric.",
+        "materialsBlankets": "Materials: soft home-textile layering designed for extra warmth, decorative styling, and everyday comfort in the bedroom or living space.\nCare: choose a gentle wash or dry-cleaning method based on the product label and dry flat when possible to help the fabric keep its shape.",
+        "delivery": "Orders ship across Ukraine with popular payment methods available at checkout. Free shipping applies once the cart reaches the qualifying threshold.",
+        "returns": "If the size or shade is not the right fit, you can request a return or exchange within the allowed window as long as the product remains in its original condition."
+      }
+    },
     "about": {
       "eyebrow": "Brand point of view",
-      "title": "Velmora builds the language of comfort through textiles.",
-      "description": "The brand centers on soft natural materials, modern aesthetics, and pieces that combine into a calm, coherent home."
+      "title": "Solmio creates textiles that make home feel warmer.",
+      "description": "Solmio is built around restful sleep, natural materials, minimal design, and calm colors that fit naturally into modern homes."
     },
     "journal": {
       "eyebrow": "Editorial space",
@@ -125,11 +708,34 @@
     }
   },
   "footer": {
-    "eyebrow": "Velmora studio",
+    "eyebrow": "Solmio studio",
     "title": "Home begins with the feeling of fabric.",
-    "description": "A home textile brand for spaces you want to slow down, warm up, and keep visually composed.",
+    "description": "A home textile brand for spaces where you want to feel warmth, softness, and a calmer sense of home every day.",
     "navigation": "Navigation",
     "contact": "Contact",
-    "backHome": "Back home"
+    "socialLabel": "Social",
+    "backHome": "Back home",
+    "note": "Shipping across Ukraine and support for every order.",
+    "copyright": "© 2026 Solmio. All rights reserved.",
+    "links": [
+      { "label": "Home", "href": "/" },
+      { "label": "Collections", "href": "/collections" },
+      { "label": "Brand story", "href": "/about" },
+      { "label": "Journal", "href": "/journal" }
+    ],
+    "contactItems": [
+      { "label": "Solmio email", "href": "", "icon": "ph:envelope-simple" },
+      { "label": "Support for gifting, sizing, and order help", "href": "", "icon": "ph:headset" }
+    ],
+    "socials": [
+      { "label": "Instagram", "href": "https://instagram.com/", "icon": "ph:instagram-logo" },
+      { "label": "Pinterest", "href": "https://pinterest.com/", "icon": "ph:pinterest-logo" }
+    ],
+    "payments": [
+      { "brand": "visa", "label": "Visa" },
+      { "brand": "mastercard", "label": "Mastercard" },
+      { "brand": "apple-pay", "label": "Apple Pay" },
+      { "brand": "google-pay", "label": "Google Pay" }
+    ]
   }
 }

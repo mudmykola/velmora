@@ -4,9 +4,12 @@
   "private": true,
   "scripts": {
     "build": "nuxt build",
+    "build:worker": "NITRO_PRESET=cloudflare_module nuxt build",
     "dev": "nuxt dev",
+    "deploy:worker": "pnpm build:worker && wrangler deploy",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
+    "preview:worker": "NITRO_PRESET=cloudflare_module wrangler dev",
     "postinstall": "nuxt prepare",
     "test": "vitest run",
     "test:watch": "vitest"
@@ -27,6 +30,7 @@
   "devDependencies": {
     "@iconify-json/ph": "^1.2.2",
     "@nuxtjs/tailwindcss": "^6.14.0",
-    "vitest": "^4.0.18"
+    "vitest": "^4.0.18",
+    "wrangler": "^4.76.0"
   }
 }

@@ -1,4 +1,8 @@
 const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://solmio.local'
+const shopifyStorefrontToken =
+  process.env.NUXT_SHOPIFY_STOREFRONT_TOKEN || process.env.SHOPIFY_STOREFRONT_TOKEN || ''
+const shopifyApiVersion =
+  process.env.NUXT_SHOPIFY_API_VERSION || process.env.SHOPIFY_API_VERSION || '2025-01'
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -12,9 +16,14 @@ export default defineNuxtConfig({
     '@nuxt/fonts'
   ],
   css: ['~/assets/scss/main.scss'],
+  nitro: {
+    cloudflare: {
+      nodeCompat: true
+    }
+  },
   runtimeConfig: {
-    shopifyStorefrontToken: process.env.SHOPIFY_STOREFRONT_TOKEN,
-    shopifyApiVersion: process.env.SHOPIFY_API_VERSION || '2025-01',
+    shopifyStorefrontToken,
+    shopifyApiVersion,
     public: {
       siteUrl,
       siteName: 'Solmio',

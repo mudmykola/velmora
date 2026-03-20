@@ -121,6 +121,8 @@ Copy `.env.example` to `.env` and configure:
 ```bash
 NUXT_PUBLIC_SITE_URL=https://solmio.local
 NUXT_PUBLIC_SHOPIFY_STORE_DOMAIN=your-store.myshopify.com
+NUXT_SHOPIFY_STOREFRONT_TOKEN=replace-with-storefront-token
+NUXT_SHOPIFY_API_VERSION=2025-01
 SHOPIFY_STOREFRONT_TOKEN=replace-with-storefront-token
 SHOPIFY_API_VERSION=2025-01
 ```
@@ -131,6 +133,24 @@ Environment file rules:
 - `.env.example` is the shared template committed to the repository
 - when a new variable is introduced, update `.env.example` in the same task
 - never put personal secrets or machine-specific tokens into `.env.example`
+
+## Cloudflare Deployment
+
+The repository includes GitHub Actions auto-deploy for the Cloudflare Worker on every push to `main`:
+
+- workflow: [deploy-worker.yml](/Users/kaffein/MY%20PROJECT/Development/Codex/Nuxt/Velmora/.github/workflows/deploy-worker.yml)
+- deploy target: `solmio.freelance-mud.workers.dev`
+
+Required GitHub repository secrets:
+
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
+
+Required Cloudflare Worker secret:
+
+- `NUXT_SHOPIFY_STOREFRONT_TOKEN`
+
+The Worker reads its production public runtime variables from [wrangler.toml](/Users/kaffein/MY%20PROJECT/Development/Codex/Nuxt/Velmora/wrangler.toml).
 
 ## Local Development
 

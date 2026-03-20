@@ -1290,3 +1290,75 @@ Scope: Chronological delivery history
 - Summary: Reviewed the repository ignore rules before push, confirmed that environment files and local AI or agent directories are already ignored, and added the local `.sanity` runtime folder so generated Sanity preview files are not accidentally included in a commit.
 - Affected module/route/tool: Repository git ignore rules
 - Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 08:39 EET
+
+- Type: Feature
+- Title: Implement the first CRO-driven Shopify collection detail page shell
+- Summary: Replaced the collection-page placeholder with a real Shopify-backed collection route that loads collection hero data, renders trust and shipping-progress blocks, adds a CRO-oriented toolbar with filter and sort controls, and shows a live product grid with add-to-cart actions and variant-aware color selection.
+- Affected module/route/tool: Collection detail page route, Shopify collection detail API, collection page composable and UI shell
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 09:12 EET
+
+- Type: Improvement
+- Title: Simplify the collection detail page by removing non-essential CRO blocks
+- Summary: Removed the free-shipping progress and promo-offer sections from the collection detail page so the route stays focused on collection browsing, and cleaned the corresponding composable and page bindings after the sections were dropped.
+- Affected module/route/tool: Collection detail page layout, collection detail composable contract
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 09:28 EET
+
+- Type: Refactor
+- Title: Normalize collection route markup to the storefront BEM structure
+- Summary: Added missing BEM wrappers and element classes to the collection detail component and collection route pages so the collection flow follows the same markup contract as the rest of the storefront instead of mixing anonymous utility-only blocks into page-level structure.
+- Affected module/route/tool: Collection detail component markup, collection route page structure
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 09:41 EET
+
+- Type: Refactor
+- Title: Reuse the shared storefront product card in collection listings
+- Summary: Extracted the existing featured-products card into a dedicated reusable product card component and switched the collection detail grid to the same visual and interaction contract, so product cards no longer diverge between the homepage rails and collection listings.
+- Affected module/route/tool: Shared product card component, product rail, collection detail product grid
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 09:49 EET
+
+- Type: Improvement
+- Title: Rebalance the collection detail layout toward the product grid
+- Summary: Reduced the visual weight of the collection hero and expanded the collection product grid to four cards on wide screens so the collection route behaves more like a product-first catalog page instead of letting the introductory hero dominate the viewport.
+- Affected module/route/tool: Collection detail page hero and desktop product grid
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 09:56 EET
+
+- Type: Improvement
+- Title: Compress the collection detail hero into a shorter catalog intro strip
+- Summary: Reduced the collection hero vertically by tightening copy spacing, clamping the description, shrinking metadata pills, and lowering the mobile media height so the collection route gives more room to the product grid immediately below.
+- Affected module/route/tool: Collection detail hero spacing and height
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 09:32 EET
+
+- Type: Feature
+- Title: Deploy the Solmio storefront to Cloudflare Workers
+- Summary: Added Wrangler-based Cloudflare Workers deployment support for the Nuxt storefront, configured the Cloudflare Nitro preset, moved public runtime variables into Wrangler configuration, migrated the Shopify storefront token into Cloudflare Secrets, and deployed the production worker to `solmio.freelance-mud.workers.dev`.
+- Affected module/route/tool: Cloudflare Workers deployment config, runtime environment setup, Wrangler deployment workflow
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 09:48 EET
+
+- Type: Fix
+- Title: Restore Shopify data loading on the Cloudflare Workers production runtime
+- Summary: Normalized the Shopify runtime variable names to Nuxt-compatible `NUXT_*` keys for the Cloudflare Worker, uploaded the matching `NUXT_SHOPIFY_STOREFRONT_TOKEN` secret, redeployed the storefront, and verified that the production Worker now returns live Shopify products and collection cards again.
+- Affected module/route/tool: Cloudflare runtime config, Shopify production data flow, Worker secret mapping
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 10:03 EET
+
+- Type: Feature
+- Title: Add GitHub Actions auto-deploy for the Cloudflare Worker
+- Summary: Added a production deployment workflow that installs dependencies, runs tests, and deploys the Nuxt Cloudflare Worker on every push to `main`, and documented the required GitHub and Cloudflare secrets needed for the automatic release flow.
+- Affected module/route/tool: GitHub Actions CI/CD workflow, deployment documentation, Cloudflare Worker release process
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item

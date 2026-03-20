@@ -10,6 +10,20 @@ let novaPostTokenExpiresAt = 0
 
 const normalizeText = (value) => String(value || '').trim()
 const normalizeQuery = (value) => normalizeText(value).toLowerCase()
+const hasCyrillic = (value) => /[А-Яа-яІіЇїЄєҐґ]/.test(String(value || ''))
+const cleanSettlementLabel = (value) => {
+  const normalized = normalizeText(value)
+  return normalized.replace(/^(місто|село|селище|смт|city|village|town)\s+/i, '')
+}
+const uppercaseFirst = (value) => {
+  const normalized = normalizeText(value)
+
+  if (!normalized) {
+    return ''
+  }
+
+  return normalized.charAt(0).toUpperCase() + normalized.slice(1)
+}
 
 const scoreByQuery = (value, query) => {
   const normalizedValue = normalizeQuery(value)
@@ -97,6 +111,35 @@ const requestNovaPostDivisions = async ({ apiKey, name, limit = 100 } = {}) => {
   return Array.isArray(data?.items) ? data.items : []
 }
 
+const requestNovaPostSettlements = async ({ apiKey, name, limit = 50 } = {}) => {
+  const jwt = await requestNovaPostToken(apiKey)
+  const params = new URLSearchParams()
+
+  params.append('countryCodes[]', 'UA')
+  params.append('limit', String(limit))
+
+  if (normalizeText(name)) {
+    params.append('name', `*${normalizeText(name)}*`)
+  }
+
+  const response = await fetch(`${NOVA_POST_API_BASE_URL}/settlements?${params.toString()}`, {
+    headers: {
+      Accept: 'application/json',
+      Authorization: jwt
+    }
+  })
+  const data = await response.json()
+
+  if (data?.errors?.errorMessage) {
+    throw createError({
+      statusCode: 502,
+      statusMessage: data.errors.errorMessage
+    })
+  }
+
+  return Array.isArray(data?.items) ? data.items : []
+}
+
 export const parseNovaPostDictionaryBuffer = async (arrayBuffer) => {
   const bytes = new Uint8Array(arrayBuffer)
   const isGzip = bytes[0] === 0x1f && bytes[1] === 0x8b
@@ -150,10 +193,16 @@ const getNovaPostDictionary = async () => {
 }
 
 export const normalizeNovaPoshtaCityOption = (item) => {
-  const settlementId = normalizeText(item?.settlement?.id)
-  const settlementName = normalizeText(item?.settlement?.name || item?.addressParts?.city)
+  const settlementId = normalizeText(item?.settlement?.id || item?.id)
+  const alternativeNames = Array.isArray(item?.alternativeNames)
+    ? item.alternativeNames.map(normalizeText).filter(Boolean)
+    : []
+  const localizedAlternativeName = alternativeNames.find((name) => hasCyrillic(name))
+  const settlementName = uppercaseFirst(
+    cleanSettlementLabel(localizedAlternativeName || item?.settlement?.name || item?.name || item?.addressParts?.city)
+  )
   const region = normalizeText(item?.settlement?.region?.name || item?.region?.name)
-  const area = normalizeText(item?.settlement?.region?.parent?.name || item?.parent?.name)
+  const area = normalizeText(item?.settlement?.region?.parent?.name || item?.region?.parent?.name || item?.parent?.name)
 
   if (!settlementId || !settlementName) {
     return null
@@ -193,15 +242,18 @@ const searchNovaPoshtaCitiesFromApi = async ({ apiKey, query, limit = 10 } = {})
     return []
   }
 
-  const items = await requestNovaPostDivisions({
+  const items = await requestNovaPostSettlements({
     apiKey,
     name: query,
-    limit: 120
+    limit: 80
   })
   const settlements = new Map()
 
   items.forEach((item) => {
     const option = normalizeNovaPoshtaCityOption(item)
+    const searchText = Array.isArray(item?.alternativeNames)
+      ? item.alternativeNames.map(normalizeText).join(' ')
+      : ''
 
     if (!option) {
       return
@@ -247,6 +299,9 @@ const searchNovaPoshtaCitiesFromDictionary = async ({ query, limit = 10 } = {}) 
 
   items.forEach((item) => {
     const option = normalizeNovaPoshtaCityOption(item)
+    const searchText = Array.isArray(item?.alternativeNames)
+      ? item.alternativeNames.map(normalizeText).join(' ')
+      : ''
 
     if (!option) {
       return
@@ -254,6 +309,7 @@ const searchNovaPoshtaCitiesFromDictionary = async ({ query, limit = 10 } = {}) 
 
     const score = Math.max(
       scoreByQuery(option.label, searchQuery),
+      scoreByQuery(searchText, searchQuery),
       scoreByQuery(item?.addressParts?.city, searchQuery)
     )
 
@@ -283,18 +339,36 @@ const searchNovaPoshtaCitiesFromDictionary = async ({ query, limit = 10 } = {}) 
     .map(({ score, ...option }) => option)
 }
 
-const searchNovaPoshtaWarehousesFromApi = async ({ apiKey, cityRef, cityName, query, limit = 15 } = {}) => {
+const searchNovaPoshtaWarehousesFromApi = async ({ apiKey, cityRef, query, limit = 15 } = {}) => {
   const normalizedCityRef = normalizeText(cityRef)
 
-  if (!normalizedCityRef || !normalizeText(cityName)) {
+  if (!normalizedCityRef) {
     return []
   }
 
-  const items = await requestNovaPostDivisions({
-    apiKey,
-    name: cityName,
-    limit: 200
+  const jwt = await requestNovaPostToken(apiKey)
+  const params = new URLSearchParams()
+
+  params.append('countryCodes[]', 'UA')
+  params.append('limit', '250')
+  params.append('settlementIds[]', normalizedCityRef)
+
+  const response = await fetch(`${NOVA_POST_API_BASE_URL}/divisions?${params.toString()}`, {
+    headers: {
+      Accept: 'application/json',
+      Authorization: jwt
+    }
   })
+  const data = await response.json()
+
+  if (data?.errors?.errorMessage) {
+    throw createError({
+      statusCode: 502,
+      statusMessage: data.errors.errorMessage
+    })
+  }
+
+  const items = Array.isArray(data?.items) ? data.items : []
   const searchQuery = normalizeQuery(query)
 
   return items
@@ -369,7 +443,6 @@ export const searchNovaPoshtaWarehouses = async ({ apiKey, cityRef, cityName, qu
     return searchNovaPoshtaWarehousesFromApi({
       apiKey,
       cityRef,
-      cityName,
       query,
       limit
     })

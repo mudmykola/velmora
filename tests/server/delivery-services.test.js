@@ -161,7 +161,7 @@ describe('delivery services', () => {
     })
   })
 
-  it('requests Nova Poshta city and warehouse search through the live divisions API when an API key is available', async () => {
+  it('requests Nova Poshta city and warehouse search through settlements + divisions APIs when an API key is available', async () => {
     nativeFetchMock
       .mockResolvedValueOnce({
         json: async () => ({
@@ -172,20 +172,14 @@ describe('delivery services', () => {
         json: async () => ({
           items: [
             {
-              externalId: 'warehouse-ref-1',
-              name: 'Відділення №1: вул. Хрещатик, 22',
-              countryCode: 'UA',
-              settlement: {
-                id: 29713,
+              id: 29713,
+              name: 'Київ',
+              region: {
                 name: 'Київ',
-                region: {
-                  name: 'Київ',
-                  parent: {
-                    name: 'Київська область'
-                  }
+                parent: {
+                  name: 'Київська область'
                 }
-              },
-              address: '01001, Україна, Київ, вул. Хрещатик, 22'
+              }
             }
           ]
         })
@@ -233,7 +227,6 @@ describe('delivery services', () => {
     await expect(searchNovaPoshtaWarehouses({
       apiKey: 'np-key',
       cityRef: '29713',
-      cityName: 'Київ',
       query: 'Хрещатик'
     })).resolves.toEqual([
       {
@@ -256,7 +249,7 @@ describe('delivery services', () => {
 
     expect(nativeFetchMock).toHaveBeenNthCalledWith(
       2,
-      'https://api.novapost.com/v.1.0/divisions?countryCodes%5B%5D=UA&limit=120&name=*%D0%9A%D0%B8%D1%97%D0%B2*',
+      'https://api.novapost.com/v.1.0/settlements?countryCodes%5B%5D=UA&limit=80&name=*%D0%9A%D0%B8%D1%97%D0%B2*',
       {
         headers: {
           Accept: 'application/json',
@@ -267,7 +260,7 @@ describe('delivery services', () => {
 
     expect(nativeFetchMock).toHaveBeenNthCalledWith(
       3,
-      'https://api.novapost.com/v.1.0/divisions?countryCodes%5B%5D=UA&limit=200&name=*%D0%9A%D0%B8%D1%97%D0%B2*',
+      'https://api.novapost.com/v.1.0/divisions?countryCodes%5B%5D=UA&limit=250&settlementIds%5B%5D=29713',
       {
         headers: {
           Accept: 'application/json',

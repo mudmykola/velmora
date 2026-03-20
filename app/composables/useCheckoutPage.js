@@ -570,6 +570,7 @@ export const useCheckoutPage = ({ t, tm, rt, locale }) => {
         path: '/api/delivery/nova-poshta/warehouses',
         params: {
           cityRef: delivery.novaBranch.selectedCity.ref,
+          cityName: delivery.novaBranch.selectedCity.label,
           query
         },
         service: 'nova'

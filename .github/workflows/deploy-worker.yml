@@ -53,3 +53,6 @@ jobs:
 
       - name: Deploy Cloudflare Worker
         run: pnpm deploy:worker
+
+      - name: Smoke test live Nova Poshta delivery lookup
+        run: pnpm test:delivery:smoke https://solmio.freelance-mud.workers.dev

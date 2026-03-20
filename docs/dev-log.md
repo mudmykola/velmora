@@ -1490,3 +1490,11 @@ Scope: Chronological delivery history
 - Summary: Fixed the false error state that appeared after successful Telegram submissions by restoring the missing cart clear action in the checkout composable, then redirected successful orders to a dedicated thank-you route with store-ready messaging and clear next-step actions instead of leaving customers on the checkout screen.
 - Affected module/route/tool: Checkout submit flow, checkout success state handling, thank-you page UX, localized checkout completion copy
 - Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 14:54 EET
+
+- Type: Fix
+- Title: Add delivery smoke verification and normalize Nova Poshta dictionary parsing for Worker runtime
+- Summary: Traced the production-only Nova Poshta checkout failure to runtime differences in how the official divisions dictionary payload is delivered, updated the service layer to parse both gzipped and already-decoded JSON payloads safely, exposed clearer API error messages for diagnosis, and added a reusable smoke-test script plus a post-deploy GitHub Actions check so broken live delivery lookups fail fast after deployment instead of being discovered manually in checkout.
+- Affected module/route/tool: Nova Poshta delivery service layer, checkout delivery API diagnostics, post-deploy Cloudflare Worker verification
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item

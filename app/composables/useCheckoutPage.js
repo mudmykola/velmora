@@ -187,6 +187,7 @@ export const useCheckoutPage = ({ t, tm, rt, locale }) => {
   const localeCode = computed(() => locale.value === 'uk' ? 'uk-UA' : 'en-US')
   const promoCodeValue = ref(discountCode.value || '')
   const lookupTimers = new Map()
+  const lookupRequestVersions = new Map()
   const isClientMounted = ref(false)
   const hasRestoredCheckoutState = ref(false)
   const activeTab = ref('contact')
@@ -447,6 +448,16 @@ export const useCheckoutPage = ({ t, tm, rt, locale }) => {
     lookupTimers.set(key, setTimeout(callback, 260))
   }
 
+  const createLookupVersion = (key) => {
+    const nextVersion = (lookupRequestVersions.get(key) || 0) + 1
+    lookupRequestVersions.set(key, nextVersion)
+    return nextVersion
+  }
+
+  const isLookupVersionCurrent = (key, version) => {
+    return lookupRequestVersions.get(key) === version
+  }
+
   const normalizeDeliveryError = (message, service) => {
     const normalizedMessage = String(message || '').trim()
 
@@ -524,12 +535,18 @@ export const useCheckoutPage = ({ t, tm, rt, locale }) => {
     }
 
     scheduleLookup('nova-branch-cities', async () => {
+      const requestVersion = createLookupVersion('nova-branch-cities')
       delivery.novaBranch.cityLoading = true
       const response = await requestDeliveryOptions({
         path: '/api/delivery/nova-poshta/cities',
         params: { query },
         service: 'nova'
       })
+
+      if (!isLookupVersionCurrent('nova-branch-cities', requestVersion)) {
+        return
+      }
+
       delivery.novaBranch.cityOptions = response.options
       delivery.novaBranch.cityError = response.error
       delivery.novaBranch.cityLoading = false
@@ -565,6 +582,7 @@ export const useCheckoutPage = ({ t, tm, rt, locale }) => {
     }
 
     scheduleLookup('nova-branch-warehouses', async () => {
+      const requestVersion = createLookupVersion('nova-branch-warehouses')
       delivery.novaBranch.branchLoading = true
       const response = await requestDeliveryOptions({
         path: '/api/delivery/nova-poshta/warehouses',
@@ -575,6 +593,11 @@ export const useCheckoutPage = ({ t, tm, rt, locale }) => {
         },
         service: 'nova'
       })
+
+      if (!isLookupVersionCurrent('nova-branch-warehouses', requestVersion)) {
+        return
+      }
+
       delivery.novaBranch.branchOptions = response.options
       delivery.novaBranch.branchError = response.error
       delivery.novaBranch.branchLoading = false
@@ -609,12 +632,18 @@ export const useCheckoutPage = ({ t, tm, rt, locale }) => {
     }
 
     scheduleLookup('nova-courier-cities', async () => {
+      const requestVersion = createLookupVersion('nova-courier-cities')
       delivery.novaCourier.cityLoading = true
       const response = await requestDeliveryOptions({
         path: '/api/delivery/nova-poshta/cities',
         params: { query },
         service: 'nova'
       })
+
+      if (!isLookupVersionCurrent('nova-courier-cities', requestVersion)) {
+        return
+      }
+
       delivery.novaCourier.cityOptions = response.options
       delivery.novaCourier.cityError = response.error
       delivery.novaCourier.cityLoading = false

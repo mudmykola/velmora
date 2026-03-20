@@ -260,7 +260,7 @@ describe('delivery services', () => {
 
     expect(nativeFetchMock).toHaveBeenNthCalledWith(
       3,
-      'https://api.novapost.com/v.1.0/divisions?countryCodes%5B%5D=UA&limit=250&settlementIds%5B%5D=29713',
+      'https://api.novapost.com/v.1.0/divisions?countryCodes%5B%5D=UA&limit=100&settlementIds%5B%5D=29713&name=*%D0%A5%D1%80%D0%B5%D1%89%D0%B0%D1%82%D0%B8%D0%BA*',
       {
         headers: {
           Accept: 'application/json',

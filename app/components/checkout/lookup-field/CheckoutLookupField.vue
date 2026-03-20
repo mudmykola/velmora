@@ -91,6 +91,16 @@ const selectOption = (option) => {
   emit('select', option)
   isOpen.value = false
 }
+
+const onEnter = () => {
+  if (props.options.length) {
+    selectOption(props.options[0])
+    return
+  }
+
+  emit('search', props.modelValue)
+  isOpen.value = true
+}
 </script>
 
 <template>
@@ -109,11 +119,12 @@ const selectOption = (option) => {
         @update:model-value="onInput"
         @focus="onFocus"
         @blur="onBlur"
+        @keydown.enter.prevent="onEnter"
       />
 
       <div
         v-if="showDropdown"
-        class="checkout-lookup-field__dropdown absolute left-0 right-0 top-[calc(100%+0.45rem)] z-40 overflow-hidden rounded-[1rem] border border-[rgba(95,107,87,0.12)] bg-[color:var(--color-surface)] shadow-[0_18px_34px_rgba(44,44,42,0.12)]"
+        class="checkout-lookup-field__dropdown absolute left-0 right-0 top-[calc(100%+0.45rem)] z-60 overflow-hidden rounded-[1rem] border border-[rgba(95,107,87,0.12)] bg-[color:var(--color-surface)] shadow-[0_18px_34px_rgba(44,44,42,0.12)]"
       >
         <div v-if="loading" class="checkout-lookup-field__state px-3.5 py-3 text-[12px] text-[color:var(--color-ink-soft)]">
           {{ loadingLabel || emptyLabel }}

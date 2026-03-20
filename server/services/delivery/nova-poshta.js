@@ -7,7 +7,14 @@ let novaPostDictionaryExpiresAt = 0
 const normalizeText = (value) => String(value || '').trim()
 const normalizeQuery = (value) => normalizeText(value).toLowerCase()
 
-const decompressGzipJson = async (arrayBuffer) => {
+export const parseNovaPostDictionaryBuffer = async (arrayBuffer) => {
+  const bytes = new Uint8Array(arrayBuffer)
+  const isGzip = bytes[0] === 0x1f && bytes[1] === 0x8b
+
+  if (!isGzip) {
+    return JSON.parse(new TextDecoder().decode(bytes))
+  }
+
   const compressedResponse = new Response(arrayBuffer)
   const decompressedStream = compressedResponse.body.pipeThrough(new DecompressionStream('gzip'))
   return JSON.parse(await new Response(decompressedStream).text())
@@ -43,7 +50,7 @@ const getNovaPostDictionary = async () => {
       }
     })
     const dictionaryBuffer = await dictionaryResponse.arrayBuffer()
-    const dictionary = await decompressGzipJson(dictionaryBuffer)
+    const dictionary = await parseNovaPostDictionaryBuffer(dictionaryBuffer)
     const items = Array.isArray(dictionary?.items) ? dictionary.items : []
 
     return items.filter((item) => normalizeText(item?.countryCode) === 'UA')

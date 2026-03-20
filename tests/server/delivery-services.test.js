@@ -161,6 +161,37 @@ describe('delivery services', () => {
     })
   })
 
+  it('parses both gzipped and plain Nova Poshta dictionary payloads', async () => {
+    const { gzipSync } = await import('node:zlib')
+    const { parseNovaPostDictionaryBuffer } = await import('../../server/services/delivery/nova-poshta.js')
+    const dictionary = {
+      items: [
+        {
+          countryCode: 'UA',
+          settlement: {
+            id: 1,
+            name: 'Київ'
+          }
+        }
+      ]
+    }
+
+    const plainBuffer = Buffer.from(JSON.stringify(dictionary))
+    const gzippedBuffer = gzipSync(plainBuffer)
+
+    await expect(
+      parseNovaPostDictionaryBuffer(
+        plainBuffer.buffer.slice(plainBuffer.byteOffset, plainBuffer.byteOffset + plainBuffer.byteLength)
+      )
+    ).resolves.toEqual(dictionary)
+
+    await expect(
+      parseNovaPostDictionaryBuffer(
+        gzippedBuffer.buffer.slice(gzippedBuffer.byteOffset, gzippedBuffer.byteOffset + gzippedBuffer.byteLength)
+      )
+    ).resolves.toEqual(dictionary)
+  })
+
   it('normalizes Ukrposhta city and office options', async () => {
     const {
       normalizeUkrposhtaCityOption,

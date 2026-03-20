@@ -515,10 +515,26 @@
     }
   },
   "pages": {
-    "collection": {
-      "eyebrow": "Catalog foundation",
-      "title": "Collections will be connected to Shopify next.",
-      "description": "This route is already in place as a structural and SEO entry point. The next step wires in collections and filters from the Storefront API."
+    "collections": {
+      "eyebrow": "Solmio catalog",
+      "title": "Home textile collections for the bedroom, bathroom, and a calmer home",
+      "description": "Browse Solmio collections for bedding, towels, seasonal edits, and home textiles. This catalog highlights the collections we want to show right now and can be expanded as new Shopify collections go live.",
+      "loading": "Loading Solmio collections…",
+      "productCount": "{count} products",
+      "productCountSummary": "{count} collections",
+      "curatedLabel": "Current edits",
+      "action": "Open collection",
+      "handles": [
+        "postilna-bilyzna",
+        "promotions",
+        "women"
+      ],
+      "empty": {
+        "eyebrow": "Catalog update",
+        "title": "Collections are being prepared",
+        "description": "We are still preparing the current Solmio collection edits for the catalog. Check back shortly or open the homepage to continue browsing the products that are already available."
+      },
+      "error": "The collections could not be loaded from Shopify right now. Please try refreshing the page a little later."
     },
     "collectionDetail": {
       "eyebrow": "Collection detail",

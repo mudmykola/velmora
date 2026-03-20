@@ -234,23 +234,40 @@ const toggleFacet = (facetKey, value) => {
         </div>
       </div>
 
-      <div class="collection-detail-page__trust mt-4 grid gap-3 rounded-[1.3rem] border border-[rgba(95,107,87,0.08)] bg-[rgba(248,243,237,0.72)] px-4 py-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="collection-detail-page__trust relative z-20 mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         <div
           v-for="item in trustItems"
           :key="item.title"
-          class="collection-detail-page__trust-item flex items-center gap-3"
+          class="collection-detail-page__trust-item group relative z-0 rounded-[1rem] border border-[rgba(95,107,87,0.08)] bg-[rgba(248,243,237,0.72)] px-3 py-2.5 text-left transition group-hover:z-30 group-focus-within:z-30"
         >
-          <div class="collection-detail-page__trust-icon inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-[color:var(--color-ink)]">
-            <NuxtIcon :name="item.icon" class="text-[18px]" />
+          <div class="collection-detail-page__trust-copy flex min-w-0 items-center justify-between gap-2">
+            <div class="collection-detail-page__trust-main flex min-w-0 items-center gap-2.5">
+              <div class="collection-detail-page__trust-icon inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[0.75rem] bg-[rgba(231,220,207,0.45)] text-[color:var(--color-accent-deep)]">
+                <NuxtIcon :name="item.icon" class="text-[16px]" />
+              </div>
+              <p class="collection-detail-page__trust-title text-[12px] font-semibold leading-4 text-[color:var(--color-ink)]">
+                {{ item.title }}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              class="collection-detail-page__trust-info inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[rgba(95,107,87,0.12)] bg-white/86 text-[color:var(--color-ink-soft)] transition hover:text-[color:var(--color-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(95,107,87,0.18)]"
+              :aria-label="item.title"
+            >
+              <NuxtIcon name="ph:info" class="text-[13px]" />
+            </button>
           </div>
-          <div class="collection-detail-page__trust-copy min-w-0">
-            <p class="collection-detail-page__trust-title text-[12px] font-semibold text-[color:var(--color-ink)]">{{ item.title }}</p>
-            <p class="collection-detail-page__trust-description text-[11px] leading-5 text-[color:var(--color-ink-soft)]">{{ item.description }}</p>
+
+          <div
+            class="collection-detail-page__trust-tooltip pointer-events-none absolute bottom-[calc(100%+0.5rem)] left-0 right-0 z-40 rounded-[0.9rem] border border-[rgba(95,107,87,0.12)] bg-[rgba(255,250,244,0.98)] p-3 text-[12px] leading-5 text-[color:var(--color-ink)] opacity-0 shadow-[0_18px_40px_rgba(28,34,26,0.18)] backdrop-blur-md transition duration-150 ease-out group-hover:opacity-100 group-focus-within:opacity-100"
+          >
+            {{ item.description }}
           </div>
         </div>
       </div>
 
-      <div class="collection-detail-page__toolbar mt-4 rounded-[1.3rem] border border-[rgba(95,107,87,0.08)] bg-white/80 px-4 py-4">
+      <div class="collection-detail-page__toolbar relative z-10 mt-4 rounded-[1.3rem] border border-[rgba(95,107,87,0.08)] bg-white/80 px-4 py-4">
         <div class="collection-detail-page__toolbar-inner flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div class="collection-detail-page__toolbar-copy min-w-0">
             <p class="collection-detail-page__toolbar-label text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--color-ink-soft)]">

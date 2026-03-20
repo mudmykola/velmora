@@ -1362,3 +1362,19 @@ Scope: Chronological delivery history
 - Summary: Added a production deployment workflow that installs dependencies, runs tests, and deploys the Nuxt Cloudflare Worker on every push to `main`, and documented the required GitHub and Cloudflare secrets needed for the automatic release flow.
 - Affected module/route/tool: GitHub Actions CI/CD workflow, deployment documentation, Cloudflare Worker release process
 - Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 09:50 EET
+
+- Type: Improvement
+- Title: Turn the collections index into a Shopify-driven catalog with controlled collection handles
+- Summary: Replaced the collections index placeholder with a live Shopify catalog page that loads only the explicitly configured collection handles from locale JSON, preserves their order, renders collection cards, and provides proper loading and empty states for the catalog route.
+- Affected module/route/tool: Collections index page, collections index composable, locale-driven catalog configuration
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 10:04 EET
+
+- Type: Fix
+- Title: Stabilize GitHub Actions auto-deploy for the Cloudflare Worker
+- Summary: Investigated the failed `Deploy Worker` GitHub Actions run, identified the missing `CLOUDFLARE_API_TOKEN` repository secret as the root cause, added a workflow preflight step that validates required Cloudflare secrets, saved the missing GitHub secret, and reran the deployment workflow until the Cloudflare deploy step completed successfully.
+- Affected module/route/tool: GitHub Actions deployment workflow, GitHub repository secrets, Cloudflare Worker CI/CD
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item

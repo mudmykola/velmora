@@ -521,6 +521,8 @@
       "description": "Browse Solmio collections for bedding, towels, seasonal edits, and home textiles. This catalog highlights the collections we want to show right now and can be expanded as new Shopify collections go live.",
       "loading": "Loading Solmio collections…",
       "productCount": "{count} products",
+      "productCountSummary": "{count} collections",
+      "curatedLabel": "Current edits",
       "action": "Open collection",
       "handles": [
         "postilna-bilyzna",

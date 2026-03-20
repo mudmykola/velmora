@@ -15,17 +15,26 @@ useSeoMeta({
 <template>
   <section class="collections-page px-5 py-10 lg:px-8 lg:py-12">
     <div class="collections-page__inner mx-auto flex max-w-9xl flex-col gap-8">
-      <header class="collections-page__hero flex flex-col gap-4 rounded-[1.5rem] border border-[rgba(95,107,87,0.08)] bg-[rgba(255,255,255,0.78)] px-5 py-6 shadow-[var(--shadow-soft)] backdrop-blur-sm lg:px-8">
-        <p class="collections-page__eyebrow text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--color-accent-deep)]">
-          {{ t('pages.collections.eyebrow') }}
-        </p>
-        <div class="collections-page__hero-copy flex flex-col gap-3 lg:max-w-[56rem]">
-          <h1 class="collections-page__title text-[2rem] leading-[0.96] text-[color:var(--color-ink)] lg:text-[3.1rem]">
+      <header class="collections-page__hero overflow-hidden rounded-[1.65rem] border border-[rgba(95,107,87,0.08)] bg-[rgba(241,239,232,0.72)] lg:h-[12.5rem]">
+        <div class="collections-page__hero-copy px-4 py-4 sm:px-5 sm:py-4 lg:flex lg:h-full lg:flex-col lg:justify-center lg:px-6 lg:py-3.5">
+          <p class="collections-page__eyebrow text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--color-ink-soft)]">
+            {{ t('pages.collections.eyebrow') }}
+          </p>
+          <h1 class="collections-page__title mt-1.5 max-w-[22ch] text-[22px] leading-[0.96] text-[color:var(--color-ink)] sm:max-w-[24ch] sm:text-[26px] lg:max-w-[30ch] lg:text-[1.85rem]">
             {{ t('pages.collections.title') }}
           </h1>
-          <p class="collections-page__description max-w-[70ch] text-[14px] leading-7 text-[color:var(--color-ink-soft)] lg:text-[15px]">
+          <p class="collections-page__description mt-1.5 max-w-[56rem] text-[12px] leading-5 text-[color:var(--color-ink-soft)] line-clamp-2">
             {{ t('pages.collections.description') }}
           </p>
+
+          <div class="collections-page__hero-meta mt-1.5 flex flex-wrap gap-1.5">
+            <span class="collections-page__hero-meta-pill rounded-full bg-[color:var(--color-ink)] px-2.5 py-1 text-[10px] font-semibold text-white">
+              {{ t('pages.collections.productCountSummary', { count: collections.length }) }}
+            </span>
+            <span class="collections-page__hero-meta-pill rounded-full bg-[rgba(95,107,87,0.08)] px-2.5 py-1 text-[10px] font-semibold text-[color:var(--color-ink-soft)]">
+              {{ t('pages.collections.curatedLabel') }}
+            </span>
+          </div>
         </div>
       </header>
 

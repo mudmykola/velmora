@@ -25,6 +25,14 @@ const props = defineProps({
   autocomplete: {
     type: String,
     default: ''
+  },
+  inputmode: {
+    type: String,
+    default: ''
+  },
+  maxlength: {
+    type: [String, Number],
+    default: null
   }
 })
 
@@ -55,6 +63,8 @@ const onInput = (event) => {
     :placeholder="placeholder"
     :disabled="disabled"
     :autocomplete="autocomplete || undefined"
+    :inputmode="inputmode || undefined"
+    :maxlength="maxlength || undefined"
     :class="classes"
     @input="onInput"
   >

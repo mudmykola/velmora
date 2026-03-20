@@ -6,6 +6,7 @@ import ProductDetailStickyBar from '~/components/product-detail/product-detail-s
 import ProductRail from '~/components/product/product-rail/ProductRail.vue'
 import ReviewsSection from '~/components/reviews-section/ReviewsSection.vue'
 import UiButton from '~/components/ui/button/UiButton.vue'
+import UiSkeleton from '~/components/ui/skeleton/UiSkeleton.vue'
 import { useProductDetailPage } from '~/composables/useProductDetailPage'
 import { getProductBadgeTags } from '~/utils/product-badges'
 import { formatProductMoney } from '~/utils/product-card'
@@ -169,13 +170,16 @@ useHead({
         v-if="pending"
         class="grid gap-5 lg:grid-cols-[minmax(0,1.02fr)_minmax(23rem,0.98fr)]"
       >
-        <div class="aspect-[4/5] rounded-[1.5rem] bg-[rgba(231,220,207,0.42)]" />
+        <div class="space-y-3">
+          <UiSkeleton class="h-4 w-64 rounded-full" />
+          <UiSkeleton class="aspect-[4/5] w-full rounded-[1.5rem]" />
+        </div>
         <div class="space-y-4">
-          <div class="h-5 w-28 rounded-full bg-[rgba(231,220,207,0.5)]" />
-          <div class="h-12 w-3/4 rounded-[1rem] bg-[rgba(231,220,207,0.42)]" />
-          <div class="h-32 rounded-[1.25rem] bg-[rgba(231,220,207,0.34)]" />
-          <div class="h-16 rounded-[1rem] bg-[rgba(231,220,207,0.34)]" />
-          <div class="h-28 rounded-[1rem] bg-[rgba(231,220,207,0.34)]" />
+          <UiSkeleton class="h-5 w-28 rounded-full" />
+          <UiSkeleton class="h-12 w-3/4 rounded-[1rem]" />
+          <UiSkeleton class="h-32 rounded-[1.25rem]" />
+          <UiSkeleton class="h-16 rounded-[1rem]" />
+          <UiSkeleton class="h-28 rounded-[1rem]" />
         </div>
       </div>
 
@@ -253,10 +257,11 @@ useHead({
         />
 
         <ProductRail
-          v-if="relatedProducts.length"
+          v-if="pending || relatedProducts.length"
           :section="relatedProductsSection"
           :products="relatedProducts"
           :empty-state="t('pages.productDetail.relatedProducts.emptyState')"
+          :loading="pending"
           embedded
         />
 
@@ -266,10 +271,11 @@ useHead({
         />
 
         <ProductRail
-          v-if="recentlyViewedProducts.length"
+          v-if="pending || recentlyViewedProducts.length"
           :section="recentlyViewedSection"
           :products="recentlyViewedProducts"
           :empty-state="t('pages.productDetail.recentlyViewed.emptyState')"
+          :loading="pending"
           embedded
         />
       </div>

@@ -1,6 +1,7 @@
 <script setup>
 import UiButton from '~/components/ui/button/UiButton.vue'
 import ProductCard from '~/components/product/product-card/ProductCard.vue'
+import UiProductCardSkeleton from '~/components/ui/skeleton/UiProductCardSkeleton.vue'
 import UiSliderNav from '~/components/ui/slider-nav/UiSliderNav.vue'
 import { useCartDrawer } from '~/composables/useCartDrawer'
 import {
@@ -25,6 +26,10 @@ const props = defineProps({
   emptyState: {
     type: String,
     default: ''
+  },
+  loading: {
+    type: Boolean,
+    default: false
   },
   embedded: {
     type: Boolean,
@@ -203,7 +208,7 @@ onBeforeUnmount(() => {
               {{ section.eyebrow }}
             </p>
             <span
-              v-if="products.length"
+              v-if="products.length && !loading"
               class="home-featured-products__count inline-flex items-center rounded-full bg-[rgba(231,220,207,0.58)] px-3 py-1 text-[11px] font-medium text-[color:var(--color-ink)]"
             >
               {{ t('home.featuredProducts.productCount', { count: products.length }) }}
@@ -220,7 +225,7 @@ onBeforeUnmount(() => {
 
         <div class="home-featured-products__actions flex flex-wrap items-center gap-3 sm:gap-4">
           <UiSliderNav
-            v-if="products.length > 1"
+            v-if="!loading && products.length > 1"
             class="home-featured-products__controls"
             :previous-label="t('home.featuredProducts.previous')"
             :next-label="t('home.featuredProducts.next')"
@@ -243,7 +248,18 @@ onBeforeUnmount(() => {
       </div>
 
       <div
-        v-if="products.length"
+        v-if="loading"
+        class="home-featured-products__slider flex gap-4 overflow-hidden pb-3 pr-5"
+      >
+        <UiProductCardSkeleton
+          v-for="index in 4"
+          :key="`skeleton-${index}`"
+          mode="rail"
+        />
+      </div>
+
+      <div
+        v-else-if="products.length"
         ref="sliderTrackRef"
         class="home-featured-products__slider flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 pr-5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
         @scroll="updateSliderState"

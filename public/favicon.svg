@@ -1,0 +1,15 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" rx="18" fill="#F4EDE3"/>
+  <circle cx="32" cy="32" r="18" fill="url(#solmio-sun)" opacity="0.95"/>
+  <circle cx="32" cy="32" r="17" stroke="#A96F54" stroke-opacity="0.22" stroke-width="1.5"/>
+  <path d="M40.85 19.5C35.95 18.15 30.34 19.3 27.15 22.28C23.89 25.31 24.02 29.28 28.35 31.1L34.31 33.56C38.15 35.15 38.39 38.14 35.28 40.8C32.32 43.33 27.52 44.24 23.1 43.08" stroke="#6B7464" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M22.86 21.82C25.62 18.72 30.78 17.1 35.44 17.6" stroke="#D28A63" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+  <path d="M41.08 42.28C38.2 45.24 33.14 46.75 28.6 46.24" stroke="#D28A63" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+  <defs>
+    <radialGradient id="solmio-sun" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(32 24) rotate(90) scale(26)">
+      <stop stop-color="#FFF7EE"/>
+      <stop offset="0.65" stop-color="#ECDAC6"/>
+      <stop offset="1" stop-color="#E2C8AE"/>
+    </radialGradient>
+  </defs>
+</svg>

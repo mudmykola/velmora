@@ -3,6 +3,14 @@ const shopifyStorefrontToken =
   process.env.NUXT_SHOPIFY_STOREFRONT_TOKEN || process.env.SHOPIFY_STOREFRONT_TOKEN || ''
 const shopifyApiVersion =
   process.env.NUXT_SHOPIFY_API_VERSION || process.env.SHOPIFY_API_VERSION || '2025-01'
+const novaPoshtaApiKey =
+  process.env.NUXT_NOVA_POSHTA_API_KEY || process.env.NOVA_POSHTA_API_KEY || ''
+const ukrposhtaBearerToken =
+  process.env.NUXT_UKRPOSHTA_BEARER_TOKEN || process.env.UKRPOSHTA_BEARER_TOKEN || ''
+const telegramBotToken =
+  process.env.NUXT_TELEGRAM_BOT_TOKEN || process.env.NUXT_PUBLIC_TELEGRAM_BOT_TOKEN || ''
+const telegramChatId =
+  process.env.NUXT_TELEGRAM_CHAT_ID || process.env.NUXT_PUBLIC_TELEGRAM_CHAT_ID || ''
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -24,6 +32,10 @@ export default defineNuxtConfig({
   runtimeConfig: {
     shopifyStorefrontToken,
     shopifyApiVersion,
+    novaPoshtaApiKey,
+    ukrposhtaBearerToken,
+    telegramBotToken,
+    telegramChatId,
     public: {
       siteUrl,
       siteName: 'Solmio',
@@ -50,6 +62,18 @@ export default defineNuxtConfig({
           name: 'description',
           content:
             'Solmio creates calm home textiles that bring soft natural fabrics, quiet design, and everyday comfort into modern interiors.'
+        }
+      ],
+      link: [
+        {
+          rel: 'icon',
+          type: 'image/svg+xml',
+          href: '/favicon.svg'
+        },
+        {
+          rel: 'alternate icon',
+          type: 'image/x-icon',
+          href: '/favicon.ico'
         }
       ]
     }

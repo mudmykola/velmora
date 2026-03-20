@@ -3,6 +3,22 @@
 Status: Active
 Scope: Chronological delivery history
 
+## 2026-03-20 12:52 EET
+
+- Type: Fix
+- Title: Stabilize checkout delivery lookups and surface real provider configuration errors
+- Summary: Fixed the Ukrposhta postcode flow, made delivery dropdowns load when the user focuses the field, switched Ukrposhta office lookup to the correct postal-code contract, and surfaced explicit checkout guidance when the Nova Poshta key is invalid or the Ukrposhta bearer token is missing.
+- Affected module/route/tool: Checkout delivery tab, delivery API routes, Nova Poshta and Ukrposhta service layer, checkout localization
+- Issue reference: [Internal] Checkout: Stabilize Nova Poshta and Ukrposhta city and office selection
+
+## 2026-03-20 13:00 EET
+
+- Type: Fix
+- Title: Hide the inactive Ukrposhta shipping method from checkout
+- Summary: Removed Ukrposhta from the visible checkout shipping methods and normalized the selected delivery state so customers only see active delivery options while the Ukrposhta integration remains incomplete.
+- Affected module/route/tool: Checkout delivery method flow
+- Issue reference: [Internal] Checkout: Hide inactive Ukrposhta shipping option
+
 ## 2026-03-16 15:35 EET
 
 - Type: Refactor
@@ -1377,4 +1393,100 @@ Scope: Chronological delivery history
 - Title: Stabilize GitHub Actions auto-deploy for the Cloudflare Worker
 - Summary: Investigated the failed `Deploy Worker` GitHub Actions run, identified the missing `CLOUDFLARE_API_TOKEN` repository secret as the root cause, added a workflow preflight step that validates required Cloudflare secrets, saved the missing GitHub secret, and reran the deployment workflow until the Cloudflare deploy step completed successfully.
 - Affected module/route/tool: GitHub Actions deployment workflow, GitHub repository secrets, Cloudflare Worker CI/CD
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 10:38 EET
+
+- Type: Improvement
+- Title: Expand storefront test coverage for page and persistence composables
+- Summary: Added high-value Vitest coverage for the collections index data flow, homepage Shopify storefront orchestration, recently viewed persistence, and collection detail filtering and add-to-cart behavior, so the main storefront composables now have regression protection beyond low-level utils.
+- Affected module/route/tool: Storefront composables, collections catalog flow, homepage orchestration, persisted recently viewed state, collection detail filters
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 10:44 EET
+
+- Type: Improvement
+- Title: Add a shared storefront skeleton system for loading states
+- Summary: Introduced reusable skeleton UI primitives and replaced text-only loading states with visual placeholders across the collections index, collection detail page, PDP opening block, and shared product rails so the storefront keeps its layout and hierarchy while Shopify data is loading.
+- Affected module/route/tool: Shared UI primitives, collections index, collection detail page, PDP, product rail loading states
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 10:49 EET
+
+- Type: Improvement
+- Title: Add a Solmio vector favicon and wire it into the storefront head
+- Summary: Created a new SVG favicon with a warm Solmio mark inspired by light and soft textile flow, added it to the public assets, and connected it in the global Nuxt head while keeping the existing `.ico` file as a browser fallback.
+- Affected module/route/tool: Global head metadata, favicon assets, storefront branding
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 10:56 EET
+
+- Type: Fix
+- Title: Harden the Worker deploy workflow against expired Cloudflare credentials
+- Summary: Investigated the failed Cloudflare Worker deploy run, confirmed that GitHub Actions was using an expired short-lived OAuth token instead of a durable API token, upgraded the GitHub Actions workflow to newer checkout/setup-node actions, enabled Node 24 compatibility mode, and added a preflight guard that fails early when a temporary Cloudflare token is configured as a repository secret.
+- Affected module/route/tool: GitHub Actions deployment workflow, Cloudflare authentication guardrails, Worker CI/CD stability
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 11:44 EET
+
+- Type: Feature
+- Title: Implement the first CRO checkout shell on top of the live cart state
+- Summary: Added a new `/checkout` route with a two-column CRO layout connected to the shared cart state, including checkout header trust signals, progress steps, shipping status, contact and delivery sections, payment method selection, promo code handling, gift wrapping, and an order summary that reflects cart quantities, discounts, and totals while keeping the cart drawer linked into the new flow.
+- Affected module/route/tool: Checkout route, checkout composable, checkout UI components, cart drawer footer action, locale-driven checkout content
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 12:24 EET
+
+- Type: Feature
+- Title: Connect checkout delivery fields to live Nova Poshta and Ukrposhta lookups
+- Summary: Added a dedicated delivery API layer for Nova Poshta and Ukrposhta, introduced live city and branch lookup endpoints with private runtime keys, rewired the checkout delivery tab around dynamic search fields for pickup branches and courier addresses, and added regression tests for the new delivery service normalization and request contracts.
+- Affected module/route/tool: Checkout delivery UX, delivery server API routes, Nova Poshta and Ukrposhta service integrations, runtime env configuration, checkout locale copy
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 12:34 EET
+
+- Type: Fix
+- Title: Rebalance the checkout delivery tab after the live shipping lookup integration
+- Summary: Reviewed the checkout screen in a real browser after wiring Nova Poshta and Ukrposhta lookups, then removed the extra helper clutter under each field, tightened the delivery tab back to a calmer two-column rhythm, and added a hydration-safe loading state so the checkout no longer jumps between empty and filled cart states as aggressively during client hydration.
+- Affected module/route/tool: Checkout delivery tab UI, checkout hydration handling, cart hydration state, live lookup field presentation
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 13:28 EET
+
+- Type: Fix
+- Title: Stabilize Nova Poshta checkout lookups on the official divisions dictionary feed
+- Summary: Removed the checkout dependency on Nova Poshta's legacy v2 JSON API, switched city and branch search to the official divisions dictionary feed, normalized the related server routes so they no longer report the service as unconfigured when a local key is missing, and kept Ukrposhta hidden until a production-ready authenticated office lookup is available.
+- Affected module/route/tool: Checkout delivery lookup API, Nova Poshta delivery service layer, checkout shipping reliability
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 13:37 EET
+
+- Type: Improvement
+- Title: Persist checkout steps and add guided validation across contact, delivery, and payment
+- Summary: Added local checkout state persistence for contact details and delivery choices across page reloads, enabled browser autocomplete hints for customer fields, introduced masked Ukrainian phone and card inputs, and rebuilt the checkout step flow so each tab unlocks only after the required fields are completed while the summary column reflects a short live recap of contact, delivery, and payment selections.
+- Affected module/route/tool: Checkout page UX, checkout composable state management, shared input component, localized checkout flow copy
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 13:52 EET
+
+- Type: Feature
+- Title: Send confirmed checkout requests to Telegram with a structured store-branded message
+- Summary: Added a dedicated checkout submit endpoint that formats a structured Telegram notification with the store source, contact details, delivery data, payment method, cart contents, and order totals, then connected the checkout CTA to that flow with loading, success, and error states while keeping sensitive card details out of the Telegram payload.
+- Affected module/route/tool: Checkout confirmation flow, Telegram notification service, runtime environment configuration, checkout CTA feedback
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 14:08 EET
+
+- Type: Fix
+- Title: Finalize Telegram checkout secret handling for local and Cloudflare runtime verification
+- Summary: Removed Telegram credentials from public worker vars, uploaded both Telegram values as Cloudflare Worker secrets, added a server-side fallback so local `.env` setups that still use `NUXT_PUBLIC_TELEGRAM_*` can submit checkout requests successfully, confirmed the local submit route returns `{\"ok\":true}`, and verified that production still needs a fresh worker deploy because the live worker does not yet include the new `/api/checkout/submit` route.
+- Affected module/route/tool: Cloudflare Worker secret configuration, checkout submit endpoint runtime config fallback, Telegram notification verification flow
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 14:12 EET
+
+- Type: Fix
+- Title: Finalize the checkout submit success flow and add a dedicated thank-you page
+- Summary: Fixed the false error state that appeared after successful Telegram submissions by restoring the missing cart clear action in the checkout composable, then redirected successful orders to a dedicated thank-you route with store-ready messaging and clear next-step actions instead of leaving customers on the checkout screen.
+- Affected module/route/tool: Checkout submit flow, checkout success state handling, thank-you page UX, localized checkout completion copy
 - Issue reference: GitHub sync blocked in current environment while creating the backlog item

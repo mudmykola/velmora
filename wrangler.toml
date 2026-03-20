@@ -11,6 +11,4 @@ run_worker_first = true
 [vars]
 NUXT_PUBLIC_SITE_URL = "https://solmio.freelance-mud.workers.dev"
 NUXT_PUBLIC_SHOPIFY_STORE_DOMAIN = "ms-cosm.myshopify.com"
-NUXT_PUBLIC_TELEGRAM_BOT_TOKEN = "6236854920:AAHzmsOqNgXNKQojaFlic3cN5DWUPXkYWEE"
-NUXT_PUBLIC_TELEGRAM_CHAT_ID = "392431624"
 NUXT_SHOPIFY_API_VERSION = "2025-01"

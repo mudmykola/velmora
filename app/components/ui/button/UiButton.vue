@@ -63,7 +63,7 @@ const componentTag = computed(() => {
   return 'button'
 })
 
-const baseClass = 'ui-button inline-flex items-center justify-center gap-2 font-semibold transition disabled:cursor-not-allowed disabled:opacity-50'
+const baseClass = 'ui-button inline-flex items-center justify-center gap-2 whitespace-nowrap font-semibold transition disabled:cursor-not-allowed disabled:opacity-50'
 
 const variantClassMap = {
   solid: 'bg-[color:var(--color-ink)] text-white hover:bg-[rgba(44,44,42,0.92)]',

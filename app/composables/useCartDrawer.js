@@ -338,6 +338,7 @@ export function useCartDrawer() {
     isOpen,
     items,
     hydrate,
+    hasHydrated,
     itemCount,
     subtotalAmount,
     discountCode,

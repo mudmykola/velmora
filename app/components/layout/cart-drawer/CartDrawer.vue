@@ -555,7 +555,7 @@ const togglePromoCode = () => {
         </div>
 
         <footer class="cart-drawer__footer border-t border-[rgba(95,107,87,0.08)] px-5 py-4">
-          <UiButton type="button" variant="solid" size="lg" full-width class="mb-3 rounded-[1rem]" :disabled="!items.length">
+          <UiButton :to="items.length ? '/checkout' : ''" type="button" variant="solid" size="lg" full-width class="mb-3 rounded-[1rem]" :disabled="!items.length" @click="closeDrawer">
             {{ checkoutLabel }}
             <NuxtIcon name="ph:arrow-right" class="text-[16px]" />
           </UiButton>

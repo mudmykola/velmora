@@ -515,6 +515,200 @@
     }
   },
   "pages": {
+    "checkout": {
+      "eyebrow": "Checkout",
+      "title": "Complete your Solmio order",
+      "description": "A calmer checkout flow for Solmio home textiles: review the cart, choose delivery and payment, and finish the order without extra friction.",
+      "header": {
+        "brandLabel": "HOME TEXTILE",
+        "trustItems": [
+          { "icon": "ph:lock", "label": "Secure checkout" },
+          { "icon": "ph:arrow-counter-clockwise", "label": "30-day returns" },
+          { "icon": "ph:certificate", "label": "Verified fabrics" }
+        ]
+      },
+      "progressSteps": [
+        { "id": "cart", "label": "Cart", "status": "done" },
+        { "id": "delivery", "label": "Delivery", "status": "active" },
+        { "id": "payment", "label": "Payment", "status": "pending" },
+        { "id": "confirmation", "label": "Confirmation", "status": "pending" }
+      ],
+      "empty": {
+        "eyebrow": "Cart is empty",
+        "title": "There is nothing to check out yet",
+        "description": "Add bedding, towels, or other Solmio home textiles to the cart and the checkout flow will become available right away.",
+        "actionLabel": "Browse collections"
+      },
+      "contact": {
+        "title": "Contact details",
+        "accountHint": "Already have an account? Sign in →",
+        "fields": {
+          "firstName": "First name",
+          "lastName": "Last name",
+          "email": "Email",
+          "phone": "Phone"
+        },
+        "marketingLabel": "Send new collections and private offers to my email"
+      },
+      "shipping": {
+        "title": "Delivery",
+        "addressTitle": "Delivery address",
+        "fields": {
+          "city": "City",
+          "branch": "Branch or address"
+        },
+        "lookup": {
+          "cityPlaceholder": "Start typing a city",
+          "branchPlaceholder": "Start typing the pickup point number or address",
+          "officePlaceholder": "Start typing the postal code or office address",
+          "addressLabel": "Courier delivery address",
+          "addressPlaceholder": "Street, building, apartment",
+          "addressHelper": "Enter the full address if you choose Nova Poshta courier delivery.",
+          "selectCityFirst": "Choose a city from the list first to continue.",
+          "noCities": "No cities matched this search.",
+          "noBranches": "No Nova Poshta pickup points were found.",
+          "noOffices": "No Ukrposhta offices were found.",
+          "novaCityHelper": "Choose a city from the list to load live Nova Poshta pickup points.",
+          "novaBranchHelper": "Start typing the pickup point number or address that suits you.",
+          "courierCityHelper": "Choose the destination city from the Nova Poshta list.",
+          "ukrposhtaCityHelper": "Choose a city from the list to see Ukrposhta offices.",
+          "ukrposhtaOfficeHelper": "Start typing the postal code or office address for Ukrposhta.",
+          "ukrposhtaOfficeLabel": "Ukrposhta office",
+          "ukrposhtaPostcodeLabel": "Postal code",
+          "ukrposhtaPostcodePlaceholder": "Enter the postal code",
+          "novaInvalidKeyError": "Nova Poshta search is temporarily unavailable: the API key is invalid. Update the key in the environment.",
+          "novaNotConfiguredError": "Nova Poshta search is not configured in this environment yet.",
+          "ukrposhtaMissingTokenError": "Add the Ukrposhta bearer token to enable office lookups.",
+          "genericLookupError": "We couldn't load delivery data. Please try again."
+        },
+        "methods": [
+          {
+            "id": "nova-poshta-branch",
+            "title": "Nova Poshta — branch pickup",
+            "meta": "1–2 days · across Ukraine",
+            "priceLabel": "Free",
+            "priceAmount": 0,
+            "freeOverThreshold": true
+          },
+          {
+            "id": "nova-poshta-courier",
+            "title": "Nova Poshta — courier",
+            "meta": "1–2 days · door delivery",
+            "priceLabel": "75 UAH",
+            "priceAmount": 75,
+            "freeOverThreshold": false
+          },
+          {
+            "id": "ukrposhta",
+            "title": "Ukrposhta",
+            "meta": "2–4 days · branch pickup",
+            "priceLabel": "45 UAH",
+            "priceAmount": 45,
+            "freeOverThreshold": false
+          }
+        ]
+      },
+      "giftWrap": {
+        "title": "Gift wrapping",
+        "description": "A kraft box, ribbon, and note card when the order is meant to be gifted.",
+        "messagePlaceholder": "Message for the gift card (optional)",
+        "priceLabel": "+65 UAH",
+        "priceAmount": 65
+      },
+      "payment": {
+        "title": "Payment method",
+        "methods": [
+          {
+            "id": "card",
+            "title": "Visa / Mastercard card",
+            "meta": "Protected online payment during checkout"
+          },
+          {
+            "id": "cod",
+            "title": "Cash on delivery",
+            "meta": "Pay when receiving the order from the delivery service"
+          }
+        ],
+        "cardFields": {
+          "number": "Card number",
+          "expiry": "Expiry date",
+          "cvc": "CVC"
+        }
+      },
+      "promoCode": {
+        "title": "Promo code",
+        "placeholder": "Enter promo code",
+        "actionLabel": "Apply",
+        "removeLabel": "Remove"
+      },
+      "flow": {
+        "contactContinueLabel": "Continue to delivery",
+        "contactIncompleteLabel": "Fill in first name, last name, and phone to continue to delivery.",
+        "deliveryContinueLabel": "Continue to payment",
+        "deliverySummaryTitle": "Delivery summary",
+        "deliveryIncompleteLabel": "Choose a shipping method, city, and branch or address.",
+        "paymentSummaryTitle": "Short summary",
+        "paymentIncompleteLabel": "Choose a payment method and complete the required fields.",
+        "contactPendingLabel": "Contact details are not completed yet.",
+        "deliveryPendingLabel": "Delivery details are not completed yet."
+      },
+      "summary": {
+        "title": "Order summary",
+        "note": "Review the items, quantities, and final total before payment.",
+        "subtotalLabel": "Items subtotal",
+        "shippingLabel": "Shipping",
+        "discountLabel": "Discount",
+        "totalLabel": "Total to pay",
+        "shippingCalculatedLabel": "Calculated at checkout",
+        "freeShippingUnlockedLabel": "Free",
+        "paymentBrands": [
+          { "brand": "visa", "label": "Visa" },
+          { "brand": "mastercard", "label": "Mastercard" },
+          { "brand": "apple-pay", "label": "Apple Pay" },
+          { "brand": "google-pay", "label": "Google Pay" }
+        ],
+        "review": {
+          "title": "Everything important stays visible",
+          "text": "The order summary keeps products, discounts, shipping, and the final total visible while the form is being completed.",
+          "note": "Bedding · towels · gift-ready sets"
+        }
+      },
+      "cta": {
+        "label": "Confirm order",
+        "loadingLabel": "Sending request",
+        "successLabel": "Request sent",
+        "successNote": "The checkout request has already been sent to the store Telegram with contact, delivery, and order details.",
+        "errorLabel": "We couldn't send the checkout request to Telegram. Please try again.",
+        "note": "After confirmation, the checkout request is sent to the store Telegram with contact, delivery, and order details."
+      }
+    },
+    "checkoutThankYou": {
+      "eyebrow": "Request received",
+      "title": "Thank you, your order is already in progress",
+      "description": "We have already received your request and passed it to the Solmio manager. The next step is just a short confirmation of delivery and payment details.",
+      "telegramTitle": "Your request has already reached the store Telegram",
+      "telegramDescription": "The contact details, delivery selection, and order contents have already been sent. A manager will contact you shortly to confirm everything.",
+      "actionsEyebrow": "Next steps",
+      "primaryAction": "Return to homepage",
+      "secondaryAction": "Browse collections",
+      "items": [
+        {
+          "icon": "ph:phone-call",
+          "title": "We will contact you",
+          "description": "A manager will confirm the order details, payment method, and delivery selection with you."
+        },
+        {
+          "icon": "ph:package",
+          "title": "We will prepare the order",
+          "description": "Once everything is confirmed, we prepare the textiles for shipment and hand the order over to the delivery service."
+        },
+        {
+          "icon": "ph:truck",
+          "title": "We will send tracking",
+          "description": "As soon as the shipment is created, you will receive the tracking details."
+        }
+      ]
+    },
     "collections": {
       "eyebrow": "Solmio catalog",
       "title": "Home textile collections for the bedroom, bathroom, and a calmer home",

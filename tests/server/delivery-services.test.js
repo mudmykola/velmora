@@ -161,6 +161,122 @@ describe('delivery services', () => {
     })
   })
 
+  it('requests Nova Poshta city and warehouse search through the live divisions API when an API key is available', async () => {
+    nativeFetchMock
+      .mockResolvedValueOnce({
+        json: async () => ({
+          jwt: 'jwt-token'
+        })
+      })
+      .mockResolvedValueOnce({
+        json: async () => ({
+          items: [
+            {
+              externalId: 'warehouse-ref-1',
+              name: 'Відділення №1: вул. Хрещатик, 22',
+              countryCode: 'UA',
+              settlement: {
+                id: 29713,
+                name: 'Київ',
+                region: {
+                  name: 'Київ',
+                  parent: {
+                    name: 'Київська область'
+                  }
+                }
+              },
+              address: '01001, Україна, Київ, вул. Хрещатик, 22'
+            }
+          ]
+        })
+      })
+      .mockResolvedValueOnce({
+        json: async () => ({
+          items: [
+            {
+              externalId: 'warehouse-ref-1',
+              name: 'Відділення №1: вул. Хрещатик, 22',
+              countryCode: 'UA',
+              settlement: {
+                id: 29713,
+                name: 'Київ',
+                region: {
+                  name: 'Київ',
+                  parent: {
+                    name: 'Київська область'
+                  }
+                }
+              },
+              address: '01001, Україна, Київ, вул. Хрещатик, 22'
+            }
+          ]
+        })
+      })
+
+    const {
+      searchNovaPoshtaCities,
+      searchNovaPoshtaWarehouses
+    } = await import('../../server/services/delivery/nova-poshta.js')
+
+    await expect(searchNovaPoshtaCities({
+      apiKey: 'np-key',
+      query: 'Київ'
+    })).resolves.toEqual([
+      {
+        id: '29713',
+        ref: '29713',
+        label: 'Київ',
+        subtitle: 'Київська область, Київ'
+      }
+    ])
+
+    await expect(searchNovaPoshtaWarehouses({
+      apiKey: 'np-key',
+      cityRef: '29713',
+      cityName: 'Київ',
+      query: 'Хрещатик'
+    })).resolves.toEqual([
+      {
+        id: 'warehouse-ref-1',
+        ref: 'warehouse-ref-1',
+        label: 'Відділення №1: вул. Хрещатик, 22',
+        subtitle: 'Київ · 01001, Україна, Київ, вул. Хрещатик, 22'
+      }
+    ])
+
+    expect(nativeFetchMock).toHaveBeenNthCalledWith(
+      1,
+      'https://api.novapost.com/v.1.0/clients/authorization?apiKey=np-key',
+      {
+        headers: {
+          Accept: 'application/json'
+        }
+      }
+    )
+
+    expect(nativeFetchMock).toHaveBeenNthCalledWith(
+      2,
+      'https://api.novapost.com/v.1.0/divisions?countryCodes%5B%5D=UA&limit=120&name=*%D0%9A%D0%B8%D1%97%D0%B2*',
+      {
+        headers: {
+          Accept: 'application/json',
+          Authorization: 'jwt-token'
+        }
+      }
+    )
+
+    expect(nativeFetchMock).toHaveBeenNthCalledWith(
+      3,
+      'https://api.novapost.com/v.1.0/divisions?countryCodes%5B%5D=UA&limit=200&name=*%D0%9A%D0%B8%D1%97%D0%B2*',
+      {
+        headers: {
+          Accept: 'application/json',
+          Authorization: 'jwt-token'
+        }
+      }
+    )
+  })
+
   it('parses both gzipped and plain Nova Poshta dictionary payloads', async () => {
     const { gzipSync } = await import('node:zlib')
     const { parseNovaPostDictionaryBuffer } = await import('../../server/services/delivery/nova-poshta.js')

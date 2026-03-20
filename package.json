@@ -12,7 +12,8 @@
     "preview:worker": "NITRO_PRESET=cloudflare_module wrangler dev",
     "postinstall": "nuxt prepare",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:delivery:smoke": "node ./scripts/check-delivery-smoke.mjs"
   },
   "dependencies": {
     "@nuxt/fonts": "^0.14.0",

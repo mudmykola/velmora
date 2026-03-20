@@ -18,7 +18,7 @@ export default defineEventHandler(async (event) => {
     return {
       options: [],
       isConfigured: true,
-      error: error?.statusMessage || 'Nova Poshta request failed'
+      error: error?.statusMessage || error?.message || 'Nova Poshta request failed'
     }
   }
 })

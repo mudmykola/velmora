@@ -1498,3 +1498,11 @@ Scope: Chronological delivery history
 - Summary: Traced the production-only Nova Poshta checkout failure to runtime differences in how the official divisions dictionary payload is delivered, updated the service layer to parse both gzipped and already-decoded JSON payloads safely, exposed clearer API error messages for diagnosis, and added a reusable smoke-test script plus a post-deploy GitHub Actions check so broken live delivery lookups fail fast after deployment instead of being discovered manually in checkout.
 - Affected module/route/tool: Nova Poshta delivery service layer, checkout delivery API diagnostics, post-deploy Cloudflare Worker verification
 - Issue reference: GitHub sync blocked in current environment while creating the backlog item
+
+## 2026-03-20 17:00 EET
+
+- Type: Fix
+- Title: Stabilize Nova Poshta production city and branch lookup with settlement-aware API flow
+- Summary: Investigated repeated deploy failures and found that city lookup via the divisions endpoint depended on branch-name matches and returned empty results for Ukrainian city queries in production smoke checks; switched city search to the dedicated Nova Post settlements endpoint, switched branch search to divisions filtered by settlementIds, preserved dictionary fallback for keyless environments, and kept CI smoke checks active so future regressions are caught at deploy time.
+- Affected module/route/tool: Nova Poshta delivery service API strategy, checkout delivery lookup reliability, deployment smoke-test stability
+- Issue reference: GitHub sync blocked in current environment while creating the backlog item

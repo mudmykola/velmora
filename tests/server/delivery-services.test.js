@@ -6,8 +6,15 @@ const nativeFetchMock = vi.fn()
 vi.stubGlobal('$fetch', fetchMock)
 vi.stubGlobal('fetch', nativeFetchMock)
 
+const toGzipArrayBuffer = async (value) => {
+  const { gzipSync } = await import('node:zlib')
+  const compressed = gzipSync(Buffer.from(JSON.stringify(value)))
+  return compressed.buffer.slice(compressed.byteOffset, compressed.byteOffset + compressed.byteLength)
+}
+
 describe('delivery services', () => {
   beforeEach(() => {
+    vi.resetModules()
     fetchMock.mockReset()
     nativeFetchMock.mockReset()
   })
@@ -270,8 +277,133 @@ describe('delivery services', () => {
     )
   })
 
+  it('falls back to Nova Poshta dictionary city lookup when API settlements are empty', async () => {
+    const dictionary = {
+      items: [
+        {
+          id: 133581,
+          countryCode: 'UA',
+          settlement: {
+            id: 133581,
+            name: 'city Khmelnytskyi',
+            region: {
+              name: 'Khmelnytska oblast',
+              parent: null
+            }
+          },
+          alternativeNames: ['місто хмельницький'],
+          addressParts: {
+            city: 'Хмельницький'
+          }
+        }
+      ]
+    }
+
+    nativeFetchMock
+      .mockResolvedValueOnce({
+        json: async () => ({
+          jwt: 'jwt-token'
+        })
+      })
+      .mockResolvedValueOnce({
+        json: async () => ({
+          items: []
+        })
+      })
+      .mockResolvedValueOnce({
+        json: async () => ({
+          base_version: {
+            url: 'https://api-cdn.novapost.com/dictionary/divisions/mobile/full/uk/base.json.gz'
+          }
+        })
+      })
+      .mockResolvedValueOnce({
+        arrayBuffer: async () => toGzipArrayBuffer(dictionary)
+      })
+
+    const { searchNovaPoshtaCities } = await import('../../server/services/delivery/nova-poshta.js')
+
+    await expect(searchNovaPoshtaCities({
+      apiKey: 'np-key',
+      query: 'хмельницький'
+    })).resolves.toEqual([
+      {
+        id: '133581',
+        ref: '133581',
+        label: 'Хмельницький',
+        subtitle: 'Khmelnytska oblast'
+      }
+    ])
+
+    expect(nativeFetchMock).toHaveBeenNthCalledWith(
+      2,
+      'https://api.novapost.com/v.1.0/settlements?countryCodes%5B%5D=UA&limit=80&name=*%D1%85%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%B8%D0%B9*',
+      {
+        headers: {
+          Accept: 'application/json',
+          Authorization: 'jwt-token'
+        }
+      }
+    )
+  })
+
+  it('retries Nova Poshta warehouse lookup without name filter when query-filtered response is empty', async () => {
+    nativeFetchMock
+      .mockResolvedValueOnce({
+        json: async () => ({
+          jwt: 'jwt-token'
+        })
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          items: []
+        })
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          items: [
+            {
+              externalId: 'postomat-45801',
+              name: 'Поштомат "Нова Пошта" №45801',
+              settlement: {
+                id: 133581,
+                name: 'city Khmelnytskyi'
+              },
+              address: 'м. Хмельницький, просп. Миру, 102/1'
+            }
+          ]
+        })
+      })
+
+    const { searchNovaPoshtaWarehouses } = await import('../../server/services/delivery/nova-poshta.js')
+
+    await expect(searchNovaPoshtaWarehouses({
+      apiKey: 'np-key',
+      cityRef: '133581',
+      cityName: 'Хмельницький',
+      query: '45801'
+    })).resolves.toEqual([
+      {
+        id: 'postomat-45801',
+        ref: 'postomat-45801',
+        label: 'Поштомат "Нова Пошта" №45801',
+        subtitle: 'city Khmelnytskyi · м. Хмельницький, просп. Миру, 102/1'
+      }
+    ])
+
+    const calledUrls = nativeFetchMock.mock.calls.map(([url]) => String(url))
+
+    expect(calledUrls).toContain(
+      'https://api.novapost.com/v.1.0/divisions?countryCodes%5B%5D=UA&limit=100&settlementIds%5B%5D=133581&name=*45801*'
+    )
+    expect(calledUrls).toContain(
+      'https://api.novapost.com/v.1.0/divisions?countryCodes%5B%5D=UA&limit=100&settlementIds%5B%5D=133581'
+    )
+  })
+
   it('parses both gzipped and plain Nova Poshta dictionary payloads', async () => {
-    const { gzipSync } = await import('node:zlib')
     const { parseNovaPostDictionaryBuffer } = await import('../../server/services/delivery/nova-poshta.js')
     const dictionary = {
       items: [
@@ -286,7 +418,7 @@ describe('delivery services', () => {
     }
 
     const plainBuffer = Buffer.from(JSON.stringify(dictionary))
-    const gzippedBuffer = gzipSync(plainBuffer)
+    const gzippedBuffer = Buffer.from(await toGzipArrayBuffer(dictionary))
 
     await expect(
       parseNovaPostDictionaryBuffer(

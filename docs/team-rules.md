@@ -41,6 +41,11 @@ Commits are created manually by the user.
 - Shopify product and collection handles must stay ASCII-only and URL-safe:
   use lowercase Latin letters, numbers, and hyphens only.
   Do not use typographic apostrophes, modifier letters, or other non-ASCII symbols in handles because browsers percent-encode them and URLs appear broken even when routing still works.
+- Checkout delivery lookups (city/branch/locker) must keep explicit user selection flow:
+  typing only filters options, while selection is committed only after a deliberate option pick (click or Enter on an option).
+  Do not auto-select city/branch during input updates.
+- Any Nova Poshta lookup change must include regression tests for:
+  API-to-dictionary city fallback, numeric branch/locker search (for example `45801`), and query fallback behavior when filtered API responses are empty.
 - Add new team rules here as they are agreed during the project.
 
 ## Documentation Map

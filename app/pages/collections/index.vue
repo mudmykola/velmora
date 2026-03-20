@@ -1,4 +1,6 @@
 <script setup>
+import UiSkeleton from '~/components/ui/skeleton/UiSkeleton.vue'
+
 const { t } = useI18n()
 const {
   collections,
@@ -38,12 +40,30 @@ useSeoMeta({
         </div>
       </header>
 
-      <p
+      <div
         v-if="pending"
-        class="collections-page__status rounded-[1rem] border border-[rgba(95,107,87,0.08)] bg-[rgba(255,255,255,0.72)] px-5 py-4 text-[14px] leading-7 text-[color:var(--color-ink-soft)]"
+        class="collections-page__grid grid gap-4 md:grid-cols-2 xl:grid-cols-3"
       >
-        {{ t('pages.collections.loading') }}
-      </p>
+        <article
+          v-for="index in 6"
+          :key="`collection-skeleton-${index}`"
+          class="overflow-hidden rounded-[1rem] border border-[rgba(95,107,87,0.08)] bg-[rgba(255,255,255,0.92)]"
+        >
+          <div class="relative aspect-[1/1] min-h-[19rem] overflow-hidden">
+            <UiSkeleton class="absolute inset-0 h-full w-full rounded-none" />
+            <div class="absolute inset-0 z-10 flex flex-col p-4 lg:p-5">
+              <div class="absolute right-4 top-4 lg:right-5 lg:top-5">
+                <UiSkeleton class="h-10 w-24 rounded-[0.7rem]" />
+              </div>
+
+              <div class="mt-auto -mx-4 -mb-4 flex flex-col gap-4 bg-[linear-gradient(180deg,rgba(16,18,17,0.02)_0%,rgba(16,18,17,0.52)_100%)] px-4 pb-4 pt-10 lg:-mx-5 lg:-mb-5 lg:px-5 lg:pb-5 lg:pt-12">
+                <UiSkeleton class="h-10 w-2/3 max-w-[16rem]" />
+                <UiSkeleton class="h-4 w-36" />
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
 
       <div
         v-else-if="collections.length"

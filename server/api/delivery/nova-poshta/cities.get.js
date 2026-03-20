@@ -1,0 +1,24 @@
+import { searchNovaPoshtaCities } from '../../../services/delivery/nova-poshta'
+
+export default defineEventHandler(async (event) => {
+  const query = getQuery(event)
+
+  try {
+    const options = await searchNovaPoshtaCities({
+      query: typeof query.query === 'string' ? query.query : '',
+      limit: 10
+    })
+
+    return {
+      options,
+      isConfigured: true,
+      error: ''
+    }
+  } catch (error) {
+    return {
+      options: [],
+      isConfigured: true,
+      error: error?.statusMessage || 'Nova Poshta request failed'
+    }
+  }
+})

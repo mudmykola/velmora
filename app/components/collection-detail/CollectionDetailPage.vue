@@ -1,5 +1,7 @@
 <script setup>
 import ProductCard from '~/components/product/product-card/ProductCard.vue'
+import UiProductCardSkeleton from '~/components/ui/skeleton/UiProductCardSkeleton.vue'
+import UiSkeleton from '~/components/ui/skeleton/UiSkeleton.vue'
 
 const props = defineProps({
   collection: {
@@ -194,7 +196,27 @@ const toggleFacet = (facetKey, value) => {
       </nav>
 
       <div
-        v-if="collection"
+        v-if="pending"
+        class="collection-detail-page__hero overflow-hidden rounded-[1.65rem] border border-[rgba(95,107,87,0.08)] bg-[rgba(241,239,232,0.72)] lg:h-[12.5rem]"
+      >
+        <div class="collection-detail-page__hero-grid grid gap-0 lg:h-full lg:grid-cols-[minmax(0,1fr)_minmax(12rem,0.42fr)]">
+          <div class="px-4 py-3.5 sm:px-5 sm:py-4 lg:flex lg:h-full lg:flex-col lg:justify-center lg:px-6 lg:py-3">
+            <UiSkeleton class="h-3.5 w-28 rounded-full" />
+            <UiSkeleton class="mt-2 h-10 w-2/3 max-w-[18rem]" />
+            <UiSkeleton class="mt-2 h-4 w-full max-w-[30rem]" />
+            <UiSkeleton class="mt-2 h-4 w-2/3 max-w-[22rem]" />
+            <div class="mt-3 flex gap-2">
+              <UiSkeleton class="h-7 w-24 rounded-full" />
+              <UiSkeleton class="h-7 w-20 rounded-full" />
+            </div>
+          </div>
+
+          <UiSkeleton class="min-h-[7.5rem] rounded-none sm:min-h-[8.5rem] lg:h-full lg:min-h-0" />
+        </div>
+      </div>
+
+      <div
+        v-else-if="collection"
         class="collection-detail-page__hero overflow-hidden rounded-[1.65rem] border border-[rgba(95,107,87,0.08)] bg-[rgba(241,239,232,0.72)] lg:h-[12.5rem]"
       >
         <div class="collection-detail-page__hero-grid grid gap-0 lg:h-full lg:grid-cols-[minmax(0,1fr)_minmax(12rem,0.42fr)]">
@@ -234,7 +256,26 @@ const toggleFacet = (facetKey, value) => {
         </div>
       </div>
 
-      <div class="collection-detail-page__trust relative z-20 mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+      <div
+        v-if="pending"
+        class="collection-detail-page__trust relative z-20 mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4"
+      >
+        <div
+          v-for="index in 4"
+          :key="`trust-skeleton-${index}`"
+          class="rounded-[1rem] border border-[rgba(95,107,87,0.08)] bg-[rgba(248,243,237,0.72)] px-3 py-2.5"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex min-w-0 items-center gap-2.5">
+              <UiSkeleton class="h-8 w-8 rounded-[0.75rem]" />
+              <UiSkeleton class="h-4 w-28" />
+            </div>
+            <UiSkeleton class="h-6 w-6 rounded-full" />
+          </div>
+        </div>
+      </div>
+
+      <div v-else class="collection-detail-page__trust relative z-20 mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         <div
           v-for="item in trustItems"
           :key="item.title"
@@ -300,8 +341,12 @@ const toggleFacet = (facetKey, value) => {
         </div>
       </div>
 
-      <div v-if="pending" class="collection-detail-page__state collection-detail-page__state--loading mt-6 rounded-[1.5rem] border border-[rgba(95,107,87,0.08)] bg-white/80 px-6 py-10 text-center text-[14px] text-[color:var(--color-ink-soft)]">
-        {{ t('pages.collectionDetail.loading') }}
+      <div v-if="pending" class="collection-detail-page__grid mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <UiProductCardSkeleton
+          v-for="index in 8"
+          :key="`grid-skeleton-${index}`"
+          mode="grid"
+        />
       </div>
 
       <div v-else-if="error || !collection" class="collection-detail-page__state collection-detail-page__state--error mt-6 rounded-[1.5rem] border border-[rgba(95,107,87,0.08)] bg-white/80 px-6 py-10 text-center">

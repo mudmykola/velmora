@@ -1,0 +1,323 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+const fetchMock = vi.fn()
+const nativeFetchMock = vi.fn()
+
+vi.stubGlobal('$fetch', fetchMock)
+vi.stubGlobal('fetch', nativeFetchMock)
+
+describe('delivery services', () => {
+  beforeEach(() => {
+    fetchMock.mockReset()
+    nativeFetchMock.mockReset()
+  })
+
+  it('normalizes Nova Poshta city and warehouse options', async () => {
+    const {
+      normalizeNovaPoshtaCityOption,
+      normalizeNovaPoshtaWarehouseOption
+    } = await import('../../server/services/delivery/nova-poshta.js')
+
+    expect(normalizeNovaPoshtaCityOption({
+      settlement: {
+        id: 29713,
+        name: 'Київ'
+      },
+      region: {
+        name: 'Київ'
+      },
+      parent: {
+        name: 'Київська область'
+      },
+      addressParts: {
+        city: 'Київ'
+      }
+    })).toEqual({
+      id: '29713',
+      ref: '29713',
+      label: 'Київ',
+      subtitle: 'Київська область, Київ'
+    })
+
+    expect(normalizeNovaPoshtaWarehouseOption({
+      externalId: 'warehouse-ref',
+      name: 'Відділення №1: вул. Хрещатик, 22',
+      settlement: {
+        name: 'Київ'
+      },
+      address: '01001, Україна, Київ, вул. Хрещатик, 22'
+    })).toEqual({
+      id: 'warehouse-ref',
+      ref: 'warehouse-ref',
+      label: 'Відділення №1: вул. Хрещатик, 22',
+      subtitle: 'Київ · 01001, Україна, Київ, вул. Хрещатик, 22'
+    })
+  })
+
+  it('requests Nova Poshta city and warehouse search through the official dictionary feed', async () => {
+    const dictionary = {
+      items: [
+        {
+          id: 1,
+          externalId: 'warehouse-ref-1',
+          name: 'Відділення №1: вул. Хрещатик, 22',
+          countryCode: 'UA',
+          settlement: {
+            id: 29713,
+            name: 'Київ'
+          },
+          region: {
+            name: 'Київ'
+          },
+          parent: {
+            name: 'Київська область'
+          },
+          address: '01001, Україна, Київ, вул. Хрещатик, 22',
+          addressParts: {
+            city: 'Київ',
+            street: 'Хрещатик',
+            building: '22'
+          }
+        },
+        {
+          id: 2,
+          externalId: 'warehouse-ref-2',
+          name: 'Відділення №2: вул. Саксаганського, 10',
+          countryCode: 'UA',
+          settlement: {
+            id: 29713,
+            name: 'Київ'
+          },
+          region: {
+            name: 'Київ'
+          },
+          parent: {
+            name: 'Київська область'
+          },
+          address: '01032, Україна, Київ, вул. Саксаганського, 10',
+          addressParts: {
+            city: 'Київ',
+            street: 'Саксаганського',
+            building: '10'
+          }
+        }
+      ]
+    }
+
+    nativeFetchMock
+      .mockResolvedValueOnce({
+        json: async () => ({
+          base_version: {
+            url: 'https://api-cdn.novapost.com/dictionary/divisions/mobile/full/uk/base.json.gz'
+          }
+        })
+      })
+      .mockResolvedValueOnce({
+        arrayBuffer: async () => {
+          const { gzipSync } = await import('node:zlib')
+          const compressed = gzipSync(Buffer.from(JSON.stringify(dictionary)))
+          return compressed.buffer.slice(compressed.byteOffset, compressed.byteOffset + compressed.byteLength)
+        }
+      })
+
+    const {
+      searchNovaPoshtaCities,
+      searchNovaPoshtaWarehouses
+    } = await import('../../server/services/delivery/nova-poshta.js')
+
+    await expect(searchNovaPoshtaCities({
+      query: 'Київ'
+    })).resolves.toEqual([
+      {
+        id: '29713',
+        ref: '29713',
+        label: 'Київ',
+        subtitle: 'Київська область, Київ'
+      }
+    ])
+
+    await expect(searchNovaPoshtaWarehouses({
+      cityRef: '29713',
+      query: 'Саксаганського'
+    })).resolves.toEqual([
+      {
+        id: 'warehouse-ref-2',
+        ref: 'warehouse-ref-2',
+        label: 'Відділення №2: вул. Саксаганського, 10',
+        subtitle: 'Київ · 01032, Україна, Київ, вул. Саксаганського, 10'
+      }
+    ])
+
+    expect(nativeFetchMock).toHaveBeenNthCalledWith(1, 'https://api-cdn.novapost.com/dictionary/divisions/mobile/full/uk/versions.json', {
+      headers: {
+        Accept: 'application/json'
+      }
+    })
+
+    expect(nativeFetchMock).toHaveBeenNthCalledWith(2, 'https://api-cdn.novapost.com/dictionary/divisions/mobile/full/uk/base.json.gz', {
+      headers: {
+        Accept: 'application/json'
+      }
+    })
+  })
+
+  it('normalizes Ukrposhta city and office options', async () => {
+    const {
+      normalizeUkrposhtaCityOption,
+      normalizeUkrposhtaOfficeOption
+    } = await import('../../server/services/delivery/ukrposhta.js')
+
+    expect(normalizeUkrposhtaCityOption({
+      CITY_ID: '29713',
+      REGION_ID: '286',
+      DISTRICT_ID: '412',
+      CITY_UA: 'Київ',
+      SHORTCITYTYPE_UA: 'м.',
+      REGION_UA: 'Київ'
+    })).toEqual({
+      id: '29713',
+      cityId: '29713',
+      regionId: '286',
+      districtId: '412',
+      label: 'м. Київ',
+      subtitle: 'Київ'
+    })
+
+    expect(normalizeUkrposhtaOfficeOption({
+      ID: '2700',
+      PO_SHORT: 'Київ 1',
+      POSTINDEX: '01001',
+      ADDRESS: 'вул. Хрещатик, 22'
+    })).toEqual({
+      id: '2700',
+      postcode: '01001',
+      label: 'Київ 1',
+      subtitle: '01001 · вул. Хрещатик, 22'
+    })
+  })
+
+  it('requests Ukrposhta cities and offices through the official address-classifier service', async () => {
+    fetchMock
+      .mockResolvedValueOnce({
+        Entries: {
+          Entry: [
+            {
+              CITY_ID: '29713',
+              REGION_ID: '286',
+              DISTRICT_ID: '412',
+              CITY_UA: 'Київ',
+              SHORTCITYTYPE_UA: 'м.',
+              REGION_UA: 'Київ'
+            }
+          ]
+        }
+      })
+      .mockResolvedValueOnce({
+        Entries: {
+          Entry: [
+            {
+              ID: '2700',
+              PO_SHORT: 'Київ 1',
+              POSTINDEX: '01001',
+              ADDRESS: 'вул. Хрещатик, 22'
+            }
+          ]
+        }
+      })
+
+    const {
+      searchUkrposhtaCities,
+      searchUkrposhtaOffices
+    } = await import('../../server/services/delivery/ukrposhta.js')
+
+    await expect(searchUkrposhtaCities({
+      bearerToken: 'up-token',
+      query: 'Київ'
+    })).resolves.toEqual([
+      {
+        id: '29713',
+        cityId: '29713',
+        regionId: '286',
+        districtId: '412',
+        label: 'м. Київ',
+        subtitle: 'Київ'
+      }
+    ])
+
+    await expect(searchUkrposhtaOffices({
+      bearerToken: 'up-token',
+      cityId: '29713',
+      regionId: '286',
+      districtId: '412',
+      query: '01001'
+    })).resolves.toEqual([
+      {
+        id: '2700',
+        postcode: '01001',
+        label: 'Київ 1',
+        subtitle: '01001 · вул. Хрещатик, 22'
+      }
+    ])
+
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      1,
+      'https://www.ukrposhta.ua/address-classifier-ws/get_city_by_region_id_and_district_id_and_city_ua?city_ua=%D0%9A%D0%B8%D1%97%D0%B2',
+      {
+        headers: {
+          Authorization: 'Bearer up-token',
+          Accept: 'application/json'
+        }
+      }
+    )
+
+    expect(fetchMock).toHaveBeenNthCalledWith(
+      2,
+      'https://www.ukrposhta.ua/address-classifier-ws/get_postoffices_by_city_id?city_id=29713&district_id=412&region_id=286',
+      {
+        headers: {
+          Authorization: 'Bearer up-token',
+          Accept: 'application/json'
+        }
+      }
+    )
+  })
+
+  it('uses the postal code contract for Ukrposhta office lookup', async () => {
+    fetchMock.mockResolvedValueOnce({
+      Entries: {
+        Entry: [
+          {
+            ID: '2700',
+            PO_SHORT: 'Київ 1',
+            POSTINDEX: '01001',
+            ADDRESS: 'вул. Хрещатик, 22'
+          }
+        ]
+      }
+    })
+
+    const { searchUkrposhtaOffices } = await import('../../server/services/delivery/ukrposhta.js')
+
+    await expect(searchUkrposhtaOffices({
+      bearerToken: 'up-token',
+      postcode: '01001'
+    })).resolves.toEqual([
+      {
+        id: '2700',
+        postcode: '01001',
+        label: 'Київ 1',
+        subtitle: '01001 · вул. Хрещатик, 22'
+      }
+    ])
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      'https://www.ukrposhta.ua/address-classifier-ws/get_postoffices_by_postindex?pc=01001',
+      {
+        headers: {
+          Authorization: 'Bearer up-token',
+          Accept: 'application/json'
+        }
+      }
+    )
+  })
+})

@@ -570,6 +570,200 @@
     }
   },
   "pages": {
+    "checkout": {
+      "eyebrow": "Оформлення замовлення",
+      "title": "Оформлення замовлення Solmio",
+      "description": "Спокійне оформлення замовлення для домашнього текстилю Solmio: перевір дані, обери доставку, оплату й заверши покупку без зайвих кроків.",
+      "header": {
+        "brandLabel": "HOME TEXTILE",
+        "trustItems": [
+          { "icon": "ph:lock", "label": "Захищена оплата" },
+          { "icon": "ph:arrow-counter-clockwise", "label": "Повернення 30 днів" },
+          { "icon": "ph:certificate", "label": "Перевірені тканини" }
+        ]
+      },
+      "progressSteps": [
+        { "id": "cart", "label": "Кошик", "status": "done" },
+        { "id": "delivery", "label": "Доставка", "status": "active" },
+        { "id": "payment", "label": "Оплата", "status": "pending" },
+        { "id": "confirmation", "label": "Підтвердження", "status": "pending" }
+      ],
+      "empty": {
+        "eyebrow": "Кошик порожній",
+        "title": "Поки немає чого оформлювати",
+        "description": "Додай постільну білизну, рушники або інший домашній текстиль Solmio в кошик, і checkout одразу стане активним.",
+        "actionLabel": "Перейти до колекцій"
+      },
+      "contact": {
+        "title": "Контактні дані",
+        "accountHint": "Вже є акаунт? Увійти →",
+        "fields": {
+          "firstName": "Ім'я",
+          "lastName": "Прізвище",
+          "email": "Email",
+          "phone": "Телефон"
+        },
+        "marketingLabel": "Надсилати нові колекції та приватні пропозиції на email"
+      },
+      "shipping": {
+        "title": "Доставка",
+        "addressTitle": "Адреса доставки",
+        "fields": {
+          "city": "Місто",
+          "branch": "Відділення або адреса"
+        },
+        "lookup": {
+          "cityPlaceholder": "Почніть вводити місто",
+          "branchPlaceholder": "Почніть вводити номер або адресу відділення",
+          "officePlaceholder": "Почніть вводити індекс або адресу відділення",
+          "addressLabel": "Адреса кур'єрської доставки",
+          "addressPlaceholder": "Вулиця, будинок, квартира",
+          "addressHelper": "Вкажіть повну адресу, якщо обрали доставку кур'єром Нової пошти.",
+          "selectCityFirst": "Спочатку оберіть місто зі списку, щоб продовжити.",
+          "noCities": "Міста за цим запитом не знайдено.",
+          "noBranches": "Відділення Нової пошти не знайдено.",
+          "noOffices": "Відділення Укрпошти не знайдено.",
+          "novaCityHelper": "Оберіть місто зі списку, щоб підтягнути актуальні відділення Нової пошти.",
+          "novaBranchHelper": "Почніть вводити номер або адресу відділення, яке вам підходить.",
+          "courierCityHelper": "Оберіть місто доставки зі списку Нової пошти.",
+          "ukrposhtaCityHelper": "Оберіть місто зі списку, щоб побачити відділення Укрпошти.",
+          "ukrposhtaOfficeHelper": "Почніть вводити індекс або адресу відділення Укрпошти.",
+          "ukrposhtaOfficeLabel": "Відділення Укрпошти",
+          "ukrposhtaPostcodeLabel": "Індекс",
+          "ukrposhtaPostcodePlaceholder": "Введіть індекс",
+          "novaInvalidKeyError": "Пошук Нової пошти тимчасово недоступний: API-ключ невалідний. Оновіть ключ у середовищі.",
+          "novaNotConfiguredError": "Пошук Нової пошти ще не налаштований у цьому середовищі.",
+          "ukrposhtaMissingTokenError": "Для пошуку відділень Укрпошти потрібно додати bearer token у середовище.",
+          "genericLookupError": "Не вдалося завантажити дані доставки. Спробуйте ще раз."
+        },
+        "methods": [
+          {
+            "id": "nova-poshta-branch",
+            "title": "Нова Пошта — відділення",
+            "meta": "1–2 дні · по всій Україні",
+            "priceLabel": "Безкоштовно",
+            "priceAmount": 0,
+            "freeOverThreshold": true
+          },
+          {
+            "id": "nova-poshta-courier",
+            "title": "Нова Пошта — кур'єр",
+            "meta": "1–2 дні · до дверей",
+            "priceLabel": "75 ₴",
+            "priceAmount": 75,
+            "freeOverThreshold": false
+          },
+          {
+            "id": "ukrposhta",
+            "title": "Укрпошта",
+            "meta": "2–4 дні · відділення",
+            "priceLabel": "45 ₴",
+            "priceAmount": 45,
+            "freeOverThreshold": false
+          }
+        ]
+      },
+      "giftWrap": {
+        "title": "Подарункове оформлення",
+        "description": "Крафт-коробка, стрічка та листівка, якщо замовлення готується як подарунок.",
+        "messagePlaceholder": "Текст для листівки (необов'язково)",
+        "priceLabel": "+65 ₴",
+        "priceAmount": 65
+      },
+      "payment": {
+        "title": "Спосіб оплати",
+        "methods": [
+          {
+            "id": "card",
+            "title": "Картка Visa / Mastercard",
+            "meta": "Захищена онлайн-оплата під час оформлення"
+          },
+          {
+            "id": "cod",
+            "title": "Післяплата",
+            "meta": "Оплата при отриманні у службі доставки"
+          }
+        ],
+        "cardFields": {
+          "number": "Номер картки",
+          "expiry": "Термін дії",
+          "cvc": "CVC"
+        }
+      },
+      "promoCode": {
+        "title": "Промокод",
+        "placeholder": "Введіть промокод",
+        "actionLabel": "Застосувати",
+        "removeLabel": "Прибрати"
+      },
+      "flow": {
+        "contactContinueLabel": "Далі до доставки",
+        "contactIncompleteLabel": "Заповніть імʼя, прізвище та телефон, щоб перейти до доставки.",
+        "deliveryContinueLabel": "Далі до оплати",
+        "deliverySummaryTitle": "Підсумок доставки",
+        "deliveryIncompleteLabel": "Оберіть спосіб доставки, місто та відділення або адресу.",
+        "paymentSummaryTitle": "Короткий підсумок",
+        "paymentIncompleteLabel": "Оберіть спосіб оплати та заповніть потрібні поля.",
+        "contactPendingLabel": "Контактні дані ще не завершені.",
+        "deliveryPendingLabel": "Доставка ще не завершена."
+      },
+      "summary": {
+        "title": "Ваше замовлення",
+        "note": "Перевірте товари, кількість і фінальний підсумок перед оплатою.",
+        "subtotalLabel": "Підсумок товарів",
+        "shippingLabel": "Доставка",
+        "discountLabel": "Знижка",
+        "totalLabel": "Разом до сплати",
+        "shippingCalculatedLabel": "Розраховується при оформленні",
+        "freeShippingUnlockedLabel": "Безкоштовно",
+        "paymentBrands": [
+          { "brand": "visa", "label": "Visa" },
+          { "brand": "mastercard", "label": "Mastercard" },
+          { "brand": "apple-pay", "label": "Apple Pay" },
+          { "brand": "google-pay", "label": "Google Pay" }
+        ],
+        "review": {
+          "title": "Усе важливе перед очима",
+          "text": "Підсумок замовлення завжди показує товари, знижку, доставку й фінальну суму, щоб легше завершити покупку.",
+          "note": "Постільна білизна · рушники · набори"
+        }
+      },
+      "cta": {
+        "label": "Підтвердити замовлення",
+        "loadingLabel": "Надсилаємо заявку",
+        "successLabel": "Заявку надіслано",
+        "successNote": "Заявка вже надіслана в Telegram магазину. Менеджер побачить контакт, доставку та склад замовлення.",
+        "errorLabel": "Не вдалося надіслати заявку в Telegram. Спробуйте ще раз.",
+        "note": "Після оформлення ми отримаємо вашу заявку в Telegram і одразу зв'яжемося для уточнення доставки."
+      }
+    },
+    "checkoutThankYou": {
+      "eyebrow": "Заявку отримано",
+      "title": "Дякуємо, замовлення вже в роботі",
+      "description": "Ми вже отримали вашу заявку й передали її менеджеру Solmio. Далі залишилось лише коротко підтвердити деталі доставки та оплати.",
+      "telegramTitle": "Заявка вже надійшла в Telegram магазину",
+      "telegramDescription": "Контактні дані, доставка та склад замовлення вже передані. Менеджер зв'яжеться з вами найближчим часом для фінального підтвердження.",
+      "actionsEyebrow": "Що далі",
+      "primaryAction": "Повернутися на головну",
+      "secondaryAction": "Перейти до колекцій",
+      "items": [
+        {
+          "icon": "ph:phone-call",
+          "title": "Ми зв'яжемося з вами",
+          "description": "Менеджер уточнить деталі замовлення, спосіб оплати та підтвердить доставку."
+        },
+        {
+          "icon": "ph:package",
+          "title": "Підготуємо замовлення",
+          "description": "Після підтвердження ми підготуємо текстиль до відправлення та передамо замовлення в службу доставки."
+        },
+        {
+          "icon": "ph:truck",
+          "title": "Надішлемо трекінг",
+          "description": "Коли замовлення буде оформлене в службі доставки, ви отримаєте дані для відстеження."
+        }
+      ]
+    },
     "collections": {
       "eyebrow": "Каталог Solmio",
       "title": "Колекції домашнього текстилю для спальні, ванної та затишного дому",

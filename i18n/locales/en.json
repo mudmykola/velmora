@@ -523,7 +523,86 @@
     "collectionDetail": {
       "eyebrow": "Collection detail",
       "title": "Collection",
-      "description": "This route will later host the Shopify-backed collection detail view with hero, products, SEO, description, and related content blocks."
+      "description": "Explore Solmio home textile collections with natural fabrics, calm colors, and practical sizes selected for bedrooms, bathrooms, and everyday comfort.",
+      "seoTitleSuffix": "shop Solmio home textiles",
+      "heroKicker": "Natural fabrics · Solmio",
+      "productCount": "{count} products",
+      "inStockBadge": "In stock",
+      "loading": "Loading collection…",
+      "notFoundTitle": "This collection could not be loaded right now.",
+      "notFoundDescription": "The collection is not available or is currently hidden in Shopify. Return to the collections index and open another edit.",
+      "empty": {
+        "eyebrow": "Collection update",
+        "title": "This collection does not have products yet",
+        "description": "We are still preparing this Solmio collection. In the meantime, browse the other home textile edits to shop bedding, towels, and everyday home essentials that are already available.",
+        "action": "Browse all collections"
+      },
+      "breadcrumbs": {
+        "home": "Home",
+        "collections": "Collections"
+      },
+      "filters": {
+        "label": "Filters",
+        "all": "All",
+        "available": "In stock",
+        "sale": "Sale",
+        "new": "New"
+      },
+      "toolbar": {
+        "label": "Collection view",
+        "action": "Filters and sorting",
+        "done": "Done",
+        "reset": "Reset",
+        "facetsSelected": "{count} selected"
+      },
+      "facets": {
+        "colors": "Colors",
+        "sizes": "Sizes",
+        "packaging": "Packaging"
+      },
+      "sort": {
+        "label": "Sort",
+        "popular": "Popular",
+        "priceAsc": "Price: low to high",
+        "priceDesc": "Price: high to low",
+        "title": "Title"
+      },
+      "shippingProgress": {
+        "label": "Free shipping progress",
+        "empty": "Add products to the cart to see your free shipping progress.",
+        "remaining": "{amount} left for free shipping",
+        "reached": "Free shipping is already unlocked"
+      },
+      "promo": {
+        "eyebrow": "Special offer",
+        "title": "Build a complete home textile set",
+        "description": "Browse Solmio promotional edits to combine towels, bedding, and gift-ready home textile sets in one order.",
+        "action": "View promotions"
+      },
+      "productMeta": "Solmio home textiles",
+      "addToCart": "Add",
+      "trustItems": [
+        {
+          "icon": "ph:leaf",
+          "title": "Natural materials",
+          "description": "Home textiles chosen for soft touch, calm styling, and everyday use."
+        },
+        {
+          "icon": "ph:certificate",
+          "title": "Certified quality",
+          "description": "Solmio collections focus on reliable fabric quality, safe dyes, and easy care."
+        },
+        {
+          "icon": "ph:truck",
+          "title": "Fast delivery",
+          "description": "Orders across Ukraine ship quickly, with free delivery available once the cart threshold is reached."
+        },
+        {
+          "icon": "ph:arrow-counter-clockwise",
+          "title": "Easy returns",
+          "description": "Clear return terms and fast support make it easier to choose the right collection."
+        }
+      ]
     },
     "productDetail": {
       "eyebrow": "Product detail",

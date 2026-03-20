@@ -1,10 +1,8 @@
 <script setup>
 import UiButton from '~/components/ui/button/UiButton.vue'
+import ProductCard from '~/components/product/product-card/ProductCard.vue'
 import UiSliderNav from '~/components/ui/slider-nav/UiSliderNav.vue'
 import { useCartDrawer } from '~/composables/useCartDrawer'
-import { getProductBadgeClass, getProductBadgeTags } from '~/utils/product-badges'
-import { formatProductMoney } from '~/utils/product-card'
-import { resolveColorSwatch } from '~/utils/product-options'
 import {
   buildInitialVariantSelection,
   getAvailableSizesForColor,
@@ -12,7 +10,7 @@ import {
   resolveSelectedVariant
 } from '~/utils/product-variants'
 
-const { t, locale } = useI18n()
+const { t } = useI18n()
 const { addItem } = useCartDrawer()
 
 const props = defineProps({
@@ -38,16 +36,10 @@ const sectionLink = computed(() => {
   return props.section.collectionHandle ? `/collections/${props.section.collectionHandle}` : '/collections'
 })
 
-const localeCode = computed(() => {
-  return locale.value === 'uk' ? 'uk-UA' : 'en-US'
-})
-
 const sliderTrackRef = ref(null)
 const canScrollPrev = ref(false)
 const canScrollNext = ref(false)
 const selectedOptionsByProduct = reactive({})
-
-const getProductLink = (handle) => `/product/${handle}`
 
 const ensureProductSelection = (product) => {
   if (!product?.id || selectedOptionsByProduct[product.id]) {
@@ -121,15 +113,6 @@ const isAvailableForSale = (product) => {
   const variant = getSelectedVariant(product)
   return typeof variant?.availableForSale === 'boolean' ? variant.availableForSale : product.availableForSale
 }
-
-const getBadgeLabel = (tag) => {
-  const badgeKey = String(tag || '').replace('badge:', '')
-  return t(`home.featuredProducts.badges.${badgeKey}`)
-}
-
-const getColorSwatchStyle = (color) => ({
-  backgroundColor: resolveColorSwatch(color)
-})
 
 const addSelectedProductToCart = (product) => {
   const selection = getProductSelection(product)
@@ -265,171 +248,23 @@ onBeforeUnmount(() => {
         class="home-featured-products__slider flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 pr-5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
         @scroll="updateSliderState"
       >
-        <article
+        <ProductCard
           v-for="product in products"
           :key="product.id"
-          class="home-featured-products__card group flex min-w-[262px] max-w-[262px] snap-start flex-col overflow-hidden sm:min-w-[272px] sm:max-w-[272px] lg:min-w-[284px] lg:max-w-[284px]"
-        >
-          <NuxtLink
-            :to="getProductLink(product.handle)"
-            class="home-featured-products__card-link block"
-          >
-            <div class="home-featured-products__media relative aspect-[4/5] overflow-hidden rounded-[0.85rem] bg-[color:var(--color-surface-strong)]">
-              <img
-                v-if="getDisplayedImage(product)"
-                :src="getDisplayedImage(product).url"
-                :alt="getDisplayedImage(product).altText || product.title"
-                class="home-featured-products__image home-featured-products__image--primary absolute inset-0 h-full w-full object-cover"
-                :class="{ 'group-hover:opacity-0': getSecondaryImage(product) }"
-              >
-
-              <img
-                v-if="getSecondaryImage(product)"
-                :src="getSecondaryImage(product).url"
-                :alt="getSecondaryImage(product).altText || product.title"
-                class="home-featured-products__image home-featured-products__image--secondary absolute inset-0 h-full w-full object-cover opacity-0 group-hover:opacity-100"
-              >
-
-              <div
-                v-if="!getDisplayedImage(product)"
-                class="home-featured-products__image-fallback flex h-full items-end bg-gradient-to-br from-stone-300 to-stone-500 p-4"
-              >
-                <span class="home-featured-products__image-fallback-label eyebrow !text-white/75">Solmio</span>
-              </div>
-
-            </div>
-          </NuxtLink>
-
-          <div class="home-featured-products__body flex flex-1 flex-col gap-3 px-0.5 pb-0.5 pt-3">
-            <div class="home-featured-products__body-copy">
-              <div
-                class="home-featured-products__meta-row mb-2 flex items-start justify-between gap-3"
-              >
-                <p
-                  class="home-featured-products__stock-status inline-flex items-center gap-1.5 text-[11px]"
-                  :class="isAvailableForSale(product) ? 'text-[color:var(--color-success,#1D9E75)]' : 'text-[color:var(--color-ink-soft)]'"
-                >
-                  <span
-                    class="h-1.5 w-1.5 rounded-full"
-                    :class="isAvailableForSale(product) ? 'bg-[color:var(--color-success,#1D9E75)]' : 'bg-[color:var(--color-ink-soft)]'"
-                  >
-                  </span>
-                  <span>{{ isAvailableForSale(product) ? t('home.featuredProducts.inStock') : t('home.featuredProducts.soldOut') }}</span>
-                </p>
-
-                <div
-                  v-if="getProductBadgeTags(product.tags).length"
-                  class="home-featured-products__badge-row flex flex-wrap justify-end gap-1.5"
-                >
-                  <span
-                    v-for="tag in getProductBadgeTags(product.tags)"
-                    :key="`${product.id}-${tag}`"
-                    class="home-featured-products__badge inline-flex items-center rounded-[0.4rem] px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em]"
-                    :class="getProductBadgeClass(tag)"
-                  >
-                    {{ getBadgeLabel(tag) }}
-                  </span>
-                </div>
-              </div>
-              <NuxtLink
-                :to="getProductLink(product.handle)"
-                class="home-featured-products__product-title-link block"
-              >
-                <h3 class="home-featured-products__product-title mt-1.5 line-clamp-2 min-h-[2.9rem] text-[15px] font-semibold leading-[1.35] text-[color:var(--color-ink)]">
-                  {{ product.title }}
-                </h3>
-              </NuxtLink>
-            </div>
-
-            <div
-              v-if="product.colorOptions.length"
-              class="home-featured-products__color-row flex items-center justify-between gap-3"
-            >
-              <div class="flex items-center gap-2.5">
-                <span class="text-[11px] uppercase tracking-[0.1em] text-[color:var(--color-ink-soft)]">
-                  {{ t('home.featuredProducts.colorsLabel') }}
-                </span>
-                <div class="flex items-center gap-1.5">
-                  <button
-                    v-for="color in product.colorOptions"
-                    :key="`${product.id}-${color}`"
-                    type="button"
-                    class="home-featured-products__swatch block h-5 w-5 rounded-full ring-1 ring-[rgba(95,107,87,0.16)]"
-                    :class="getProductSelection(product).color === color ? 'ring-2 ring-[color:var(--color-ink)] ring-offset-2 ring-offset-white' : ''"
-                    :style="getColorSwatchStyle(color)"
-                    :title="color"
-                    :aria-label="color"
-                    @click="setProductColor(product, color)"
-                  />
-                </div>
-              </div>
-
-              <span class="text-[12px] font-medium text-[color:var(--color-ink)]">
-                {{ getProductSelection(product).color }}
-              </span>
-            </div>
-
-            <div
-              v-if="getAvailableSizes(product).length"
-              class="home-featured-products__size-row flex items-center justify-between gap-3"
-            >
-              <label class="text-[11px] uppercase tracking-[0.1em] text-[color:var(--color-ink-soft)]">
-                {{ getSecondaryOptionText(product) }}
-              </label>
-
-              <div class="relative min-w-[9rem]">
-                <select
-                  :value="getProductSelection(product).size"
-                  class="home-featured-products__size-select h-10 w-full appearance-none rounded-[0.55rem] border border-[rgba(95,107,87,0.14)] bg-[rgba(248,243,237,0.78)] px-3 pr-9 text-[12px] font-medium text-[color:var(--color-ink)] outline-none"
-                  @change="setProductSize(product, $event.target.value)"
-                >
-                  <option
-                    v-for="size in getAvailableSizes(product)"
-                    :key="`${product.id}-${size}`"
-                    :value="size"
-                  >
-                    {{ size }}
-                  </option>
-                </select>
-                <NuxtIcon
-                  name="ph:caret-down"
-                  class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[14px] text-[color:var(--color-ink-soft)]"
-                />
-              </div>
-            </div>
-
-            <div class="home-featured-products__footer mt-auto flex items-end justify-between gap-3 border-t border-[rgba(95,107,87,0.08)] pt-3">
-              <div class="home-featured-products__price-stack">
-                <p class="home-featured-products__price-label text-[10px] uppercase tracking-[0.14em] text-[color:var(--color-ink-soft)]">
-                  {{ t('home.featuredProducts.priceLabel') }}
-                </p>
-
-                <p
-                  v-if="getDisplayedCompareAtPrice(product)"
-                  class="home-featured-products__compare-price mt-1 text-[11px] text-[color:var(--color-ink-soft)] line-through"
-                >
-                  {{ formatProductMoney(getDisplayedCompareAtPrice(product), localeCode) }}
-                </p>
-
-                <p class="home-featured-products__price headline-serif mt-1 text-[22px] text-[color:var(--color-accent-deep)]">
-                  {{ formatProductMoney(getDisplayedPrice(product), localeCode) }}
-                </p>
-              </div>
-
-              <UiButton
-                type="button"
-                variant="solid"
-                size="sm"
-                class="home-featured-products__cart-link rounded-[0.55rem]"
-                :aria-label="t('home.featuredProducts.addToCart')"
-                @click="addSelectedProductToCart(product)"
-              >
-                <NuxtIcon name="ph:shopping-bag-open" class="home-featured-products__cart-icon text-[16px]" />
-                {{ t('home.featuredProducts.addToCart') }}
-              </UiButton>
-            </div>
-          </div>
-        </article>
+          :product="product"
+          :selection="getProductSelection(product)"
+          :displayed-image="getDisplayedImage(product)"
+          :secondary-image="getSecondaryImage(product)"
+          :displayed-price="getDisplayedPrice(product)"
+          :displayed-compare-at-price="getDisplayedCompareAtPrice(product)"
+          :available-sizes="getAvailableSizes(product)"
+          :secondary-option-text="getSecondaryOptionText(product)"
+          :available-for-sale="isAvailableForSale(product)"
+          mode="rail"
+          @set-color="setProductColor(product, $event)"
+          @set-size="setProductSize(product, $event)"
+          @add-to-cart="addSelectedProductToCart(product)"
+        />
       </div>
 
       <div

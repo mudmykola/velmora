@@ -1,4 +1,6 @@
 import { HOME_CATEGORY_COLLECTION_QUERY } from '../../graphql/shopify/queries/home-category-collection'
+import { COLLECTION_BY_HANDLE_QUERY } from '../../graphql/shopify/queries/collection-by-handle'
+import { normalizeShopifyProduct } from './products'
 import { shopifyFetch } from '../../utils/shopify'
 
 const normalizeCollectionImage = (image, fallbackAlt = '') => {
@@ -89,4 +91,48 @@ export const getCategoryCollectionCardsByHandles = async (handles = []) => {
   )
 
   return cards.filter(Boolean)
+}
+
+export const getCollectionPageByHandle = async ({ handle, first = 24 } = {}) => {
+  if (!handle) {
+    return null
+  }
+
+  const data = await shopifyFetch({
+    query: COLLECTION_BY_HANDLE_QUERY,
+    variables: {
+      handle,
+      first
+    }
+  })
+
+  const collection = data?.collection
+
+  if (!collection?.id || !collection?.handle) {
+    return null
+  }
+
+  const fallbackImage = collection.products?.nodes?.[0]?.featuredImage || null
+  const image = normalizeCollectionImage(
+    collection.image || fallbackImage,
+    collection.title || collection.handle
+  )
+
+  const products = Array.isArray(collection.products?.nodes)
+    ? collection.products.nodes.map(normalizeShopifyProduct).filter(Boolean)
+    : []
+
+  return {
+    id: collection.id,
+    handle: collection.handle,
+    title: collection.title || collection.handle,
+    description: collection.description || '',
+    image,
+    seo: {
+      title: collection.seo?.title || '',
+      description: collection.seo?.description || ''
+    },
+    productsCount: products.length,
+    products
+  }
 }

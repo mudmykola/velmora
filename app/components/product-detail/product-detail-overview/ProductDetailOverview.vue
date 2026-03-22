@@ -1,7 +1,6 @@
 <script setup>
 import UiButton from '~/components/ui/button/UiButton.vue'
 import { getProductBadgeClass } from '~/utils/product-badges'
-import { resolveColorSwatch } from '~/utils/product-options'
 
 defineProps({
   t: {
@@ -169,6 +168,25 @@ const parseMaterialsRows = (content = '') => {
     }
   })
 }
+
+const getColorSwatchStyle = (product, color) => {
+  const swatchSource = product?.colorSwatches?.[color]
+
+  if (typeof swatchSource === 'string' && swatchSource.startsWith('image:')) {
+    const imageUrl = swatchSource.slice('image:'.length)
+
+    return {
+      backgroundImage: `url(${imageUrl})`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      backgroundColor: 'transparent'
+    }
+  }
+
+  return {
+    backgroundColor: typeof swatchSource === 'string' && swatchSource ? swatchSource : '#d7cec2'
+  }
+}
 </script>
 
 <template>
@@ -314,26 +332,26 @@ const parseMaterialsRows = (content = '') => {
 
         <div
           v-if="product.colorOptions?.length"
-          class="mt-2.5 border-t border-[rgba(95,107,87,0.1)] pt-2.5"
+          class="product-detail-overview__color-row mt-2.5 border-t border-[rgba(95,107,87,0.1)] pt-2.5"
         >
-          <div class="mb-2 flex items-center justify-between gap-3">
-            <p class="text-[11px] font-semibold text-[color:var(--color-ink)]">
+          <div class="product-detail-overview__color-header mb-2 flex items-center justify-between gap-3">
+            <p class="product-detail-overview__color-label text-[11px] font-semibold text-[color:var(--color-ink)]">
               {{ t('pages.productDetail.colorLabel') }}:
               <span class="font-normal text-[color:var(--color-ink-soft)]">{{ selectedOptions.color }}</span>
             </p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="product-detail-overview__color-options flex flex-wrap items-center gap-2">
             <button
               v-for="color in product.colorOptions"
               :key="color"
               type="button"
-              class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] transition"
+              class="product-detail-overview__color-option inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] transition"
               :class="selectedOptions.color === color ? 'border-[color:var(--color-ink)] bg-[rgba(248,243,237,0.92)]' : 'border-[rgba(95,107,87,0.12)] bg-white/70'"
               @click="emit('set-color', color)"
             >
-              <span class="h-4 w-4 rounded-full border border-black/10" :style="{ backgroundColor: resolveColorSwatch(color) }" />
-              <span>{{ color }}</span>
+              <span class="product-detail-overview__color-swatch h-4 w-4 rounded-full border border-black/10" :style="getColorSwatchStyle(product, color)" />
+              <span class="product-detail-overview__color-name">{{ color }}</span>
             </button>
           </div>
         </div>

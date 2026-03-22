@@ -26,6 +26,12 @@ export const PRODUCT_BY_HANDLE_QUERY = `query ProductByHandle($handle: String!) 
     options {
       name
       values
+      optionValues {
+        name
+        swatch {
+          color
+        }
+      }
     }
     seo {
       title

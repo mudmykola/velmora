@@ -157,10 +157,11 @@
             {
               "title": "Для спальні",
               "links": [
-                { "label": "Наволочки", "href": "/collections/women", "icon": "ph:pillow" },
+                { "label": "Наволочки", "href": "/collections/pillowcases", "icon": "ph:cloud" },
+                { "label": "Подушки", "href": "/collections/pillows", "icon": "ph:moon" },
                 { "label": "Пледи та покривала", "href": "/collections/women", "icon": "ph:armchair" },
-                { "label": "Текстильні пари", "href": "/collections/women", "icon": "ph:squares-four" },
-                { "label": "Спокійні палітри", "href": "/collections/women", "icon": "ph:palette" }
+                { "label": "Текстильні пари", "href": "/collections/women", "icon": "ph:squares-four" }
+
               ]
             },
             {

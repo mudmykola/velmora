@@ -57,6 +57,39 @@ Commits are created manually by the user.
 - Brand direction: `docs/brand-concept.md`
 - Delivery history: `docs/dev-log.md`
 
+## GitHub Issue Format
+
+All new and updated GitHub tasks must follow one unified format.
+
+Title format:
+- `ICON [P0|P1|P2] Коротка назва задачі`
+- Example: `🚨 [P0] Виправити домен у sitemap`
+
+Priority format:
+- Use English priority only inside issue body: `Priority: P0`, `Priority: P1`, `Priority: P2`.
+- Do not use `High/Medium/Low` for new tasks.
+
+Issue body format:
+- `Priority: P*`
+- `Категорія: ...`
+- `Проблема:`
+- `Чому важливо:`
+- `Рішення:`
+- `Охоплення:`
+- `Критерії приймання:`
+
+Language format:
+- Title and body content must be Ukrainian.
+- Technical identifiers can stay in English (for example: `canonical`, `hreflang`, `meta robots`, file paths).
+
+Required labels:
+- Every issue must include at least one task type label:
+  - `seo`
+  - `commerce`
+  - `core`
+  - `performance`
+- Keep planning/system labels too when relevant (for example: `bug`, `enhancement`, `ui/ux`).
+
 ## Backlog Notes
 
 - GitHub repository: `git@github.com:mudmykola/velmora.git`

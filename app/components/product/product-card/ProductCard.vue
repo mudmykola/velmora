@@ -2,7 +2,6 @@
 import UiButton from '~/components/ui/button/UiButton.vue'
 import { getProductBadgeClass, getProductBadgeTags } from '~/utils/product-badges'
 import { formatProductMoney } from '~/utils/product-card'
-import { resolveColorSwatch } from '~/utils/product-options'
 
 const props = defineProps({
   product: {
@@ -50,8 +49,11 @@ const props = defineProps({
 const emit = defineEmits(['set-color', 'set-size', 'add-to-cart'])
 
 const { t, locale } = useI18n()
+const showAllColors = ref(false)
+const MAX_VISIBLE_COLORS = 4
 
 const localeCode = computed(() => (locale.value === 'uk' ? 'uk-UA' : 'en-US'))
+const isGridMode = computed(() => props.mode === 'grid')
 
 const productLink = computed(() => `/product/${props.product.handle}`)
 
@@ -66,9 +68,47 @@ const getBadgeLabel = (tag) => {
   return t(`home.featuredProducts.badges.${badgeKey}`)
 }
 
-const getColorSwatchStyle = (color) => ({
-  backgroundColor: resolveColorSwatch(color)
+const getColorSwatchStyle = (color) => {
+  const swatchSource = props.product?.colorSwatches?.[color]
+
+  if (typeof swatchSource === 'string' && swatchSource.startsWith('image:')) {
+    const imageUrl = swatchSource.slice('image:'.length)
+    return {
+      backgroundImage: `url(${imageUrl})`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      backgroundColor: 'transparent'
+    }
+  }
+
+  return {
+    backgroundColor: swatchSource || '#d7cec2'
+  }
+}
+
+const shouldClampColors = computed(() => {
+  return isGridMode.value && props.product.colorOptions.length > MAX_VISIBLE_COLORS
 })
+
+const visibleColorOptions = computed(() => {
+  if (!shouldClampColors.value || showAllColors.value) {
+    return props.product.colorOptions
+  }
+
+  return props.product.colorOptions.slice(0, MAX_VISIBLE_COLORS)
+})
+
+const hiddenColorCount = computed(() => {
+  if (!shouldClampColors.value) {
+    return 0
+  }
+
+  return Math.max(props.product.colorOptions.length - MAX_VISIBLE_COLORS, 0)
+})
+
+const toggleAllColors = () => {
+  showAllColors.value = !showAllColors.value
+}
 </script>
 
 <template>
@@ -146,15 +186,19 @@ const getColorSwatchStyle = (color) => ({
 
       <div
         v-if="product.colorOptions.length"
-        class="home-featured-products__color-row flex items-center justify-between gap-3"
+        class="home-featured-products__color-row gap-2.5"
+        :class="isGridMode ? 'flex flex-col items-start' : 'flex items-center justify-between'"
       >
-        <div class="flex items-center gap-2.5">
+        <div class="flex min-w-0 items-center gap-2.5">
           <span class="text-[11px] uppercase tracking-[0.1em] text-[color:var(--color-ink-soft)]">
             {{ t('home.featuredProducts.colorsLabel') }}
           </span>
-          <div class="flex items-center gap-1.5">
+          <div
+            class="items-center gap-1.5"
+            :class="isGridMode ? 'flex flex-wrap' : 'flex'"
+          >
             <button
-              v-for="color in product.colorOptions"
+              v-for="color in visibleColorOptions"
               :key="`${product.id}-${color}`"
               type="button"
               class="home-featured-products__swatch block h-5 w-5 rounded-full ring-1 ring-[rgba(95,107,87,0.16)]"
@@ -164,10 +208,24 @@ const getColorSwatchStyle = (color) => ({
               :aria-label="color"
               @click="emit('set-color', color)"
             />
+            <button
+              v-if="shouldClampColors"
+              type="button"
+              class="home-featured-products__swatch-more inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full border border-[rgba(95,107,87,0.2)] bg-[rgba(248,243,237,0.9)] px-1 text-[9px] font-semibold leading-none text-[color:var(--color-ink-soft)] transition hover:border-[rgba(95,107,87,0.32)] hover:text-[color:var(--color-ink)]"
+              :aria-expanded="showAllColors"
+              :title="showAllColors ? 'Згорнути кольори' : `Показати ще ${hiddenColorCount}`"
+              :aria-label="showAllColors ? 'Згорнути кольори' : `Показати ще ${hiddenColorCount} кольорів`"
+              @click="toggleAllColors"
+            >
+              {{ showAllColors ? '−' : `+${hiddenColorCount}` }}
+            </button>
           </div>
         </div>
 
-        <span class="text-[12px] font-medium text-[color:var(--color-ink)]">
+        <span
+          class="text-[12px] font-medium text-[color:var(--color-ink)]"
+          :class="isGridMode ? '' : 'shrink-0 text-right'"
+        >
           {{ selection.color }}
         </span>
       </div>

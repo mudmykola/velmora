@@ -42,6 +42,12 @@ export const COLLECTION_BY_HANDLE_QUERY = `query CollectionByHandle($handle: Str
         options {
           name
           values
+          optionValues {
+            name
+            swatch {
+              color
+            }
+          }
         }
         seo {
           title

@@ -6,22 +6,50 @@ const COLOR_PATTERNS = ['color', 'colour', 'shade', 'колір', 'цвет']
 const SIZE_PATTERNS = ['size', 'розмір', 'размер']
 
 const normalizeProductOption = (option) => {
-  if (!option?.name || !Array.isArray(option.values)) {
+  if (!option?.name) {
     return null
   }
 
-  const values = option.values
+  const optionValues = Array.isArray(option.optionValues) ? option.optionValues : []
+
+  const valuesFromOptionValues = optionValues
+    .map((item) => (item?.name ? String(item.name).trim() : ''))
     .filter(Boolean)
-    .map((value) => String(value).trim())
-    .filter(Boolean)
+
+  const valuesFromLegacyField = Array.isArray(option.values)
+    ? option.values
+        .filter(Boolean)
+        .map((value) => String(value).trim())
+        .filter(Boolean)
+    : []
+
+  const values = valuesFromOptionValues.length ? valuesFromOptionValues : valuesFromLegacyField
 
   if (!values.length) {
     return null
   }
 
+  const swatches = optionValues.reduce((acc, item) => {
+    const optionName = item?.name ? String(item.name).trim() : ''
+
+    if (!optionName) {
+      return acc
+    }
+
+    const colorValue = item?.swatch?.color
+    const normalizedColor = typeof colorValue === 'string' ? colorValue.trim() : ''
+
+    if (normalizedColor) {
+      acc[optionName] = normalizedColor
+    }
+
+    return acc
+  }, {})
+
   return {
     name: option.name,
-    values
+    values,
+    swatches
   }
 }
 
@@ -101,6 +129,36 @@ const inferOptionValuesFromVariants = (variants = [], optionName = '') => {
   return [...new Set(values)]
 }
 
+const buildColorSwatches = (colorOption, variants = []) => {
+  if (!colorOption) {
+    return {}
+  }
+
+  const swatches = { ...(colorOption.swatches || {}) }
+  const colorOptionName = colorOption.name
+
+  const colorValues = Array.isArray(colorOption.values) ? colorOption.values : []
+
+  colorValues.forEach((colorValue) => {
+    if (!colorValue || swatches[colorValue]) {
+      return
+    }
+
+    const matchedVariant = variants.find((variant) => {
+      return (variant.selectedOptions || []).some((option) => {
+        return option.name === colorOptionName && option.value === colorValue
+      })
+    })
+
+    const variantImageUrl = matchedVariant?.image?.url
+    if (variantImageUrl) {
+      swatches[colorValue] = `image:${variantImageUrl}`
+    }
+  })
+
+  return swatches
+}
+
 export const normalizeShopifyProduct = (product) => {
   if (!product?.id || !product?.handle || !product?.title) {
     return null
@@ -172,6 +230,7 @@ export const normalizeShopifyProduct = (product) => {
     options,
     variants,
     colorOptions: findProductOptionValues(colorOption),
+    colorSwatches: buildColorSwatches(colorOption, variants),
     sizeOptions: findProductOptionValues(secondaryOption).length
       ? findProductOptionValues(secondaryOption)
       : inferOptionValuesFromVariants(variants, secondaryOption?.name),

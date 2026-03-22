@@ -27,6 +27,12 @@ export const HOME_PRODUCTS_BY_COLLECTION_QUERY = `query HomeProductsByCollection
         options {
           name
           values
+          optionValues {
+            name
+            swatch {
+              color
+            }
+          }
         }
         priceRange {
           minVariantPrice {

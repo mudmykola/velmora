@@ -60,4 +60,84 @@ describe('product variant helpers', () => {
     expect(resolveSelectedVariant(product, { color: 'Sand', size: 'King' })?.id).toBe('variant-2')
     expect(resolveSelectedVariant(product, { color: 'Clay', size: 'King' })?.id).toBe('variant-3')
   })
+
+  it('prefers exact color match over variants without color option', () => {
+    const productWithFallbackVariant = {
+      colorOptions: ['Sand', 'Clay'],
+      sizeOptions: ['Queen'],
+      options: [
+        { name: 'Color', values: ['Sand', 'Clay'] },
+        { name: 'Size', values: ['Queen'] }
+      ],
+      variants: [
+        {
+          id: 'variant-no-color',
+          selectedOptions: [
+            { name: 'Size', value: 'Queen' }
+          ]
+        },
+        {
+          id: 'variant-clay',
+          selectedOptions: [
+            { name: 'Color', value: 'Clay' },
+            { name: 'Size', value: 'Queen' }
+          ]
+        }
+      ]
+    }
+
+    expect(resolveSelectedVariant(productWithFallbackVariant, { color: 'Clay', size: 'Queen' })?.id).toBe('variant-clay')
+  })
+
+  it('returns sizes from exact color variants first (for collections card color switching)', () => {
+    const productWithFallbackSizes = {
+      colorOptions: ['Sand', 'Clay'],
+      sizeOptions: ['Queen', 'King'],
+      options: [
+        { name: 'Color', values: ['Sand', 'Clay'] },
+        { name: 'Size', values: ['Queen', 'King'] }
+      ],
+      variants: [
+        {
+          id: 'variant-no-color-king',
+          selectedOptions: [
+            { name: 'Size', value: 'King' }
+          ]
+        },
+        {
+          id: 'variant-clay-queen',
+          selectedOptions: [
+            { name: 'Color', value: 'Clay' },
+            { name: 'Size', value: 'Queen' }
+          ]
+        }
+      ]
+    }
+
+    expect(getAvailableSizesForColor(productWithFallbackSizes, 'Clay')).toEqual(['Queen'])
+  })
+
+  it('matches color values case-insensitively', () => {
+    const productWithCaseMismatch = {
+      colorOptions: ['Синій'],
+      sizeOptions: ['Півтораспальний'],
+      options: [
+        { name: 'Колір', values: ['Синій'] },
+        { name: 'Розмір', values: ['Півтораспальний'] }
+      ],
+      variants: [
+        {
+          id: 'variant-blue-lowercase',
+          image: { url: 'https://cdn.example.com/blue.jpg' },
+          selectedOptions: [
+            { name: 'Колір', value: 'синій' },
+            { name: 'Розмір', value: 'Півтораспальний' }
+          ]
+        }
+      ]
+    }
+
+    expect(resolveSelectedVariant(productWithCaseMismatch, { color: 'Синій', size: 'Півтораспальний' })?.id).toBe('variant-blue-lowercase')
+    expect(getAvailableSizesForColor(productWithCaseMismatch, 'Синій')).toEqual(['Півтораспальний'])
+  })
 })

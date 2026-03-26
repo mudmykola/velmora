@@ -54,6 +54,7 @@ const MAX_VISIBLE_COLORS = 4
 
 const localeCode = computed(() => (locale.value === 'uk' ? 'uk-UA' : 'en-US'))
 const isGridMode = computed(() => props.mode === 'grid')
+const shouldUseSecondaryHoverImage = computed(() => !isGridMode.value && Boolean(props.secondaryImage))
 
 const productLink = computed(() => `/product/${props.product.handle}`)
 
@@ -123,14 +124,16 @@ const toggleAllColors = () => {
       <div class="home-featured-products__media relative aspect-[4/5] overflow-hidden rounded-[0.85rem] bg-[color:var(--color-surface-strong)]">
         <img
           v-if="displayedImage"
+          :key="`primary-${displayedImage.url}`"
           :src="displayedImage.url"
           :alt="displayedImage.altText || product.title"
           class="home-featured-products__image home-featured-products__image--primary absolute inset-0 h-full w-full object-cover"
-          :class="{ 'group-hover:opacity-0': secondaryImage }"
+          :class="{ 'group-hover:opacity-0': shouldUseSecondaryHoverImage }"
         >
 
         <img
-          v-if="secondaryImage"
+          v-if="shouldUseSecondaryHoverImage"
+          :key="`secondary-${secondaryImage.url}`"
           :src="secondaryImage.url"
           :alt="secondaryImage.altText || product.title"
           class="home-featured-products__image home-featured-products__image--secondary absolute inset-0 h-full w-full object-cover opacity-0 group-hover:opacity-100"

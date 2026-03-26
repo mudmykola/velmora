@@ -54,7 +54,12 @@ const MAX_VISIBLE_COLORS = 4
 
 const localeCode = computed(() => (locale.value === 'uk' ? 'uk-UA' : 'en-US'))
 const isGridMode = computed(() => props.mode === 'grid')
-const shouldUseSecondaryHoverImage = computed(() => !isGridMode.value && Boolean(props.secondaryImage))
+const hasColorOptions = computed(() => Array.isArray(props.product?.colorOptions) && props.product.colorOptions.length > 0)
+const shouldUseSecondaryHoverImage = computed(() => {
+  // If color swatches are interactive, always keep primary image stable.
+  // This prevents hover secondary image from masking selected-color image updates.
+  return !hasColorOptions.value && Boolean(props.secondaryImage)
+})
 
 const productLink = computed(() => `/product/${props.product.handle}`)
 
@@ -88,7 +93,7 @@ const getColorSwatchStyle = (color) => {
 }
 
 const shouldClampColors = computed(() => {
-  return isGridMode.value && props.product.colorOptions.length > MAX_VISIBLE_COLORS
+  return props.product.colorOptions.length > MAX_VISIBLE_COLORS
 })
 
 const visibleColorOptions = computed(() => {
@@ -190,7 +195,7 @@ const toggleAllColors = () => {
       <div
         v-if="product.colorOptions.length"
         class="home-featured-products__color-row gap-2.5"
-        :class="isGridMode ? 'flex flex-col items-start' : 'flex items-center justify-between'"
+        :class="'flex flex-col items-start'"
       >
         <div class="flex min-w-0 items-center gap-2.5">
           <span class="text-[11px] uppercase tracking-[0.1em] text-[color:var(--color-ink-soft)]">
@@ -198,7 +203,7 @@ const toggleAllColors = () => {
           </span>
           <div
             class="items-center gap-1.5"
-            :class="isGridMode ? 'flex flex-wrap' : 'flex'"
+            :class="'flex flex-wrap'"
           >
             <button
               v-for="color in visibleColorOptions"
@@ -227,7 +232,6 @@ const toggleAllColors = () => {
 
         <span
           class="text-[12px] font-medium text-[color:var(--color-ink)]"
-          :class="isGridMode ? '' : 'shrink-0 text-right'"
         >
           {{ selection.color }}
         </span>

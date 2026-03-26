@@ -9,6 +9,12 @@ const normalizeSelectionValue = (value) => {
   return String(value || '').trim()
 }
 
+const normalizeComparableValue = (value) => {
+  return normalizeSelectionValue(value)
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+}
+
 export const findVariantOptionValue = (variant, patterns = []) => {
   const option = (variant?.selectedOptions || []).find((item) => {
     const optionName = normalizeOptionName(item.name)
@@ -59,20 +65,34 @@ export const buildInitialVariantSelection = (product) => {
 
 export const getAvailableSizesForColor = (product, color) => {
   const normalizedColor = normalizeSelectionValue(color)
+  const normalizedColorKey = normalizeComparableValue(color)
 
   if (!normalizedColor) {
     return product?.sizeOptions || []
   }
 
-  const sizes = (product?.variants || [])
+  const variants = product?.variants || []
+  const exactColorSizes = variants
     .filter((variant) => {
       const variantColor = findVariantOptionValue(variant, COLOR_PATTERNS)
-      return !variantColor || variantColor === normalizedColor
+      return normalizeComparableValue(variantColor) === normalizedColorKey
     })
     .map((variant) => getSecondaryVariantOptionValue(variant, product))
     .filter(Boolean)
 
-  return [...new Set(sizes.length ? sizes : (product?.sizeOptions || []))]
+  if (exactColorSizes.length) {
+    return [...new Set(exactColorSizes)]
+  }
+
+  const fallbackSizes = variants
+    .filter((variant) => {
+      const variantColor = findVariantOptionValue(variant, COLOR_PATTERNS)
+      return !variantColor
+    })
+    .map((variant) => getSecondaryVariantOptionValue(variant, product))
+    .filter(Boolean)
+
+  return [...new Set(fallbackSizes.length ? fallbackSizes : (product?.sizeOptions || []))]
 }
 
 export const resolveSelectedVariant = (product, selection = {}) => {
@@ -84,25 +104,57 @@ export const resolveSelectedVariant = (product, selection = {}) => {
 
   const normalizedColor = normalizeSelectionValue(selection.color)
   const normalizedSize = normalizeSelectionValue(selection.size)
-
-  const exactMatch = variants.find((variant) => {
-    const variantColor = findVariantOptionValue(variant, COLOR_PATTERNS)
+  const normalizedColorKey = normalizeComparableValue(selection.color)
+  const normalizedSizeKey = normalizeComparableValue(selection.size)
+  const matchesSize = (variant) => {
     const variantSize = getSecondaryVariantOptionValue(variant, product)
+    if (!normalizedSize) {
+      return true
+    }
 
-    const colorMatches = !normalizedColor || !variantColor || variantColor === normalizedColor
-    const sizeMatches = !normalizedSize || !variantSize || variantSize === normalizedSize
+    if (!variantSize) {
+      return true
+    }
 
-    return colorMatches && sizeMatches
-  })
-
-  if (exactMatch) {
-    return exactMatch
+    return normalizeComparableValue(variantSize) === normalizedSizeKey
   }
 
-  const colorMatch = variants.find((variant) => {
-    const variantColor = findVariantOptionValue(variant, COLOR_PATTERNS)
-    return !normalizedColor || !variantColor || variantColor === normalizedColor
-  })
+  if (normalizedColor) {
+    const exactColorAndSizeMatch = variants.find((variant) => {
+      const variantColor = findVariantOptionValue(variant, COLOR_PATTERNS)
+      return normalizeComparableValue(variantColor) === normalizedColorKey && matchesSize(variant)
+    })
 
-  return colorMatch || variants[0]
+    if (exactColorAndSizeMatch) {
+      return exactColorAndSizeMatch
+    }
+
+    const exactColorMatch = variants.find((variant) => {
+      const variantColor = findVariantOptionValue(variant, COLOR_PATTERNS)
+      return normalizeComparableValue(variantColor) === normalizedColorKey
+    })
+
+    if (exactColorMatch) {
+      return exactColorMatch
+    }
+
+    const noColorAndSizeMatch = variants.find((variant) => {
+      const variantColor = findVariantOptionValue(variant, COLOR_PATTERNS)
+      return !variantColor && matchesSize(variant)
+    })
+
+    if (noColorAndSizeMatch) {
+      return noColorAndSizeMatch
+    }
+
+    const noColorMatch = variants.find((variant) => {
+      const variantColor = findVariantOptionValue(variant, COLOR_PATTERNS)
+      return !variantColor
+    })
+
+    return noColorMatch || variants[0]
+  }
+
+  const exactSizeMatch = variants.find((variant) => matchesSize(variant))
+  return exactSizeMatch || variants[0]
 }

@@ -219,6 +219,7 @@ describe('useCollectionDetailPage', () => {
       color: 'Бежевий',
       size: 'Двоспальний'
     })
+    expect(page.getDisplayedImage(page.sortedProducts.value[1])?.url).toBe('https://cdn.example.com/beige-main.jpg')
 
     page.addProductToCart(page.sortedProducts.value[1])
 

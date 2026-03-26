@@ -160,7 +160,7 @@ const buildFallbackProductDetails = (t, tm, rt, product) => {
   ].filter((item) => item.content)
 }
 
-export const useProductDetailPage = async ({ handle, t, tm, rt, locale }) => {
+export const useProductDetailPage = ({ handle, t, tm, rt, locale }) => {
   const runtimeConfig = useRuntimeConfig()
   const { addItem, openDrawer, subtotalAmount } = useCartDrawer()
   const {
@@ -174,12 +174,13 @@ export const useProductDetailPage = async ({ handle, t, tm, rt, locale }) => {
   const giftWrapEnabled = ref(false)
   const selectedOptions = ref({ color: '', size: '' })
   const activeImageIndex = ref(0)
+  const syncImageWithVariant = ref(false)
   const openDetailIds = ref(['description'])
   const expandedDetailIds = ref([])
 
   const asyncDataKey = computed(() => `product-detail-${normalizedHandle.value}`)
 
-  const { data, pending, error, refresh } = await useAsyncData(
+  const { data, pending, error, refresh } = useAsyncData(
     asyncDataKey,
     async () => {
       if (!normalizedHandle.value) {
@@ -238,6 +239,18 @@ export const useProductDetailPage = async ({ handle, t, tm, rt, locale }) => {
   watch(galleryImages, (nextImages) => {
     if (!nextImages.length) {
       activeImageIndex.value = 0
+      syncImageWithVariant.value = false
+      return
+    }
+
+    if (syncImageWithVariant.value) {
+      const variantImageUrl = selectedVariant.value?.image?.url
+      const variantImageIndex = variantImageUrl
+        ? nextImages.findIndex((image) => image?.url === variantImageUrl)
+        : -1
+
+      activeImageIndex.value = variantImageIndex >= 0 ? variantImageIndex : 0
+      syncImageWithVariant.value = false
       return
     }
 
@@ -438,6 +451,13 @@ export const useProductDetailPage = async ({ handle, t, tm, rt, locale }) => {
   })
 
   const setColor = (color) => {
+    const currentColor = String(selectedOptions.value?.color || '').trim()
+    const nextColor = String(color || '').trim()
+
+    if (currentColor !== nextColor) {
+      syncImageWithVariant.value = true
+    }
+
     const nextSelection = {
       ...selectedOptions.value,
       color

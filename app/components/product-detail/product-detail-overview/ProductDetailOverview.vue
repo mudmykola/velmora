@@ -120,8 +120,7 @@ defineProps({
     required: true
   },
   thumbsSentinelRef: {
-    type: Object,
-    required: true
+    default: null
   },
   isZoomOpen: {
     type: Boolean,

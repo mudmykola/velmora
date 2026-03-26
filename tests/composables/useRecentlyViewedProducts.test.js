@@ -90,4 +90,59 @@ describe('useRecentlyViewedProducts', () => {
     expect(secondInstance.items.value).toHaveLength(1)
     expect(secondInstance.items.value[0].handle).toBe('linen-bedding')
   })
+
+  it('persists and hydrates color swatches for product rail cards', async () => {
+    const { useRecentlyViewedProducts } = await import('../../app/composables/useRecentlyViewedProducts.js')
+    const recentlyViewed = useRecentlyViewedProducts()
+
+    recentlyViewed.trackProduct({
+      id: 'product-2',
+      handle: 'stripe-blue',
+      title: 'Stripe Blue',
+      colorOptions: ['Синій'],
+      options: [
+        {
+          name: 'Колір',
+          optionValues: [
+            {
+              name: 'Синій',
+              swatch: { color: '#3f5f9a' }
+            }
+          ]
+        }
+      ]
+    })
+
+    expect(recentlyViewed.items.value[0].colorSwatches).toEqual({
+      'Синій': '#3f5f9a'
+    })
+  })
+
+  it('migrates old persisted items by restoring color swatches from options.swatches map', async () => {
+    localStorageStore.set('solmio-recently-viewed-products', JSON.stringify([
+      {
+        id: 'product-legacy',
+        handle: 'legacy-item',
+        title: 'Legacy item',
+        colorOptions: ['Блакитний'],
+        options: [
+          {
+            name: 'Колір',
+            values: ['Блакитний'],
+            swatches: {
+              'Блакитний': '#9AAED8'
+            }
+          }
+        ],
+        variants: []
+      }
+    ]))
+
+    const { useRecentlyViewedProducts } = await import('../../app/composables/useRecentlyViewedProducts.js')
+    const recentlyViewed = useRecentlyViewedProducts()
+
+    expect(recentlyViewed.items.value[0].colorSwatches).toEqual({
+      'Блакитний': '#9AAED8'
+    })
+  })
 })

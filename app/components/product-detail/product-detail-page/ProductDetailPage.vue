@@ -68,7 +68,7 @@ const {
   showNextImage,
   addSelectedProductToCart,
   buyNow
-} = await useProductDetailPage({
+} = useProductDetailPage({
   handle: computed(() => props.handle),
   t,
   tm,

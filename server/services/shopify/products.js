@@ -455,24 +455,38 @@ export const mapShopifyProductsConnection = (products = []) => {
 
 const getProductDetailPages = async () => {
   const config = typeof useRuntimeConfig === 'function' ? useRuntimeConfig() : {}
-  const deliveryHandle = normalizeString(config.shopifyDeliveryPageHandle)
-  const returnsHandle = normalizeString(config.shopifyReturnsPageHandle)
+  const deliveryHandle = normalizeString(
+    config.public?.shopifyDeliveryPageHandle || config.shopifyDeliveryPageHandle
+  )
+  const returnsHandle = normalizeString(
+    config.public?.shopifyReturnsPageHandle || config.shopifyReturnsPageHandle
+  )
 
   if (!deliveryHandle && !returnsHandle) {
     return { deliveryPage: null, returnsPage: null }
   }
 
   const data = await shopifyFetch({
-    query: PAGES_BY_HANDLES_QUERY,
-    variables: {
-      deliveryHandle: deliveryHandle || null,
-      returnsHandle: returnsHandle || null
-    }
+    query: PAGES_BY_HANDLES_QUERY
   })
 
+  const pages = Array.isArray(data?.pages?.nodes) ? data.pages.nodes : []
+
+  const byHandle = (expectedHandles = []) => {
+    const normalizedExpectedHandles = expectedHandles
+      .map((handle) => normalizeString(handle).toLowerCase())
+      .filter(Boolean)
+
+    if (!normalizedExpectedHandles.length) {
+      return null
+    }
+
+    return pages.find((page) => normalizedExpectedHandles.includes(normalizeString(page?.handle).toLowerCase())) || null
+  }
+
   return {
-    deliveryPage: data?.deliveryPage || null,
-    returnsPage: data?.returnsPage || null
+    deliveryPage: byHandle([deliveryHandle, 'delivery-and-payment', 'доставка-та-оплата']),
+    returnsPage: byHandle([returnsHandle, 'returns-and-exchanges', 'обмін-та-повернення'])
   }
 }
 

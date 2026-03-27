@@ -82,5 +82,33 @@ export const PRODUCT_BY_HANDLE_QUERY = `query ProductByHandle($handle: String!) 
         title
       }
     }
+    characteristicsMetafield: metafield(namespace: "custom", key: "characteristics") {
+      value
+      references(first: 40) {
+        nodes {
+          ... on Metaobject {
+            id
+            fields {
+              key
+              value
+            }
+          }
+        }
+      }
+    }
+    specsMetafield: metafield(namespace: "custom", key: "specs") {
+      value
+      references(first: 40) {
+        nodes {
+          ... on Metaobject {
+            id
+            fields {
+              key
+              value
+            }
+          }
+        }
+      }
+    }
   }
 }`

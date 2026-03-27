@@ -159,6 +159,106 @@ const buildColorSwatches = (colorOption, variants = []) => {
   return swatches
 }
 
+const normalizeString = (value) => {
+  return value == null ? '' : String(value).trim()
+}
+
+const normalizeCharacteristicsFromMetaobjects = (metafield) => {
+  const nodes = Array.isArray(metafield?.references?.nodes) ? metafield.references.nodes : []
+
+  return nodes
+    .map((node, index) => {
+      const fields = Array.isArray(node?.fields) ? node.fields : []
+
+      const fieldValueByKeys = (keys = []) => {
+        const matchedField = fields.find((field) => keys.includes(normalizeString(field?.key).toLowerCase()))
+        return normalizeString(matchedField?.value)
+      }
+
+      const label = fieldValueByKeys(['label', 'name', 'title'])
+      const value = fieldValueByKeys(['value', 'text', 'content', 'description'])
+      const orderValue = fieldValueByKeys(['order', 'position', 'sort'])
+      const order = Number.isFinite(Number(orderValue)) ? Number(orderValue) : null
+
+      if (!label || !value) {
+        return null
+      }
+
+      return {
+        label,
+        value,
+        order,
+        index
+      }
+    })
+    .filter(Boolean)
+}
+
+const normalizeCharacteristicsFromJson = (metafield) => {
+  const rawValue = normalizeString(metafield?.value)
+
+  if (!rawValue.startsWith('[') || !rawValue.endsWith(']')) {
+    return []
+  }
+
+  try {
+    const parsed = JSON.parse(rawValue)
+    if (!Array.isArray(parsed)) {
+      return []
+    }
+
+    return parsed
+      .map((item, index) => {
+        const label = normalizeString(item?.label || item?.name || item?.title)
+        const value = normalizeString(item?.value || item?.text || item?.content || item?.description)
+        const orderValue = normalizeString(item?.order || item?.position || item?.sort)
+        const order = Number.isFinite(Number(orderValue)) ? Number(orderValue) : null
+
+        if (!label || !value) {
+          return null
+        }
+
+        return {
+          label,
+          value,
+          order,
+          index
+        }
+      })
+      .filter(Boolean)
+  } catch {
+    return []
+  }
+}
+
+const normalizeProductCharacteristics = (product) => {
+  const metafield = product?.characteristicsMetafield || product?.specsMetafield || null
+
+  if (!metafield) {
+    return []
+  }
+
+  const fromMetaobjects = normalizeCharacteristicsFromMetaobjects(metafield)
+  const baseItems = fromMetaobjects.length ? fromMetaobjects : normalizeCharacteristicsFromJson(metafield)
+
+  return baseItems
+    .sort((a, b) => {
+      const orderA = a.order == null ? Number.POSITIVE_INFINITY : a.order
+      const orderB = b.order == null ? Number.POSITIVE_INFINITY : b.order
+
+      if (orderA !== orderB) {
+        return orderA - orderB
+      }
+
+      return a.index - b.index
+    })
+    .map((item) => ({
+      label: item.label,
+      value: item.value,
+      order: item.order
+    }))
+}
+
 export const normalizeShopifyProduct = (product) => {
   if (!product?.id || !product?.handle || !product?.title) {
     return null
@@ -210,6 +310,7 @@ export const normalizeShopifyProduct = (product) => {
   }
 
   const hasValidCompareAtPrice = Number(compareAtPrice.amount) > Number(price.amount)
+  const characteristics = normalizeProductCharacteristics(product)
 
   return {
     id: product.id,
@@ -237,6 +338,7 @@ export const normalizeShopifyProduct = (product) => {
     sizeOptionName: secondaryOption?.name || '',
     price,
     compareAtPrice: hasValidCompareAtPrice ? compareAtPrice : null,
+    characteristics,
     collections: Array.isArray(product.collections?.nodes)
       ? product.collections.nodes
           .filter((collection) => collection?.id && collection?.handle)

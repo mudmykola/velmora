@@ -482,6 +482,36 @@ describe('shopify product services', () => {
               title: 'Towels'
             }
           ]
+        },
+        characteristicsMetafield: {
+          value: null,
+          references: {
+            nodes: [
+              {
+                id: 'gid://shopify/Metaobject/1',
+                fields: [
+                  { key: 'label', value: 'Матеріал' },
+                  { key: 'value', value: '100% бавовна' },
+                  { key: 'order', value: '2' }
+                ]
+              },
+              {
+                id: 'gid://shopify/Metaobject/2',
+                fields: [
+                  { key: 'label', value: 'Щільність' },
+                  { key: 'value', value: '400 г/м²' },
+                  { key: 'order', value: '1' }
+                ]
+              },
+              {
+                id: 'gid://shopify/Metaobject/3',
+                fields: [
+                  { key: 'label', value: 'Порожній приклад' },
+                  { key: 'value', value: '' }
+                ]
+              }
+            ]
+          }
         }
       }
     })
@@ -508,12 +538,31 @@ describe('shopify product services', () => {
           title: 'Towels'
         }
       ],
+      characteristics: [
+        {
+          label: 'Щільність',
+          value: '400 г/м²',
+          order: 1
+        },
+        {
+          label: 'Матеріал',
+          value: '100% бавовна',
+          order: 2
+        }
+      ],
       variants: [
         expect.objectContaining({
           id: 'gid://shopify/ProductVariant/77',
           sku: 'SLM-TWL-BE-70140'
         })
       ]
+    })
+
+    expect(shopifyFetchMock).toHaveBeenCalledWith({
+      query: expect.stringContaining('characteristicsMetafield'),
+      variables: {
+        handle: 'cotton-towel'
+      }
     })
   })
 })

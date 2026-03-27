@@ -87,6 +87,10 @@ defineProps({
     type: Number,
     required: true
   },
+  characteristics: {
+    type: Array,
+    required: true
+  },
   subtotalLabel: {
     type: String,
     required: true
@@ -140,7 +144,8 @@ const emit = defineEmits([
   'add-to-cart',
   'buy-now',
   'toggle-detail',
-  'toggle-expanded-detail'
+  'toggle-expanded-detail',
+  'open-characteristics'
 ])
 
 const parseDetailLines = (content = '') => {
@@ -328,6 +333,16 @@ const getColorSwatchStyle = (product, color) => {
         >
           {{ t('pages.productDetail.skuLabel') }}: {{ productSku }}
         </p>
+
+        <button
+          v-if="characteristics.length"
+          type="button"
+          class="product-detail-overview__characteristics-trigger mt-2 inline-flex items-center gap-2 rounded-full border border-[rgba(95,107,87,0.12)] bg-[rgba(248,243,237,0.62)] px-3 py-1.5 text-[11px] font-semibold text-[color:var(--color-ink)] transition hover:border-[rgba(95,107,87,0.24)]"
+          @click="emit('open-characteristics')"
+        >
+          <NuxtIcon name="ph:list-checks" class="text-[14px] text-[color:var(--color-accent-deep)]" />
+          <span>{{ t('pages.productDetail.characteristicsCta') }}</span>
+        </button>
 
         <div
           v-if="product.colorOptions?.length"

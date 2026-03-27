@@ -376,6 +376,19 @@ export const useProductDetailPage = ({ handle, t, tm, rt, locale }) => {
   })
 
   const productDescription = computed(() => getProductDescriptionContent(product.value))
+  const characteristics = computed(() => {
+    if (!Array.isArray(product.value?.characteristics)) {
+      return []
+    }
+
+    return product.value.characteristics
+      .map((item) => ({
+        label: String(item?.label || '').trim(),
+        value: String(item?.value || '').trim(),
+        order: Number.isFinite(Number(item?.order)) ? Number(item.order) : null
+      }))
+      .filter((item) => item.label && item.value)
+  })
   const detailSections = computed(() => buildFallbackProductDetails(t, tm, rt, product.value))
   const reviewsSection = computed(() => buildReviewsSection(tm, rt))
   const relatedProductsSection = computed(() => buildRelatedProductsSection(t, primaryCollection.value))
@@ -576,6 +589,7 @@ export const useProductDetailPage = ({ handle, t, tm, rt, locale }) => {
     ratingValue,
     reviewCount,
     productDescription,
+    characteristics,
     subtotalWithCurrentSelection,
     freeShippingProgress,
     freeShippingSummary,

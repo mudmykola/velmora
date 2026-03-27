@@ -11,6 +11,10 @@ const telegramBotToken =
   process.env.NUXT_TELEGRAM_BOT_TOKEN || process.env.NUXT_PUBLIC_TELEGRAM_BOT_TOKEN || ''
 const telegramChatId =
   process.env.NUXT_TELEGRAM_CHAT_ID || process.env.NUXT_PUBLIC_TELEGRAM_CHAT_ID || ''
+const shopifyDeliveryPageHandle =
+  process.env.NUXT_SHOPIFY_DELIVERY_PAGE_HANDLE || process.env.SHOPIFY_DELIVERY_PAGE_HANDLE || ''
+const shopifyReturnsPageHandle =
+  process.env.NUXT_SHOPIFY_RETURNS_PAGE_HANDLE || process.env.SHOPIFY_RETURNS_PAGE_HANDLE || ''
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -32,6 +36,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     shopifyStorefrontToken,
     shopifyApiVersion,
+    shopifyDeliveryPageHandle,
+    shopifyReturnsPageHandle,
     novaPoshtaApiKey,
     ukrposhtaBearerToken,
     telegramBotToken,

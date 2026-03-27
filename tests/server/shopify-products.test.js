@@ -512,6 +512,46 @@ describe('shopify product services', () => {
               }
             ]
           }
+        },
+        materialsCareMetafield: {
+          value: 'Матеріал: бязь\nСклад: 92% бавовна, 8% поліестер'
+        },
+        setIncludesMetafield: {
+          value: null,
+          references: {
+            nodes: [
+              {
+                id: 'gid://shopify/Metaobject/11',
+                fields: [
+                  { key: 'label', value: 'Простирадло' },
+                  { key: 'value', value: '220см х 220 см' },
+                  { key: 'order', value: '1' }
+                ]
+              },
+              {
+                id: 'gid://shopify/Metaobject/12',
+                fields: [
+                  { key: 'label', value: 'Підковдра' },
+                  { key: 'value', value: '215 см х 180 см' },
+                  { key: 'order', value: '2' }
+                ]
+              },
+              {
+                id: 'gid://shopify/Metaobject/13',
+                fields: [
+                  { key: 'label', value: 'Наволочки (2шт)' },
+                  { key: 'value', value: '70 см х 70 см' },
+                  { key: 'order', value: '3' }
+                ]
+              }
+            ]
+          }
+        },
+        deliveryInfoMetafield: {
+          value: 'Нова Пошта 1-3 дні по Україні.'
+        },
+        returnsInfoMetafield: {
+          value: 'Обмін або повернення протягом 14 днів.'
         }
       }
     })
@@ -550,6 +590,11 @@ describe('shopify product services', () => {
           order: 2
         }
       ],
+      detailContent: {
+        materialsCare: 'Матеріал: бязь\nСклад: 92% бавовна, 8% поліестер\n\nПростирадло: 220см х 220 см\nПідковдра: 215 см х 180 см\nНаволочки (2шт): 70 см х 70 см',
+        deliveryInfo: 'Нова Пошта 1-3 дні по Україні.',
+        returnsInfo: 'Обмін або повернення протягом 14 днів.'
+      },
       variants: [
         expect.objectContaining({
           id: 'gid://shopify/ProductVariant/77',

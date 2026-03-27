@@ -134,7 +134,10 @@ const buildFallbackProductDetails = (t, tm, rt, product) => {
   const details = tm('pages.productDetail.details') || {}
   const productDescription = getProductDescriptionContent(product)
   const materialsFallbackKey = getProductMaterialFallbackKey(product)
-  const materialsContent = rt(details[materialsFallbackKey]) || rt(details.materialsDefault) || ''
+  const materialsFallbackContent = rt(details[materialsFallbackKey]) || rt(details.materialsDefault) || ''
+  const materialsContent = String(product?.detailContent?.materialsCare || '').trim() || materialsFallbackContent
+  const deliveryContent = String(product?.detailContent?.deliveryInfo || '').trim() || rt(details.delivery) || ''
+  const returnsContent = String(product?.detailContent?.returnsInfo || '').trim() || rt(details.returns) || ''
 
   return [
     {
@@ -150,12 +153,12 @@ const buildFallbackProductDetails = (t, tm, rt, product) => {
     {
       id: 'delivery',
       title: t('pages.productDetail.accordion.delivery'),
-      content: rt(details.delivery) || ''
+      content: deliveryContent
     },
     {
       id: 'returns',
       title: t('pages.productDetail.accordion.returns'),
-      content: rt(details.returns) || ''
+      content: returnsContent
     }
   ].filter((item) => item.content)
 }

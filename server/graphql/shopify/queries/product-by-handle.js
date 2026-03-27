@@ -110,5 +110,28 @@ export const PRODUCT_BY_HANDLE_QUERY = `query ProductByHandle($handle: String!) 
         }
       }
     }
+    materialsCareMetafield: metafield(namespace: "custom", key: "materials_care") {
+      value
+    }
+    setIncludesMetafield: metafield(namespace: "custom", key: "set_includes") {
+      value
+      references(first: 40) {
+        nodes {
+          ... on Metaobject {
+            id
+            fields {
+              key
+              value
+            }
+          }
+        }
+      }
+    }
+    deliveryInfoMetafield: metafield(namespace: "custom", key: "delivery_info") {
+      value
+    }
+    returnsInfoMetafield: metafield(namespace: "custom", key: "returns_info") {
+      value
+    }
   }
 }`

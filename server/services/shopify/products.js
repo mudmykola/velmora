@@ -1,4 +1,5 @@
 import { HOME_PRODUCTS_BY_COLLECTION_QUERY } from '../../graphql/shopify/queries/home-products-by-collection'
+import { PAGES_BY_HANDLES_QUERY } from '../../graphql/shopify/queries/pages-by-handles'
 import { PRODUCT_BY_HANDLE_QUERY } from '../../graphql/shopify/queries/product-by-handle'
 import { shopifyFetch } from '../../utils/shopify'
 
@@ -163,6 +164,69 @@ const normalizeString = (value) => {
   return value == null ? '' : String(value).trim()
 }
 
+const readRichTextNodes = (nodes = []) => {
+  if (!Array.isArray(nodes)) {
+    return ''
+  }
+
+  return nodes
+    .map((node) => {
+      if (!node || typeof node !== 'object') {
+        return ''
+      }
+
+      if (node.type === 'text') {
+        return normalizeString(node.value)
+      }
+
+      const childText = readRichTextNodes(node.children || [])
+      return normalizeString(childText)
+    })
+    .filter(Boolean)
+    .join(' ')
+    .trim()
+}
+
+const normalizeMetafieldContent = (metafield) => {
+  const rawValue = normalizeString(metafield?.value)
+
+  if (!rawValue) {
+    return ''
+  }
+
+  if (!(rawValue.startsWith('{') || rawValue.startsWith('['))) {
+    return rawValue
+  }
+
+  try {
+    const parsed = JSON.parse(rawValue)
+    const rootChildren = Array.isArray(parsed?.children)
+      ? parsed.children
+      : Array.isArray(parsed)
+        ? parsed
+        : []
+
+    if (!rootChildren.length) {
+      return rawValue
+    }
+
+    return rootChildren
+      .map((node) => readRichTextNodes(node?.children || []))
+      .filter(Boolean)
+      .join('\n')
+      .trim()
+  } catch {
+    return rawValue
+  }
+}
+
+const stripHtml = (value = '') => {
+  return String(value || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
 const normalizeCharacteristicsFromMetaobjects = (metafield) => {
   const nodes = Array.isArray(metafield?.references?.nodes) ? metafield.references.nodes : []
 
@@ -259,7 +323,39 @@ const normalizeProductCharacteristics = (product) => {
     }))
 }
 
-export const normalizeShopifyProduct = (product) => {
+const normalizeProductDetailContent = (product, pages = {}) => {
+  const setIncludesMetaobjectItems = normalizeCharacteristicsFromMetaobjects(product?.setIncludesMetafield)
+  const setIncludesMetaobjectContent = setIncludesMetaobjectItems
+    .sort((a, b) => {
+      const orderA = a.order == null ? Number.POSITIVE_INFINITY : a.order
+      const orderB = b.order == null ? Number.POSITIVE_INFINITY : b.order
+
+      if (orderA !== orderB) {
+        return orderA - orderB
+      }
+
+      return a.index - b.index
+    })
+    .map((item) => `${item.label}: ${item.value}`)
+    .join('\n')
+    .trim()
+
+  const materialsCareContent = [
+    normalizeMetafieldContent(product?.materialsCareMetafield),
+    setIncludesMetaobjectContent || normalizeMetafieldContent(product?.setIncludesMetafield)
+  ].filter(Boolean).join('\n\n').trim()
+
+  const deliveryPageContent = stripHtml(pages?.deliveryPage?.body || '')
+  const returnsPageContent = stripHtml(pages?.returnsPage?.body || '')
+
+  return {
+    materialsCare: materialsCareContent,
+    deliveryInfo: deliveryPageContent || normalizeMetafieldContent(product?.deliveryInfoMetafield),
+    returnsInfo: returnsPageContent || normalizeMetafieldContent(product?.returnsInfoMetafield)
+  }
+}
+
+export const normalizeShopifyProduct = (product, pages = {}) => {
   if (!product?.id || !product?.handle || !product?.title) {
     return null
   }
@@ -311,6 +407,7 @@ export const normalizeShopifyProduct = (product) => {
 
   const hasValidCompareAtPrice = Number(compareAtPrice.amount) > Number(price.amount)
   const characteristics = normalizeProductCharacteristics(product)
+  const detailContent = normalizeProductDetailContent(product, pages)
 
   return {
     id: product.id,
@@ -339,6 +436,7 @@ export const normalizeShopifyProduct = (product) => {
     price,
     compareAtPrice: hasValidCompareAtPrice ? compareAtPrice : null,
     characteristics,
+    detailContent,
     collections: Array.isArray(product.collections?.nodes)
       ? product.collections.nodes
           .filter((collection) => collection?.id && collection?.handle)
@@ -353,6 +451,29 @@ export const normalizeShopifyProduct = (product) => {
 
 export const mapShopifyProductsConnection = (products = []) => {
   return products.map(normalizeShopifyProduct).filter(Boolean)
+}
+
+const getProductDetailPages = async () => {
+  const config = typeof useRuntimeConfig === 'function' ? useRuntimeConfig() : {}
+  const deliveryHandle = normalizeString(config.shopifyDeliveryPageHandle)
+  const returnsHandle = normalizeString(config.shopifyReturnsPageHandle)
+
+  if (!deliveryHandle && !returnsHandle) {
+    return { deliveryPage: null, returnsPage: null }
+  }
+
+  const data = await shopifyFetch({
+    query: PAGES_BY_HANDLES_QUERY,
+    variables: {
+      deliveryHandle: deliveryHandle || null,
+      returnsHandle: returnsHandle || null
+    }
+  })
+
+  return {
+    deliveryPage: data?.deliveryPage || null,
+    returnsPage: data?.returnsPage || null
+  }
 }
 
 export const getHomeProductsByCollection = async ({ handle, first = 8 } = {}) => {
@@ -382,6 +503,11 @@ export const getProductByHandle = async (handle) => {
       handle
     }
   })
+  if (!data?.product) {
+    return null
+  }
 
-  return normalizeShopifyProduct(data?.product)
+  const pages = await getProductDetailPages()
+
+  return normalizeShopifyProduct(data.product, pages)
 }

@@ -1,20 +1,20 @@
 const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://solmio.local'
-const shopifyStorefrontToken =
-  process.env.NUXT_SHOPIFY_STOREFRONT_TOKEN || process.env.SHOPIFY_STOREFRONT_TOKEN || ''
-const shopifyApiVersion =
-  process.env.NUXT_SHOPIFY_API_VERSION || process.env.SHOPIFY_API_VERSION || '2025-01'
-const novaPoshtaApiKey =
-  process.env.NUXT_NOVA_POSHTA_API_KEY || process.env.NOVA_POSHTA_API_KEY || ''
-const ukrposhtaBearerToken =
-  process.env.NUXT_UKRPOSHTA_BEARER_TOKEN || process.env.UKRPOSHTA_BEARER_TOKEN || ''
+const shopifyStorefrontToken = process.env.NUXT_SHOPIFY_STOREFRONT_TOKEN || ''
+const shopifyApiVersion = process.env.NUXT_SHOPIFY_API_VERSION || '2025-01'
+const novaPoshtaApiKey = process.env.NUXT_NOVA_POSHTA_API_KEY || ''
+const ukrposhtaBearerToken = process.env.NUXT_UKRPOSHTA_BEARER_TOKEN || ''
 const telegramBotToken =
   process.env.NUXT_TELEGRAM_BOT_TOKEN || process.env.NUXT_PUBLIC_TELEGRAM_BOT_TOKEN || ''
 const telegramChatId =
   process.env.NUXT_TELEGRAM_CHAT_ID || process.env.NUXT_PUBLIC_TELEGRAM_CHAT_ID || ''
 const shopifyDeliveryPageHandle =
-  process.env.NUXT_SHOPIFY_DELIVERY_PAGE_HANDLE || process.env.SHOPIFY_DELIVERY_PAGE_HANDLE || ''
+  process.env.NUXT_SHOPIFY_DELIVERY_PAGE_HANDLE ||
+  process.env.NUXT_PUBLIC_SHOPIFY_DELIVERY_PAGE_HANDLE ||
+  'delivery-and-payment'
 const shopifyReturnsPageHandle =
-  process.env.NUXT_SHOPIFY_RETURNS_PAGE_HANDLE || process.env.SHOPIFY_RETURNS_PAGE_HANDLE || ''
+  process.env.NUXT_SHOPIFY_RETURNS_PAGE_HANDLE ||
+  process.env.NUXT_PUBLIC_SHOPIFY_RETURNS_PAGE_HANDLE ||
+  'returns-and-exchanges'
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -46,7 +46,9 @@ export default defineNuxtConfig({
       siteUrl,
       siteName: 'Solmio',
       defaultLocale: 'uk',
-      shopifyStoreDomain: process.env.NUXT_PUBLIC_SHOPIFY_STORE_DOMAIN || ''
+      shopifyStoreDomain: process.env.NUXT_PUBLIC_SHOPIFY_STORE_DOMAIN || '',
+      shopifyDeliveryPageHandle,
+      shopifyReturnsPageHandle
     }
   },
   app: {

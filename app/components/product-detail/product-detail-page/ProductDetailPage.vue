@@ -22,6 +22,7 @@ const { t, tm, rt, locale } = useI18n()
 const thumbsSentinelRef = ref(null)
 const isStickyVisible = ref(false)
 const isZoomOpen = ref(false)
+const isCharacteristicsOpen = ref(false)
 
 const {
   product,
@@ -44,6 +45,7 @@ const {
   breadcrumbs,
   ratingValue,
   reviewCount,
+  characteristics,
   subtotalWithCurrentSelection,
   freeShippingProgress,
   freeShippingSummary,
@@ -100,6 +102,45 @@ const savingsAmount = computed(() => {
 })
 
 const mediaBadgeTags = computed(() => getProductBadgeTags(product.value?.tags || []).slice(0, 3))
+const productSchema = computed(() => {
+  if (!product.value) {
+    return null
+  }
+
+  const imageUrls = (Array.isArray(galleryImages.value) ? galleryImages.value : [])
+    .map((image) => image?.url)
+    .filter(Boolean)
+
+  const additionalProperty = (Array.isArray(characteristics.value) ? characteristics.value : [])
+    .map((item) => ({
+      '@type': 'PropertyValue',
+      name: item.label,
+      value: item.value
+    }))
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.value.title,
+    description: seoDescription.value,
+    sku: productSku.value || undefined,
+    brand: product.value.vendor
+      ? {
+          '@type': 'Brand',
+          name: product.value.vendor
+        }
+      : undefined,
+    image: imageUrls.length ? imageUrls : undefined,
+    additionalProperty: additionalProperty.length ? additionalProperty : undefined,
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: displayedPrice.value?.currencyCode || 'UAH',
+      price: displayedPrice.value?.amount || undefined,
+      availability: isAvailableForSale.value ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      url: canonicalUrl.value
+    }
+  }
+})
 
 const getBadgeLabel = (tag) => {
   const badgeKey = String(tag || '').replace('badge:', '')
@@ -150,15 +191,24 @@ useSeoMeta({
   ogDescription: () => seoDescription.value
 })
 
-useHead({
+useHead(() => ({
   titleTemplate: (title) => title ? `${title} · Solmio` : 'Solmio',
   link: [
     {
       rel: 'canonical',
-      href: canonicalUrl
+      href: canonicalUrl.value
     }
-  ]
-})
+  ],
+  script: productSchema.value
+    ? [
+        {
+          type: 'application/ld+json',
+          key: 'product-json-ld',
+          children: JSON.stringify(productSchema.value)
+        }
+      ]
+    : []
+}))
 </script>
 
 <template>
@@ -222,6 +272,7 @@ useHead({
         :product-sku="productSku"
         :rating-value="ratingValue"
         :review-count="reviewCount"
+        :characteristics="characteristics"
         :subtotal-label="t('pages.productDetail.shippingProgress.label', { amount: formattedSubtotal })"
         :free-shipping-progress="freeShippingProgress"
         :free-shipping-summary="freeShippingSummary"
@@ -244,6 +295,7 @@ useHead({
         @buy-now="buyNow"
         @toggle-detail="toggleDetail"
         @toggle-expanded-detail="toggleExpandedDetail"
+        @open-characteristics="isCharacteristicsOpen = true"
       />
 
       <div
@@ -310,6 +362,52 @@ useHead({
         :alt="selectedImage.altText || product.title"
         class="max-h-full max-w-full rounded-[1rem] object-contain"
       >
+    </div>
+
+    <div
+      v-if="isCharacteristicsOpen && characteristics.length"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/45 px-4 py-6 sm:px-5 sm:py-8"
+      @click.self="isCharacteristicsOpen = false"
+    >
+      <div class="product-detail-page__characteristics-modal max-h-[min(80vh,38rem)] w-full max-w-[38rem] overflow-hidden rounded-[1rem] border border-[rgba(95,107,87,0.12)] bg-white shadow-[0_28px_80px_rgba(20,20,20,0.24)]">
+        <div class="product-detail-page__characteristics-modal-header flex items-center justify-between gap-3 border-b border-[rgba(95,107,87,0.1)] px-4 py-3">
+          <p class="text-[14px] font-semibold text-[color:var(--color-ink)]">
+            {{ t('pages.productDetail.characteristicsTitle') }}
+          </p>
+          <button
+            type="button"
+            class="flex h-8 w-8 items-center justify-center rounded-full border border-[rgba(95,107,87,0.12)] text-[color:var(--color-ink-soft)] transition hover:text-[color:var(--color-ink)]"
+            :aria-label="t('pages.productDetail.closeZoom')"
+            @click="isCharacteristicsOpen = false"
+          >
+            <NuxtIcon name="ph:x" class="text-[15px]" />
+          </button>
+        </div>
+        <div class="product-detail-page__characteristics-modal-body overflow-y-auto px-4 py-3">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="border-b border-[rgba(95,107,87,0.1)]">
+                <th class="px-0 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[color:var(--color-accent-deep)]">
+                  {{ t('pages.productDetail.characteristicsTableName') }}
+                </th>
+                <th class="px-0 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[color:var(--color-accent-deep)]">
+                  {{ t('pages.productDetail.characteristicsTableValue') }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                v-for="(item, index) in characteristics"
+                :key="`${item.label}-${index}`"
+                class="border-b border-[rgba(95,107,87,0.08)] last:border-b-0"
+              >
+                <td class="px-0 py-2.5 pr-4 align-top text-[12px] font-semibold text-[color:var(--color-ink)]">{{ item.label }}</td>
+                <td class="px-0 py-2.5 align-top text-[12px] leading-6 text-[color:var(--color-ink-soft)]">{{ item.value }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </section>
 </template>

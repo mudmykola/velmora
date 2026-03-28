@@ -254,6 +254,20 @@
         { "label": "Journal", "href": "/journal" },
         { "label": "Brand story", "href": "/about" }
       ],
+      "searchStates": {
+        "loading": "Searching for relevant results...",
+        "empty": "No matches found. Try another query.",
+        "error": "Search is temporarily unavailable. Please try again."
+      },
+      "resultTypes": {
+        "product": "Product",
+        "collection": "Collection",
+        "page": "Page",
+        "query": "Query"
+      },
+      "resultBadge": "Top pick",
+      "viewAllResults": "View all results",
+      "clearQueryLabel": "Clear search",
       "closeLabel": "Close search"
     }
   },

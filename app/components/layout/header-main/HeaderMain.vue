@@ -61,7 +61,10 @@ const emit = defineEmits([
   'toggle-desktop-search',
   'toggle-mobile-search',
   'select-tab',
-  'open-cart'
+  'open-cart',
+  'open-story',
+  'open-wishlist',
+  'open-account'
 ])
 </script>
 
@@ -111,6 +114,7 @@ const emit = defineEmits([
           type="button"
           class="header-main__action hidden h-10 w-10 items-center justify-center rounded-[0.75rem] border border-[rgba(95,107,87,0.14)] bg-white/86 text-[color:var(--color-ink)] lg:inline-flex"
           :aria-label="utilityWishlistLabel"
+          @click="emit('open-wishlist')"
         >
           <NuxtIcon name="ph:heart" class="text-[17px]" />
         </button>
@@ -119,6 +123,7 @@ const emit = defineEmits([
           type="button"
           class="header-main__action hidden h-10 w-10 items-center justify-center rounded-[0.75rem] border border-[rgba(95,107,87,0.14)] bg-white/86 text-[color:var(--color-ink)] lg:inline-flex"
           :aria-label="utilityAccountLabel"
+          @click="emit('open-account')"
         >
           <NuxtIcon name="ph:user" class="text-[17px]" />
         </button>
@@ -170,6 +175,7 @@ const emit = defineEmits([
           to="/about"
           class="header-main__action inline-flex h-10 w-10 items-center justify-center rounded-[0.75rem] border border-[rgba(95,107,87,0.14)] bg-white/86 text-[color:var(--color-ink)]"
           :aria-label="utilityStoryLabel"
+          @click="emit('open-story')"
         >
           <NuxtIcon name="ph:book-open-text" class="text-[17px]" />
         </NuxtLink>
@@ -178,6 +184,7 @@ const emit = defineEmits([
           type="button"
           class="header-main__action inline-flex h-10 w-10 items-center justify-center rounded-[0.75rem] border border-[rgba(95,107,87,0.14)] bg-white/86 text-[color:var(--color-ink)]"
           :aria-label="utilityWishlistLabel"
+          @click="emit('open-wishlist')"
         >
           <NuxtIcon name="ph:heart" class="text-[17px]" />
         </button>
@@ -186,6 +193,7 @@ const emit = defineEmits([
           type="button"
           class="header-main__action inline-flex h-10 w-10 items-center justify-center rounded-[0.75rem] border border-[rgba(95,107,87,0.14)] bg-white/86 text-[color:var(--color-ink)]"
           :aria-label="utilityAccountLabel"
+          @click="emit('open-account')"
         >
           <NuxtIcon name="ph:user" class="text-[17px]" />
         </button>

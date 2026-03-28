@@ -255,6 +255,20 @@
         { "label": "Journal", "href": "/journal" },
         { "label": "Про бренд", "href": "/about" }
       ],
+      "searchStates": {
+        "loading": "Шукаємо релевантні результати...",
+        "empty": "Нічого не знайдено. Спробуйте інший запит.",
+        "error": "Не вдалося виконати пошук. Спробуйте ще раз."
+      },
+      "resultTypes": {
+        "product": "Товар",
+        "collection": "Колекція",
+        "page": "Сторінка",
+        "query": "Запит"
+      },
+      "resultBadge": "Топ вибір",
+      "viewAllResults": "Переглянути всі результати",
+      "clearQueryLabel": "Очистити пошук",
       "closeLabel": "Закрити пошук"
     }
   },

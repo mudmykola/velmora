@@ -5,6 +5,7 @@ import HeaderMobileMenu from '../header-mobile-menu/HeaderMobileMenu.vue'
 import HeaderMobileSearch from '../header-mobile-search/HeaderMobileSearch.vue'
 import HeaderSearch from '../header-search/HeaderSearch.vue'
 import { useCartDrawer } from '~/composables/useCartDrawer'
+import { useUiAnalytics } from '~/composables/useUiAnalytics'
 
 const emit = defineEmits(['open-cart'])
 
@@ -17,6 +18,13 @@ const router = useRouter()
 const route = useRoute()
 const { t, tm, rt } = useI18n()
 const { itemCount } = useCartDrawer()
+const { track } = useUiAnalytics()
+const searchState = ref('idle')
+const searchResults = ref([])
+const activeSearchResultIndex = ref(-1)
+const searchRequestId = ref(0)
+const maxInlineSearchResults = 6
+let searchTimer = null
 
 const resolveText = (value) => {
   if (typeof value === 'string') {
@@ -86,6 +94,7 @@ const searchPanel = computed(() => {
     suggestions: Array.isArray(source?.suggestions) ? source.suggestions.map(resolveText) : [],
     linksTitle: resolveText(source?.linksTitle),
     links: Array.isArray(source?.links) ? normalizeLinks(source.links) : [],
+    clearQueryLabel: resolveText(source?.clearQueryLabel) || resolveText(source?.closeLabel) || t('common.menu'),
     closeLabel: resolveText(source?.closeLabel) || t('common.menu')
   }
 })
@@ -93,6 +102,177 @@ const searchPanel = computed(() => {
 const activeDesktopTab = computed(() => {
   return headerTabs.value.find((tab) => tab.key === activeDesktopTabKey.value) || null
 })
+
+const isAnySearchOpen = computed(() => isDesktopSearchOpen.value || isMobileSearchOpen.value)
+const normalizedSearchQuery = computed(() => searchQuery.value.trim())
+const displayedSearchResults = computed(() => searchResults.value.slice(0, maxInlineSearchResults))
+const hasMoreSearchResults = computed(() => searchResults.value.length > displayedSearchResults.value.length)
+const searchStatusMessages = computed(() => ({
+  loading: t('header.searchPanel.searchStates.loading'),
+  empty: t('header.searchPanel.searchStates.empty'),
+  error: t('header.searchPanel.searchStates.error')
+}))
+
+const resolveActiveSearchSurface = () => {
+  if (isDesktopSearchOpen.value) {
+    return 'desktop'
+  }
+
+  if (isMobileSearchOpen.value) {
+    return 'mobile'
+  }
+
+  return 'unknown'
+}
+
+const resetSearchState = () => {
+  if (searchTimer) {
+    clearTimeout(searchTimer)
+    searchTimer = null
+  }
+
+  searchState.value = 'idle'
+  searchResults.value = []
+  activeSearchResultIndex.value = -1
+}
+
+const buildFallbackSearchResults = (query) => {
+  const normalizedQuery = String(query || '').trim().toLowerCase()
+  const suggestionItems = (searchPanel.value.suggestions || []).map((item, index) => ({
+    id: `suggestion-${index + 1}`,
+    type: 'query',
+    label: item,
+    query: item
+  }))
+  const linkItems = (searchPanel.value.links || []).map((item, index) => ({
+    id: `link-${index + 1}`,
+    type: 'link',
+    label: item.label,
+    href: item.href
+  }))
+  const allItems = [...suggestionItems, ...linkItems]
+
+  if (!normalizedQuery) {
+    return allItems.slice(0, 8)
+  }
+
+  return allItems
+    .filter((item) => item.label.toLowerCase().includes(normalizedQuery))
+    .slice(0, 10)
+}
+
+const normalizeSearchResult = (item, index) => {
+  const label = resolveText(item?.label)
+  const href = resolveText(item?.href)
+  const query = resolveText(item?.query)
+  const type = resolveText(item?.type) || 'query'
+
+  if (!label || (!href && !query)) {
+    return null
+  }
+
+  return {
+    id: resolveText(item?.id) || `${type}-${index + 1}-${label}`,
+    type,
+    label,
+    href,
+    query,
+    image: item?.image?.url
+      ? {
+          url: resolveText(item.image.url),
+          altText: resolveText(item.image.altText) || label
+        }
+      : null,
+    price: item?.price
+      ? {
+          amount: resolveText(item.price.amount),
+          currencyCode: resolveText(item.price.currencyCode)
+        }
+      : null
+  }
+}
+
+const fetchSearchResults = async (query) => {
+  const response = await $fetch('/api/shopify/search/suggest', {
+    query: {
+      q: query,
+      limit: 10
+    }
+  })
+
+  return Array.isArray(response?.results)
+    ? response.results.map(normalizeSearchResult).filter(Boolean)
+    : []
+}
+
+const scheduleSearchResultsUpdate = () => {
+  if (!isAnySearchOpen.value) {
+    resetSearchState()
+    return
+  }
+
+  if (searchTimer) {
+    clearTimeout(searchTimer)
+    searchTimer = null
+  }
+
+  const currentRequestId = searchRequestId.value + 1
+  searchRequestId.value = currentRequestId
+
+  searchTimer = setTimeout(() => {
+    const run = async () => {
+      const query = normalizedSearchQuery.value
+
+      if (!query) {
+        searchState.value = 'ready'
+        searchResults.value = buildFallbackSearchResults('')
+        activeSearchResultIndex.value = -1
+        return
+      }
+
+      searchState.value = 'loading'
+      activeSearchResultIndex.value = -1
+
+      try {
+        const remoteResults = await fetchSearchResults(query)
+
+        if (searchRequestId.value !== currentRequestId) {
+          return
+        }
+
+        if (remoteResults.length) {
+          searchResults.value = remoteResults
+          searchState.value = 'ready'
+          return
+        }
+
+        searchResults.value = []
+        searchState.value = 'empty'
+      } catch {
+        if (searchRequestId.value !== currentRequestId) {
+          return
+        }
+
+        searchResults.value = []
+        searchState.value = 'error'
+      }
+    }
+
+    run()
+  }, 140)
+}
+
+const closeAllSearchPanels = (reason = '') => {
+  const surface = resolveActiveSearchSurface()
+
+  if (surface !== 'unknown') {
+    track('header_search_close', { surface, reason })
+  }
+
+  isDesktopSearchOpen.value = false
+  isMobileSearchOpen.value = false
+  resetSearchState()
+}
 
 const selectDesktopTab = (key) => {
   if (activeDesktopTabKey.value === key) {
@@ -109,10 +289,19 @@ const closeDesktopMenu = () => {
 }
 
 const toggleDesktopSearch = () => {
+  const nextState = !isDesktopSearchOpen.value
   isDesktopSearchOpen.value = !isDesktopSearchOpen.value
 
   if (isDesktopSearchOpen.value) {
     activeDesktopTabKey.value = ''
+    isMobileSearchOpen.value = false
+    track('header_search_open', { surface: 'desktop' })
+    scheduleSearchResultsUpdate()
+    return
+  }
+
+  if (!nextState) {
+    closeAllSearchPanels('toggle')
   }
 }
 
@@ -122,26 +311,47 @@ const toggleMobileMenu = () => {
   if (isMobileMenuOpen.value) {
     isMobileSearchOpen.value = false
   }
+
+  track('header_action_click', {
+    area: 'header_main',
+    action: 'toggle_mobile_menu',
+    isOpen: isMobileMenuOpen.value
+  })
 }
 
 const toggleMobileSearch = () => {
+  const nextState = !isMobileSearchOpen.value
   isMobileSearchOpen.value = !isMobileSearchOpen.value
 
   if (isMobileSearchOpen.value) {
     isMobileMenuOpen.value = false
+    isDesktopSearchOpen.value = false
+    track('header_search_open', { surface: 'mobile' })
+    scheduleSearchResultsUpdate()
+    return
+  }
+
+  if (!nextState) {
+    closeAllSearchPanels('toggle')
   }
 }
 
 const handleOpenCart = () => {
   closeDesktopMenu()
-  isDesktopSearchOpen.value = false
+  closeAllSearchPanels('open_cart')
   isMobileMenuOpen.value = false
-  isMobileSearchOpen.value = false
+  track('header_action_click', { area: 'header_main', action: 'open_cart' })
   emit('open-cart')
 }
 
-const submitSearch = () => {
-  const normalizedQuery = searchQuery.value.trim()
+const submitSearch = (surface = resolveActiveSearchSurface(), query = normalizedSearchQuery.value) => {
+  const normalizedQuery = String(query || '').trim()
+
+  track('header_search_submit', {
+    surface,
+    query: normalizedQuery,
+    queryLength: normalizedQuery.length
+  })
 
   router.push({
     path: '/collections',
@@ -149,19 +359,121 @@ const submitSearch = () => {
   })
 
   isMobileMenuOpen.value = false
-  isMobileSearchOpen.value = false
-  isDesktopSearchOpen.value = false
+  closeAllSearchPanels('submit')
+}
+
+const viewAllSearchResults = () => {
+  const surface = resolveActiveSearchSurface()
+
+  track('header_search_view_all', {
+    surface,
+    query: normalizedSearchQuery.value,
+    totalResults: searchResults.value.length
+  })
+
+  submitSearch(surface, normalizedSearchQuery.value)
+}
+
+const selectSearchResult = (result) => {
+  if (!result) {
+    return
+  }
+
+  const surface = resolveActiveSearchSurface()
+
+  track('header_search_result_click', {
+    surface,
+    resultType: result.type,
+    resultLabel: result.label,
+    resultHref: result.href || ''
+  })
+
+  if (result.href) {
+    router.push(result.href)
+    closeAllSearchPanels('select_link')
+    return
+  }
+
+  const nextQuery = String(result.query || result.label || '').trim()
+  searchQuery.value = nextQuery
+  submitSearch(surface, nextQuery)
+}
+
+const handleSearchInputKeydown = (event) => {
+  const key = event?.key
+  const resultsCount = displayedSearchResults.value.length
+
+  if (!key) {
+    return
+  }
+
+  if (key === 'Escape') {
+    event.preventDefault()
+    closeAllSearchPanels('escape')
+    return
+  }
+
+  if (key === 'ArrowDown') {
+    if (!resultsCount) {
+      return
+    }
+
+    event.preventDefault()
+    activeSearchResultIndex.value = (activeSearchResultIndex.value + 1) % resultsCount
+    return
+  }
+
+  if (key === 'ArrowUp') {
+    if (!resultsCount) {
+      return
+    }
+
+    event.preventDefault()
+    activeSearchResultIndex.value = activeSearchResultIndex.value <= 0
+      ? resultsCount - 1
+      : activeSearchResultIndex.value - 1
+    return
+  }
+
+  if (key === 'Enter') {
+    event.preventDefault()
+
+    if (activeSearchResultIndex.value >= 0) {
+      selectSearchResult(displayedSearchResults.value[activeSearchResultIndex.value])
+      return
+    }
+
+    submitSearch(resolveActiveSearchSurface())
+  }
+}
+
+const trackHeaderAction = (action) => {
+  track('header_action_click', { area: 'header_main', action })
 }
 
 watch(
   () => route.fullPath,
   () => {
     closeDesktopMenu()
-    isDesktopSearchOpen.value = false
+    closeAllSearchPanels('route_change')
     isMobileMenuOpen.value = false
-    isMobileSearchOpen.value = false
   }
 )
+
+watch(
+  [isAnySearchOpen, normalizedSearchQuery, searchPanel],
+  () => {
+    scheduleSearchResultsUpdate()
+  },
+  { immediate: true }
+)
+
+onBeforeUnmount(() => {
+  if (searchTimer) {
+    clearTimeout(searchTimer)
+    searchTimer = null
+  }
+})
 </script>
 
 <template>
@@ -188,6 +500,9 @@ watch(
       @toggle-mobile-search="toggleMobileSearch"
       @select-tab="selectDesktopTab"
       @open-cart="handleOpenCart"
+      @open-story="trackHeaderAction('open_story')"
+      @open-wishlist="trackHeaderAction('open_wishlist')"
+      @open-account="trackHeaderAction('open_account')"
     />
 
     <div class="site-header__desktop-panels hidden lg:block" @mouseleave="closeDesktopMenu">
@@ -198,9 +513,18 @@ watch(
         :placeholder="t('header.searchPlaceholder')"
         :action-label="t('header.searchAction')"
         :panel="searchPanel"
+        :results="displayedSearchResults"
+        :has-more-results="hasMoreSearchResults"
+        :view-all-label="t('header.searchPanel.viewAllResults')"
+        :search-state="searchState"
+        :active-result-index="activeSearchResultIndex"
+        :status-messages="searchStatusMessages"
         @update:query="searchQuery = $event"
         @submit="submitSearch"
-        @close="isDesktopSearchOpen = false"
+        @input-keydown="handleSearchInputKeydown"
+        @select-result="selectSearchResult"
+        @view-all="viewAllSearchResults"
+        @close="closeAllSearchPanels('close_button')"
       />
     </div>
 
@@ -210,9 +534,18 @@ watch(
       :placeholder="t('header.searchPlaceholder')"
       :action-label="t('header.searchAction')"
       :panel="searchPanel"
+      :results="displayedSearchResults"
+      :has-more-results="hasMoreSearchResults"
+      :view-all-label="t('header.searchPanel.viewAllResults')"
+      :search-state="searchState"
+      :active-result-index="activeSearchResultIndex"
+      :status-messages="searchStatusMessages"
       @update:query="searchQuery = $event"
       @submit="submitSearch"
-      @close="isMobileSearchOpen = false"
+      @input-keydown="handleSearchInputKeydown"
+      @select-result="selectSearchResult"
+      @view-all="viewAllSearchResults"
+      @close="closeAllSearchPanels('close_button')"
     />
 
     <HeaderMobileMenu

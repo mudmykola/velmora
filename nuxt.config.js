@@ -95,17 +95,12 @@ export default defineNuxtConfig({
   },
   i18n: {
     defaultLocale: 'uk',
-    strategy: 'prefix_except_default',
+    strategy: 'no_prefix',
     langDir: 'locales',
     locales: [
-      { code: 'uk', name: 'Українська', language: 'uk-UA', file: 'uk.json' },
-      { code: 'en', name: 'English', language: 'en-US', file: 'en.json' }
+      { code: 'uk', name: 'Українська', language: 'uk-UA', file: 'uk.json' }
     ],
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: 'solmio_locale',
-      redirectOn: 'root'
-    },
+    detectBrowserLanguage: false,
     baseUrl: siteUrl
   },
   sitemap: {

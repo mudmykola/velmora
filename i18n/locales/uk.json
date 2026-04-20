@@ -159,7 +159,7 @@
               "links": [
                 { "label": "Наволочки", "href": "/collections/pillowcases", "icon": "ph:cloud" },
                 { "label": "Подушки", "href": "/collections/pillows", "icon": "ph:moon" },
-                { "label": "Пледи та покривала", "href": "/collections/women", "icon": "ph:armchair" },
+                { "label": "Пледи та покривала", "href": "/collections/blankets-and-bedspreads", "icon": "ph:armchair" },
                 { "label": "Текстильні пари", "href": "/collections/women", "icon": "ph:squares-four" }
 
               ]
@@ -178,7 +178,7 @@
             "eyebrow": "Bedroom focus",
             "title": "Постільна білизна для тихого, м'якого першого екрану спальні",
             "description": "Підбери комплекти, що поєднуються між собою по фактурі, кольору і щоденному комфорту.",
-            "href": "/collections/women",
+            "href": "/collections/blankets-and-bedspreads",
             "cta": "У спальню"
           }
         }
